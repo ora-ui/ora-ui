@@ -73,6 +73,13 @@ export function MobileNav() {
 
               <div className="overflow-y-auto pb-safe pb-6">
                 <SidebarContent>
+                  <SidebarItem
+                    asChild
+                    active={pathname === '/specimens'}
+                    onClick={() => setOpen(false)}
+                  >
+                    <Link href="/specimens">Components</Link>
+                  </SidebarItem>
                   {tree.children.map((item) => {
                     if (item.type === 'folder') {
                       return (
