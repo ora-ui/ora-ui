@@ -107,6 +107,15 @@ describe('parsePreviewFile — naming validation', () => {
     expect(err.message).toContain(`${file}:3`);
     expect(err.message).toContain('Button');
   });
+
+  it('throws when the file name does not start with the component directory', () => {
+    const file = writeFixture(
+      'button/icon-button.tsx',
+      [`export function ButtonIcon() {`, `  return null;`, `}`, ``].join('\n')
+    );
+
+    expect(() => parsePreviewFile(file)).toThrow('file name must be `button-<section>.tsx`');
+  });
 });
 
 const PREVIEW_FIXTURE = [

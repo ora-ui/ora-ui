@@ -21,7 +21,7 @@ async function SpecimenSection({ section }: { section: Section }) {
       <div className="overflow-hidden rounded-lg border border-border">
         <div className="flex min-h-40 flex-wrap items-center justify-center gap-x-10 gap-y-8 p-8">
           {section.specimens.map(({ name, label, Component }) => (
-            <figure key={name} className="flex min-w-0 flex-col items-center gap-3">
+            <figure key={name} className="flex min-w-0 grow flex-col items-center gap-3">
               <Component />
               {captioned && <figcaption className="text-xs text-muted">{label}</figcaption>}
             </figure>

@@ -97,6 +97,10 @@ export function parsePreviewFile(filePath: string): PreviewEntry {
   const dirName = path.basename(path.dirname(filePath));
   const dirPascal = dirToPascal(dirName);
 
+  if (!slug.startsWith(`${dirName}-`) || slug.length === dirName.length + 1) {
+    throw new Error(`${filePath}:1 — file name must be \`${dirName}-<section>.tsx\``);
+  }
+
   const sourceFile = ts.createSourceFile(
     fileName,
     source,
