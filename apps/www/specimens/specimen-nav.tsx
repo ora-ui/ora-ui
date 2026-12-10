@@ -34,7 +34,7 @@ export function SpecimenNav({ groups }: { groups: NavGroup[] }) {
         <div key={group.title} className="flex flex-col gap-px">
           <div
             id={`nav-${group.title}`}
-            className="px-2 py-1 text-[13px] leading-5 font-medium text-muted"
+            className="px-2 py-1 text-[12px] leading-5 font-medium text-muted"
           >
             {group.title}
           </div>
