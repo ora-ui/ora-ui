@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 import { Collapsible } from '@base-ui/react/collapsible';
+import { CaretRightIcon } from '@phosphor-icons/react';
 import { CodeBlock } from '@/docs/components/code-block';
 import { CodeBlockCopyButton } from '@/docs/components/code-block-command-bar';
-import { Button } from '@/registry/ui/button';
 
 export function SectionCode({
   highlighted,
@@ -16,12 +16,17 @@ export function SectionCode({
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Collapsible.Root open={open} onOpenChange={setOpen}>
-      <div className="flex h-10 items-center justify-between border-t border-border px-2">
-        <Collapsible.Trigger render={<Button variant="ghost" size="sm" />}>
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      className="overflow-hidden rounded-xl border border-border bg-ui"
+    >
+      <div className="flex h-9 items-center justify-between pr-1 pl-3">
+        <Collapsible.Trigger className="group flex h-7 items-center gap-2 rounded-md text-[13px] leading-5 text-secondary transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <CaretRightIcon className="size-3 transition-transform duration-150 ease-out group-data-[panel-open]:rotate-90 motion-reduce:transition-none" />
           {open ? 'Hide code' : 'Show code'}
         </Collapsible.Trigger>
-        {open && <CodeBlockCopyButton code={source} />}
+        <CodeBlockCopyButton code={source} floating className="static" />
       </div>
       <Collapsible.Panel className="border-t border-border">
         <CodeBlock className="max-h-96 overscroll-contain">{highlighted}</CodeBlock>

@@ -36,7 +36,15 @@ export function CodeBlockExpandButton() {
   );
 }
 
-export function CodeBlockCopyButton({ code, floating }: { code: string; floating?: boolean }) {
+export function CodeBlockCopyButton({
+  code,
+  floating,
+  className,
+}: {
+  code: string;
+  floating?: boolean;
+  className?: string;
+}) {
   const [copied, setCopied] = React.useState(false);
 
   async function handleCopy() {
@@ -61,7 +69,7 @@ export function CodeBlockCopyButton({ code, floating }: { code: string; floating
         aria-label="Copy code"
         variant="ghost"
         size="icon-sm"
-        className="absolute top-2 right-2 text-muted hover:text-primary"
+        className={cn('absolute top-2 right-2 text-muted hover:text-primary', className)}
         onClick={handleCopy}
       >
         {copied ? <CheckIcon /> : <CopySimpleIcon />}
