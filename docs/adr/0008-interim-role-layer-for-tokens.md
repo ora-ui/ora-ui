@@ -2,8 +2,8 @@
 
 ## Status
 
-Superseded by [ADR-0014](0014-twelve-step-scales.md) — 2026-12-10. Was proposed
-2026-06-04.
+Proposed on 2026-06-04. Superseded by
+[ADR-0014](0014-twelve-step-scales.md) on 2026-12-10.
 
 ## Context
 

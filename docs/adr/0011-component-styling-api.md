@@ -3,7 +3,7 @@
 ## Status
 
 Accepted — 2026-11-14. The theming section and the `theme` prop are
-replaced by [ADR-0014](0014-twelve-step-scales.md) — 2026-12-10.
+replaced by [ADR-0014](0014-twelve-step-scales.md) on 2026-12-10.
 
 ## Context
 
