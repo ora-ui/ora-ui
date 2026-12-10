@@ -45,7 +45,7 @@ export function SpecimenNav({ groups }: { groups: NavGroup[] }) {
                   href={`#${name}`}
                   aria-current={active === name ? 'true' : undefined}
                   className={cn(
-                    'block rounded-md px-2 py-1 text-[13px] leading-5 font-medium text-secondary transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                    'block rounded-md px-2 py-1 text-[14px] leading-5 font-medium text-secondary transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                     active === name && 'bg-interactive text-primary'
                   )}
                 >
