@@ -4,7 +4,8 @@
 
 Proposed — 2026-06-09. Amended 2026-11-14 (renumbered from a duplicate
 0008; source of truth moved from `TOKEN-SYSTEM.md` to `globals.css` —
-see [Source-of-truth](#source-of-truth)).
+see [Source-of-truth](#source-of-truth)). Superseded by
+[ADR-0014](0014-twelve-step-scales.md) — 2026-12-10.
 
 ## Relationship to ADR-0008 (interim role layer)
 
