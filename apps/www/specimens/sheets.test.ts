@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { PreviewEntry } from '@/docs/previews/registry.generated';
-import { toSheets } from './sheets';
+import { registry as realRegistry } from '@/docs/previews/registry.generated';
+import { toCatalogue, toSheets } from './sheets';
 
 const Noop = () => null;
 
@@ -34,4 +35,29 @@ test('lists each export of a section as a specimen', () => {
   const [button] = toSheets(registry);
   expect(button.sections[0].specimens.map((s) => s.label)).toEqual(['Solid', 'Ghost']);
   expect(button.sections[0].source).toBe('// button-variants');
+});
+
+test('sorts sheets into layout, typography and components', () => {
+  const catalogue = toCatalogue({
+    ...registry,
+    'flex-default': entry('flex', 'flex-default', ['Default']),
+    'typography-h2': entry('typography', 'typography-h2', ['H2']),
+    'typography-p': entry('typography', 'typography-p', ['P']),
+  });
+  expect(catalogue.map((c) => [c.title, c.sheets.map((s) => s.title)])).toEqual([
+    ['Layout', ['Flex']],
+    ['Typography', ['Heading', 'Text']],
+    ['Components', ['Button', 'Button group']],
+  ]);
+  expect(catalogue[1].sheets[0].sections.map((s) => s.title)).toEqual(['Heading 2']);
+});
+
+test('places every typography preview in the catalogue', () => {
+  const placed = toCatalogue(realRegistry)
+    .flatMap((c) => c.sheets)
+    .flatMap((s) => s.sections.map((x) => x.slug));
+  const typography = Object.values(realRegistry)
+    .filter((e) => e.component === 'typography' && !e.slug.endsWith('-hero'))
+    .map((e) => e.slug);
+  expect(placed).toEqual(expect.arrayContaining(typography));
 });

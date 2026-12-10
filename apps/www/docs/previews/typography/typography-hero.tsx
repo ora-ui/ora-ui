@@ -1,16 +1,13 @@
 export default function TypographyHero() {
   return (
     <article className="max-w-prose text-primary">
-      <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight text-balance">
+      <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance">
         Shipping the field guide
       </h1>
-      <p className="mt-6 text-xl text-secondary">
+      <p className="mt-6 text-lg text-secondary">
         How a four-person team rebuilt its onboarding docs in a single sprint.
       </p>
-      <h2
-        id="where-we-started"
-        className="mt-10 scroll-m-20 border-b border-separator pb-2 text-3xl font-semibold tracking-tight"
-      >
+      <h2 id="where-we-started" className="mt-10 scroll-m-20 text-3xl font-semibold tracking-tight">
         Where we started
       </h2>
       <p className="leading-7 not-first:mt-6">

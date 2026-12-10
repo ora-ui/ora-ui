@@ -16,12 +16,8 @@ export function SectionCode({
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Collapsible.Root
-      open={open}
-      onOpenChange={setOpen}
-      className="overflow-hidden rounded-xl border border-border bg-ui"
-    >
-      <div className="flex h-9 items-center justify-between pr-1 pl-3">
+    <Collapsible.Root open={open} onOpenChange={setOpen} className="border-t border-border">
+      <div className="flex h-10 items-center justify-between pr-1.5 pl-4">
         <Collapsible.Trigger className="group flex h-7 items-center gap-2 rounded-md text-[13px] leading-5 text-secondary transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           <CaretRightIcon className="size-3 transition-transform duration-150 ease-out group-data-[panel-open]:rotate-90 motion-reduce:transition-none" />
           {open ? 'Hide code' : 'Show code'}
@@ -29,7 +25,7 @@ export function SectionCode({
         <CodeBlockCopyButton code={source} floating className="static" />
       </div>
       <Collapsible.Panel className="border-t border-border">
-        <CodeBlock className="max-h-96 overscroll-contain">{highlighted}</CodeBlock>
+        <CodeBlock className="max-h-96 overscroll-contain bg-transparent">{highlighted}</CodeBlock>
       </Collapsible.Panel>
     </Collapsible.Root>
   );

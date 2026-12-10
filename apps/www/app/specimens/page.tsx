@@ -3,11 +3,12 @@ import { highlight } from 'fumadocs-core/highlight';
 import { registry } from '@/docs/previews/registry.generated';
 import { SectionCode } from '@/specimens/section-code';
 import { SpecimenNav } from '@/specimens/specimen-nav';
-import { toSheets, type Section } from '@/specimens/sheets';
+import { toCatalogue, type Section } from '@/specimens/sheets';
 
 export const metadata: Metadata = { title: 'Components · Ora UI' };
 
-const sheets = toSheets(registry);
+const catalogue = toCatalogue(registry);
+const sheets = catalogue.flatMap((category) => category.sheets);
 
 async function SpecimenSection({ section }: { section: Section }) {
   const highlighted = await highlight(section.source, {
@@ -19,7 +20,7 @@ async function SpecimenSection({ section }: { section: Section }) {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-[15px] leading-6 font-medium text-primary">{section.title}</h3>
-      <div className="flex flex-col gap-1 overflow-hidden rounded-2xl border border-border bg-ui-subtle p-1">
+      <div className="overflow-hidden rounded-2xl border border-border">
         <div className="flex min-h-40 flex-wrap items-center justify-center gap-x-10 gap-y-8 p-4 sm:p-8">
           {section.specimens.map(({ name, label, Component }) => (
             <figure key={name} className="flex min-w-0 grow flex-col items-center gap-3">
@@ -38,7 +39,12 @@ export default function Page() {
   return (
     <div className="lg:grid lg:h-[calc(100dvh-var(--header-height))] lg:grid-cols-[15rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
       <aside className="hidden overflow-y-auto overscroll-contain px-3 py-4 lg:block">
-        <SpecimenNav items={sheets.map(({ name, title }) => ({ name, title }))} />
+        <SpecimenNav
+          groups={catalogue.map(({ title, sheets }) => ({
+            title,
+            items: sheets.map(({ name, title }) => ({ name, title })),
+          }))}
+        />
       </aside>
 
       <div className="relative m-1 rounded-2xl border border-border bg-ui-subtle lg:overflow-y-auto lg:overscroll-contain">

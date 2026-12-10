@@ -61,3 +61,63 @@ export function toSheets(registry: Record<string, PreviewEntry>): ComponentSheet
       })),
   }));
 }
+
+export interface Category {
+  title: string;
+  sheets: ComponentSheet[];
+}
+
+const LAYOUT = new Set(['box', 'center', 'flex', 'grid']);
+
+const TYPOGRAPHY = [
+  {
+    name: 'heading',
+    title: 'Heading',
+    sections: [
+      ['h1', 'Heading 1'],
+      ['h2', 'Heading 2'],
+      ['h3', 'Heading 3'],
+      ['h4', 'Heading 4'],
+    ],
+  },
+  {
+    name: 'text',
+    title: 'Text',
+    sections: [
+      ['p', 'Paragraph'],
+      ['lead', 'Lead'],
+      ['large', 'Large'],
+      ['small', 'Small'],
+      ['muted', 'Muted'],
+    ],
+  },
+  { name: 'blockquote', title: 'Blockquote', sections: [['blockquote', 'Blockquote']] },
+  { name: 'list', title: 'List', sections: [['list', 'List']] },
+  { name: 'inline-code', title: 'Inline code', sections: [['inline-code', 'Inline code']] },
+];
+
+export function toCatalogue(registry: Record<string, PreviewEntry>): Category[] {
+  const sheets = toSheets(registry);
+  const typography = new Map(
+    sheets.find((s) => s.name === 'typography')?.sections.map((s) => [s.slug, s]) ?? []
+  );
+
+  return [
+    { title: 'Layout', sheets: sheets.filter((s) => LAYOUT.has(s.name)) },
+    {
+      title: 'Typography',
+      sheets: TYPOGRAPHY.map(({ name, title, sections }) => ({
+        name,
+        title,
+        sections: sections.flatMap(([suffix, sectionTitle]) => {
+          const section = typography.get(`typography-${suffix}`);
+          return section ? [{ ...section, title: sectionTitle }] : [];
+        }),
+      })).filter((s) => s.sections.length > 0),
+    },
+    {
+      title: 'Components',
+      sheets: sheets.filter((s) => !LAYOUT.has(s.name) && s.name !== 'typography'),
+    },
+  ];
+}
