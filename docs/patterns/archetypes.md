@@ -24,7 +24,8 @@ pre-commit hook and in CI. It fails when a component breaks one of these:
 - [Accent](#accent): classes use the role scales. A colour name from
   before [ADR-0014](../adr/0014-twelve-step-scales.md) (`bg-solid`,
   `bg-gray-a200`), a hue name (`bg-blue-9`), and text in steps 2 to 5
-  each fail.
+  each fail. The old-name rule is temporary and goes once no open branch
+  uses the old names.
 
 Known breaks are listed in `apps/www/scripts/conventions-baseline.json`.
 That list only shrinks: fixing a break fails the check until its entry is

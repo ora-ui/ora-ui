@@ -189,6 +189,12 @@ that wiring. One ancestor attribute themes a whole region instead.
 
 - Placeholder contrast in light mode drops from 4.31 to 4.06. Both values
   are below the 4.5 ratio that WCAG AA sets for body text, as today.
+- White text on light gray 9 is below the 4.5 ratio. Every solid gray
+  surface fails, in 15 docs previews. They are listed in
+  `apps/www/tests/previews.a11y-baseline.json` rather than given an
+  exception in the components. The fix belongs in the gray seed: a seed
+  whose step 9 carries white text passes, and the entries come out of the
+  baseline when the regenerated scales land.
 
 ## Followups
 
@@ -198,6 +204,8 @@ that wiring. One ancestor attribute themes a whole region instead.
 - Add a convention check that fails on old role names, on hue names in
   components, and on text in steps 2 to 5. Step 1 stays allowed as the text
   on a step 12 fill. The check is in `apps/www/scripts/check-conventions.ts`.
+  The old-name rule only guards the migration. Delete it once no open
+  branch still uses the old names. The hue-name and text rules stay.
 - Move the ramp generator into the repo.
 - Add the `prefers-contrast: more` rule to the generator. Decide whether
   it also strengthens borders, for example step 6 to step 7.
