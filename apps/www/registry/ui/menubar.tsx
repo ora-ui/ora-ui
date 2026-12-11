@@ -24,21 +24,21 @@ const MenubarContext = React.createContext<MenubarContextValue>({
 });
 
 const menuContentBaseStyles = [
-  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-overlay p-1 text-primary shadow-md ring-1 ring-line duration-100 outline-none',
+  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
 ] as const;
 
 const menuItemBaseStyles = [
-  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-950 outline-hidden select-none',
+  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-12 outline-hidden select-none',
   'data-inset:pl-7',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
 ] as const;
 
 const menuIndicatorItemBaseStyles =
-  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-950 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4';
+  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4';
 
 function Menubar({
   className,
@@ -57,7 +57,7 @@ function Menubar({
         data-variant={variant}
         orientation={orientation}
         className={cn(
-          'flex w-fit items-center gap-0.5 rounded-md border border-border bg-ui-subtle p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
+          'flex w-fit items-center gap-0.5 rounded-md border border-gray-a7 bg-gray-a2 p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
           className
         )}
         {...props}
@@ -87,10 +87,10 @@ function MenubarTrigger({
       data-variant={resolvedVariant}
       data-theme={resolvedTheme !== 'gray' ? resolvedTheme : undefined}
       className={cn(
-        "inline-flex h-7.5 shrink-0 items-center justify-start gap-1.5 rounded-(--menu-item-radius) px-3 text-sm font-medium whitespace-nowrap text-gray-950 select-none hover:bg-(--gray-a200) focus-visible:outline-2 focus-visible:outline-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+        "inline-flex h-7.5 shrink-0 items-center justify-start gap-1.5 rounded-(--menu-item-radius) px-3 text-sm font-medium whitespace-nowrap text-gray-12 select-none hover:bg-(--gray-a200) focus-visible:outline-2 focus-visible:outline-accent-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
         resolvedVariant === 'solid'
-          ? 'data-popup-open:bg-solid data-popup-open:text-on-solid data-popup-open:hover:bg-solid'
-          : 'data-popup-open:bg-interactive data-popup-open:text-primary',
+          ? 'data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-popup-open:hover:bg-accent-9'
+          : 'data-popup-open:bg-accent-a4 data-popup-open:text-accent-12',
         className
       )}
       {...props}
@@ -152,7 +152,7 @@ function MenubarLabel({
     <MenuPrimitive.GroupLabel
       data-slot="menubar-label"
       data-inset={inset}
-      className={cn('px-1.5 py-1 text-xs text-secondary data-inset:pl-7', className)}
+      className={cn('px-1.5 py-1 text-xs text-accent-11 data-inset:pl-7', className)}
       {...props}
     />
   );
@@ -179,8 +179,8 @@ function MenubarItem({
         'group/menubar-item',
         menuItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
+          : 'focus:bg-accent-a4 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
         className
       )}
       {...props}
@@ -205,8 +205,8 @@ function MenubarCheckboxItem({
       className={cn(
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
+          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
         className
       )}
       checked={checked}
@@ -244,8 +244,8 @@ function MenubarRadioItem({
       className={cn(
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
+          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
         className
       )}
       {...props}
@@ -282,8 +282,8 @@ function MenubarSubTrigger({
       className={cn(
         menuItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid data-popup-open:bg-solid data-popup-open:text-on-solid data-open:bg-solid data-open:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) data-popup-open:bg-interactive-strong data-popup-open:text-(--menu-item-highlight-text) data-open:bg-interactive-strong data-open:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-accent-9 focus:text-accent-contrast data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-open:bg-accent-9 data-open:text-accent-contrast'
+          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) data-popup-open:bg-accent-a5 data-popup-open:text-(--menu-item-highlight-text) data-open:bg-accent-a5 data-open:text-(--menu-item-highlight-text)',
         className
       )}
       {...props}
@@ -324,7 +324,7 @@ function MenubarSeparator({
     <MenuPrimitive.Separator
       data-slot="menubar-separator"
       data-inset={inset}
-      className={cn('-mx-1 my-1 h-px bg-line data-inset:mx-0', className)}
+      className={cn('-mx-1 my-1 h-px bg-gray-a6 data-inset:mx-0', className)}
       {...props}
     />
   );
@@ -334,7 +334,7 @@ function MenubarShortcut({ className, ...props }: React.ComponentProps<'span'>) 
     <span
       data-slot="menubar-shortcut"
       className={cn(
-        'ml-auto pl-4 text-xs tracking-widest text-secondary group-focus/menubar-item:text-inherit',
+        'ml-auto pl-4 text-xs tracking-widest text-accent-11 group-focus/menubar-item:text-inherit',
         className
       )}
       {...props}

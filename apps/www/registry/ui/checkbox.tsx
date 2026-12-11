@@ -19,9 +19,9 @@ const checkboxVariants = cva(
     variants: {
       variant: {
         solid:
-          'border-gray-a500 bg-gray-a100 text-ui-label data-checked:border-none data-checked:bg-fill data-checked:text-on-fill',
+          'border-gray-a7 bg-gray-a3 text-accent-11 data-checked:border-none data-checked:bg-gray-12 data-checked:text-gray-1',
         surface:
-          'border-gray-a500 bg-gray-a100 text-ui-label data-checked:text-secondary data-checked:data-[theme=gray]:text-primary data-indeterminate:text-secondary data-indeterminate:data-[theme="gray]:text-primary',
+          'border-gray-a7 bg-gray-a3 text-accent-11 data-checked:text-accent-11 data-checked:data-[theme=gray]:text-accent-12 data-indeterminate:text-accent-11 data-indeterminate:data-[theme="gray]:text-accent-12',
       },
       theme: {
         gray: '',
@@ -58,9 +58,9 @@ function Checkbox({
       className={cn(
         checkboxVariants({ variant: resolvedVariant, theme: resolvedTheme }),
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
-        'focus-visible:outline-2 data-[variant=solid]:focus-visible:outline-offset-2 focus-visible:outline-focus',
+        'focus-visible:outline-2 data-[variant=solid]:focus-visible:outline-offset-2 focus-visible:outline-gray-8',
         resolvedVariant === 'solid' &&
-          'data-checked:focus-visible:outline-focus-fill data-indeterminate:focus-visible:outline-focus-fill',
+          'data-checked:focus-visible:outline-gray-8 data-indeterminate:focus-visible:outline-gray-8',
         className
       )}
       {...props}

@@ -79,7 +79,7 @@ function HeaderMobileActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
         <button
           type="button"
           onClick={onSearchOpen}
-          className="flex items-center justify-center rounded-md p-2 text-secondary hover:text-primary transition-colors"
+          className="flex items-center justify-center rounded-md p-2 text-gray-11 hover:text-gray-12 transition-colors"
           aria-label="Search"
         >
           <SearchIcon />
@@ -109,7 +109,7 @@ export function Header() {
   }, [showSearch]);
 
   return (
-    <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-dashed border-separator/50">
+    <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-dashed border-gray-a6/50">
       <NextLink href="/">
         <Logo />
       </NextLink>

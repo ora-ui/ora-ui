@@ -78,14 +78,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     h1: ({ className, ...props }: React.ComponentProps<'h1'>) => (
       <h1
-        className={cn('text-3xl font-semibold tracking-tight text-primary', className)}
+        className={cn('text-3xl font-semibold tracking-tight text-gray-12', className)}
         {...props}
       />
     ),
     h2: ({ className, ...props }: React.ComponentProps<'h2'>) => (
       <h2
         className={cn(
-          'mt-10 mb-2 scroll-m-20 text-2xl font-semibold tracking-tight text-primary',
+          'mt-10 mb-2 scroll-m-20 text-2xl font-semibold tracking-tight text-gray-12',
           '[&+h3]:mt-4 [&+p]:mt-3',
           className
         )}
@@ -95,7 +95,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     h3: ({ className, ...props }: React.ComponentProps<'h3'>) => (
       <h3
         className={cn(
-          'mt-8 scroll-m-20 text-xl font-medium tracking-tight text-primary',
+          'mt-8 scroll-m-20 text-xl font-medium tracking-tight text-gray-12',
           '[&+p]:mt-2',
           className
         )}
@@ -104,19 +104,19 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ),
     h4: ({ className, ...props }: React.ComponentProps<'h4'>) => (
       <h4
-        className={cn('mt-6 scroll-m-20 text-lg font-medium text-primary', className)}
+        className={cn('mt-6 scroll-m-20 text-lg font-medium text-gray-12', className)}
         {...props}
       />
     ),
     h5: ({ className, ...props }: React.ComponentProps<'h5'>) => (
       <h5
-        className={cn('mt-4 scroll-m-20 text-base font-medium text-primary', className)}
+        className={cn('mt-4 scroll-m-20 text-base font-medium text-gray-12', className)}
         {...props}
       />
     ),
     h6: ({ className, ...props }: React.ComponentProps<'h6'>) => (
       <h6
-        className={cn('mt-4 scroll-m-20 text-base font-medium text-primary', className)}
+        className={cn('mt-4 scroll-m-20 text-base font-medium text-gray-12', className)}
         {...props}
       />
     ),
@@ -124,7 +124,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       <p
         className={cn(
           'leading-relaxed not-first:mt-3',
-          '[&>code]:rounded-xs [&>code]:border [&>code]:border-dotted [&>code]:border-line [&>code]:bg-ui [&>code]:px-1 [&>code]:py-0.5',
+          '[&>code]:rounded-xs [&>code]:border [&>code]:border-dotted [&>code]:border-gray-a6 [&>code]:bg-gray-a3 [&>code]:px-1 [&>code]:py-0.5',
           className
         )}
         {...props}
@@ -135,7 +135,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ),
     a: ({ className, ...props }: React.ComponentProps<'a'>) => (
       <a
-        className={cn('font-medium underline underline-offset-4 hover:text-secondary', className)}
+        className={cn('font-medium underline underline-offset-4 hover:text-gray-11', className)}
         {...props}
       />
     ),
@@ -179,20 +179,20 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     },
     blockquote: ({ className, ...props }: React.ComponentProps<'blockquote'>) => (
       <blockquote
-        className={cn('mt-6 border-l-2 border-line pl-6 italic text-secondary', className)}
+        className={cn('mt-6 border-l-2 border-gray-a6 pl-6 italic text-gray-11', className)}
         {...props}
       />
     ),
     hr: ({ className, ...props }: React.ComponentProps<'hr'>) => (
-      <hr className={cn('my-8 border-line', className)} {...props} />
+      <hr className={cn('my-8 border-gray-a6', className)} {...props} />
     ),
     table: ({ className, ...props }: React.ComponentProps<'table'>) => (
-      <div className="my-6 w-full overflow-y-auto rounded-xl border border-line">
+      <div className="my-6 w-full overflow-y-auto rounded-xl border border-gray-a6">
         <table className={cn('relative w-full overflow-hidden text-sm', className)} {...props} />
       </div>
     ),
     tr: ({ className, ...props }: React.ComponentProps<'tr'>) => (
-      <tr className={cn('m-0 border-b border-line p-0', className)} {...props} />
+      <tr className={cn('m-0 border-b border-gray-a6 p-0', className)} {...props} />
     ),
     th: ({ className, ...props }: React.ComponentProps<'th'>) => (
       <th

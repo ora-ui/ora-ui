@@ -16,7 +16,7 @@ export function CodeBlockCommandBar({
   return (
     <div
       className={cn(
-        'flex items-center justify-end gap-1 border-b border-line bg-background p-1',
+        'flex items-center justify-end gap-1 border-b border-gray-a6 bg-background p-1',
         className
       )}
     >
@@ -69,7 +69,7 @@ export function CodeBlockCopyButton({
         aria-label="Copy code"
         variant="ghost"
         size="icon-sm"
-        className={cn('absolute top-2 right-2 text-muted hover:text-primary', className)}
+        className={cn('absolute top-2 right-2 text-gray-11 hover:text-gray-12', className)}
         onClick={handleCopy}
       >
         {copied ? <CheckIcon /> : <CopySimpleIcon />}

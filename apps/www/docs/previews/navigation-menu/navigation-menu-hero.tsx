@@ -27,7 +27,7 @@ function LinkCard({ title, description }: { title: string; description: string }
     <li>
       <NavigationMenuLink href="#">
         <span className="font-medium">{title}</span>
-        <span className="text-secondary">{description}</span>
+        <span className="text-gray-11">{description}</span>
       </NavigationMenuLink>
     </li>
   );

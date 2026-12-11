@@ -28,7 +28,7 @@ export default async function Page(props: PageProps) {
             {playgroundEntry && <OpenInPlayground component={playgroundEntry.component} />}
           </div>
           {page.data.description && (
-            <p className="text-base text-secondary">{page.data.description}</p>
+            <p className="text-base text-gray-11">{page.data.description}</p>
           )}
         </div>
         <div className="w-full flex-1">

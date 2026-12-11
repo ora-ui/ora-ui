@@ -19,13 +19,13 @@ async function SpecimenSection({ section }: { section: Section }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <h3 className="text-[15px] leading-6 font-medium text-primary">{section.title}</h3>
-      <div className="overflow-hidden rounded-2xl border border-border">
+      <h3 className="text-[15px] leading-6 font-medium text-gray-12">{section.title}</h3>
+      <div className="overflow-hidden rounded-2xl border border-gray-a7">
         <div className="flex min-h-40 flex-wrap items-center justify-center gap-x-10 gap-y-8 p-4 sm:p-8">
           {section.specimens.map(({ name, label, Component }) => (
             <figure key={name} className="flex min-w-0 grow flex-col items-center gap-3">
               <Component />
-              {captioned && <figcaption className="text-xs text-muted">{label}</figcaption>}
+              {captioned && <figcaption className="text-xs text-gray-11">{label}</figcaption>}
             </figure>
           ))}
         </div>
@@ -47,13 +47,13 @@ export default function Page() {
         />
       </aside>
 
-      <div className="relative m-1 rounded-2xl border border-border bg-ui-subtle lg:overflow-y-auto lg:overscroll-contain">
+      <div className="relative m-1 rounded-2xl border border-gray-a7 bg-gray-a2 lg:overflow-y-auto lg:overscroll-contain">
         <div className="mx-auto flex max-w-[760px] flex-col gap-24 px-4 py-12 sm:px-6">
           <header className="flex flex-col gap-1">
-            <h1 className="text-xl leading-6 font-semibold tracking-[-0.01em] text-primary">
+            <h1 className="text-xl leading-6 font-semibold tracking-[-0.01em] text-gray-12">
               Components
             </h1>
-            <p className="text-[13px] leading-5 text-secondary">
+            <p className="text-[13px] leading-5 text-gray-11">
               Every component, in every variant and state.
             </p>
           </header>
@@ -67,7 +67,7 @@ export default function Page() {
             >
               <h2
                 id={`${sheet.name}-title`}
-                className="border-b border-border pb-7 text-xl leading-6 font-semibold tracking-[-0.01em] text-primary"
+                className="border-b border-gray-a7 pb-7 text-xl leading-6 font-semibold tracking-[-0.01em] text-gray-12"
               >
                 {sheet.title}
               </h2>

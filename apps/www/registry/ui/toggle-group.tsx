@@ -13,10 +13,10 @@ const toggleGroupVariants = cva(['group/toggle-group flex w-fit'], {
   variants: {
     variant: {
       none: '',
-      outline: 'rounded-dynamic border border-line-ui',
-      surface: 'rounded-dynamic border border-line-ui bg-ui/50',
-      soft: 'rounded-dynamic bg-ui',
-      solid: 'rounded-dynamic bg-fill',
+      outline: 'rounded-dynamic border border-gray-a7',
+      surface: 'rounded-dynamic border border-gray-a7 bg-gray-a3/50',
+      soft: 'rounded-dynamic bg-gray-a3',
+      solid: 'rounded-dynamic bg-gray-12',
     },
     orientation: {
       horizontal: 'flex-row items-center',

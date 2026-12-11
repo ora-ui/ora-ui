@@ -8,7 +8,7 @@ export default function AvatarWithBadge() {
         alt="User avatar"
       />
       <AvatarFallback>AB</AvatarFallback>
-      <AvatarBadge className="bg-success-700" />
+      <AvatarBadge className="bg-success-9" />
     </Avatar>
   );
 }

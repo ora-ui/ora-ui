@@ -12,7 +12,10 @@ export function CodeBlockRoot({
 }) {
   return (
     <div
-      className={cn('relative mt-3 mb-5 overflow-hidden rounded-md border border-line', className)}
+      className={cn(
+        'relative mt-3 mb-5 overflow-hidden rounded-md border border-gray-a6',
+        className
+      )}
     >
       {children}
     </div>

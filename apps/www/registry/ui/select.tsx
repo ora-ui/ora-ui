@@ -86,7 +86,7 @@ function SelectIcon(props: React.ComponentProps<typeof SelectPrimitive.Icon>) {
 }
 
 const selectContentBaseStyles = [
-  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-overlay text-primary shadow-md ring-1 ring-line duration-100',
+  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100',
   'data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -154,7 +154,7 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
-      className={cn('px-1.5 py-1 text-xs text-muted', className)}
+      className={cn('px-1.5 py-1 text-xs text-gray-11', className)}
       {...props}
     />
   );
@@ -168,12 +168,12 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'relative flex w-full cursor-default items-center gap-1.5 h-7 text-sm text-gray-950 outline-hidden select-none',
+        'relative flex w-full cursor-default items-center gap-1.5 h-7 text-sm text-gray-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
         iconStart ? 'pl-7 pr-2' : 'pl-1.5 pr-8',
         variant === 'solid'
-          ? 'data-highlighted:bg-solid data-highlighted:text-on-solid data-highlighted:**:text-on-solid'
-          : 'data-highlighted:bg-interactive data-highlighted:text-(--menu-item-highlight-text)',
+          ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
+          : 'data-highlighted:bg-accent-a4 data-highlighted:text-(--menu-item-highlight-text)',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
@@ -203,7 +203,7 @@ function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Prop
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn('pointer-events-none -mx-1 my-1 h-px bg-line', className)}
+      className={cn('pointer-events-none -mx-1 my-1 h-px bg-gray-a6', className)}
       {...props}
     />
   );
@@ -217,7 +217,7 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-overlay py-1 text-muted [&_svg:not([class*='size-'])]:size-4",
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-panel py-1 text-gray-11 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -235,7 +235,7 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-overlay py-1 text-muted [&_svg:not([class*='size-'])]:size-4",
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-panel py-1 text-gray-11 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

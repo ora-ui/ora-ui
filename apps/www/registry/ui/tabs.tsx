@@ -26,7 +26,7 @@ function TabsSurface({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       data-slot="tabs-surface"
-      className={cn('w-fit rounded-md bg-hover/50 p-1 dark:bg-surface-2', className)}
+      className={cn('w-fit rounded-md bg-gray-a4/50 p-1 dark:bg-gray-a3', className)}
       {...props}
     />
   );
@@ -70,7 +70,7 @@ function TabsList({
               'bottom-0 left-0 rounded-sm',
               'h-(--active-tab-height) w-(--active-tab-width)',
               'translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom)',
-              isSoft ? 'bg-active/75' : 'bg-fill',
+              isSoft ? 'bg-gray-a5/75' : 'bg-gray-12',
             ]
           )}
         />
@@ -91,10 +91,10 @@ function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
         'relative inline-flex cursor-default select-none items-center justify-center rounded-sm',
         'data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start',
         'whitespace-nowrap px-2 py-1 text-sm font-medium',
-        'text-secondary hover:not-data-active:text-primary data-active:transition-colors',
-        isSoft ? 'data-active:text-primary' : 'data-active:text-on-fill',
-        'focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2',
-        'data-disabled:pointer-events-none data-disabled:text-disabled',
+        'text-gray-11 hover:not-data-active:text-gray-12 data-active:transition-colors',
+        isSoft ? 'data-active:text-gray-12' : 'data-active:text-gray-1',
+        'focus-visible:outline-2 focus-visible:outline-gray-8 focus-visible:outline-offset-2',
+        'data-disabled:pointer-events-none data-disabled:text-gray-a8',
         className
       )}
       {...props}

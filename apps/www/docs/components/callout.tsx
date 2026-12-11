@@ -28,16 +28,16 @@ function Callout({
   return (
     <div
       data-theme={theme}
-      className={cn('my-6 rounded-lg border border-line-ui bg-ui px-4 py-3.5', className)}
+      className={cn('my-6 rounded-lg border border-gray-a7 bg-gray-a3 px-4 py-3.5', className)}
       {...props}
     >
       {(icon || title) && (
-        <div className="mb-2 flex items-center gap-2 font-medium text-primary">
+        <div className="mb-2 flex items-center gap-2 font-medium text-gray-12">
           {icon}
           {title && <span>{title}</span>}
         </div>
       )}
-      <div className="text-sm leading-relaxed text-secondary">{children}</div>
+      <div className="text-sm leading-relaxed text-gray-11">{children}</div>
     </div>
   );
 }

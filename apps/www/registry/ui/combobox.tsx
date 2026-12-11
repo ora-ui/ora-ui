@@ -33,15 +33,15 @@ const densityPad: Record<ComboboxDensity, string> = {
 
 const comboboxInputGroupVariants = cva(
   [
-    'not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:border-focus not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:outline-2 not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:outline-focus',
+    'not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:border-gray-8 not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:outline-2 not-in-data-[slot=combobox-content]:has-[[data-slot=combobox-input]:focus-visible]:outline-gray-8',
     'has-[button]:pr-1 has-[[data-slot=combobox-chips]]:h-auto has-[[data-slot=combobox-chips]]:min-h-9',
   ],
   {
     variants: {
       variant: {
-        surface: 'bg-ui-subtle border-border',
-        outline: 'border-border shadow-2xs',
-        soft: 'bg-ui border-transparent',
+        surface: 'bg-gray-a2 border-gray-a7',
+        outline: 'border-gray-a7 shadow-2xs',
+        soft: 'bg-gray-a3 border-transparent',
       },
     },
     defaultVariants: {
@@ -135,7 +135,7 @@ function ComboboxChip({ className, children, ...props }: ComboboxPrimitive.Chip.
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        'flex h-6 w-fit cursor-default items-center gap-1 rounded-[max(calc(var(--radius)-4px),2px)] bg-interactive pr-0.5 pl-1.5 text-xs font-medium whitespace-nowrap text-primary outline-none data-highlighted:bg-interactive-strong has-disabled:opacity-50',
+        'flex h-6 w-fit cursor-default items-center gap-1 rounded-[max(calc(var(--radius)-4px),2px)] bg-gray-a4 pr-0.5 pl-1.5 text-xs font-medium whitespace-nowrap text-gray-12 outline-none data-highlighted:bg-gray-a5 has-disabled:opacity-50',
         className
       )}
       {...props}
@@ -151,7 +151,7 @@ function ComboboxChipRemove({ className, children, ...props }: ComboboxPrimitive
       data-slot="combobox-chip-remove"
       aria-label={children ? undefined : 'Remove'}
       className={cn(
-        "flex size-5 items-center justify-center rounded-[inherit] text-muted outline-none hover:bg-interactive-subtle hover:text-primary focus-visible:outline-2 focus-visible:outline-ring [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
+        "flex size-5 items-center justify-center rounded-[inherit] text-gray-11 outline-none hover:bg-gray-a3 hover:text-gray-12 focus-visible:outline-2 focus-visible:outline-gray-8 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -162,7 +162,7 @@ function ComboboxChipRemove({ className, children, ...props }: ComboboxPrimitive
 }
 
 const comboboxContentBaseStyles = [
-  'group/combobox-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-overlay text-primary shadow-md ring-1 ring-line duration-100',
+  'group/combobox-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-panel text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -246,11 +246,11 @@ function ComboboxItem({
       data-slot="combobox-item"
       data-variant={variant}
       className={cn(
-        'relative flex h-7 w-full cursor-default items-center gap-1.5 pr-8 pl-1.5 text-sm text-gray-950 outline-hidden select-none',
+        'relative flex h-7 w-full cursor-default items-center gap-1.5 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
         variant === 'solid'
-          ? 'data-highlighted:bg-solid data-highlighted:text-on-solid data-highlighted:**:text-on-solid'
-          : 'data-highlighted:bg-interactive data-highlighted:text-(--menu-item-highlight-text)',
+          ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
+          : 'data-highlighted:bg-accent-a4 data-highlighted:text-(--menu-item-highlight-text)',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -287,7 +287,7 @@ function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Pro
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
-      className={cn('px-1.5 py-1 text-xs text-muted', className)}
+      className={cn('px-1.5 py-1 text-xs text-gray-11', className)}
       {...props}
     />
   );
@@ -297,7 +297,7 @@ function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={cn('pointer-events-none -mx-1 my-1 h-px bg-line', className)}
+      className={cn('pointer-events-none -mx-1 my-1 h-px bg-gray-a6', className)}
       {...props}
     />
   );
@@ -307,7 +307,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={cn('px-2 py-3 text-center text-sm text-muted empty:m-0 empty:p-0', className)}
+      className={cn('px-2 py-3 text-center text-sm text-gray-11 empty:m-0 empty:p-0', className)}
       {...props}
     />
   );
@@ -317,7 +317,7 @@ function ComboboxStatus({ className, ...props }: ComboboxPrimitive.Status.Props)
   return (
     <ComboboxPrimitive.Status
       data-slot="combobox-status"
-      className={cn('px-2 py-1.5 text-xs text-muted empty:m-0 empty:p-0', className)}
+      className={cn('px-2 py-1.5 text-xs text-gray-11 empty:m-0 empty:p-0', className)}
       {...props}
     />
   );

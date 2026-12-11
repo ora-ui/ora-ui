@@ -8,15 +8,14 @@ import { cn } from '@/registry/lib/utils';
  * Slots: badge
  */
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[min(var(--radius),max(8px,calc(var(--radius)-10px)))] border border-transparent whitespace-nowrap font-medium text-ui-label focus-visible:outline-2 focus-visible:outline-focus [&>svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
+  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[min(var(--radius),max(8px,calc(var(--radius)-10px)))] border border-transparent whitespace-nowrap font-medium text-accent-11 focus-visible:outline-2 focus-visible:outline-gray-8 [&>svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
   {
     variants: {
       variant: {
-        solid:
-          'bg-fill text-on-fill focus-visible:outline-focus-fill focus-visible:outline-offset-2',
-        soft: 'bg-ui',
-        outline: 'border-line-ui bg-transparent',
-        surface: 'border-line-ui bg-ui/40',
+        solid: 'bg-gray-12 text-gray-1 focus-visible:outline-gray-8 focus-visible:outline-offset-2',
+        soft: 'bg-accent-a3',
+        outline: 'border-gray-a7 bg-transparent',
+        surface: 'border-gray-a7 bg-accent-a3/40',
       },
       size: {
         default: 'min-w-4.5 h-5 px-1.5 text-xs',

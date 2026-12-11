@@ -7,7 +7,7 @@ import { cn } from '@/registry/lib/utils';
 type Theme = 'gray' | 'accent' | 'destructive' | (string & {});
 
 const linkVariants = cva(
-  'decoration-1 decoration-secondary underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-focus rounded-xs',
+  'decoration-1 decoration-accent-11 underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-gray-8 rounded-xs',
   {
     variants: {
       underline: {
@@ -17,8 +17,8 @@ const linkVariants = cva(
       },
       theme: {
         gray: '',
-        accent: 'text-secondary',
-        destructive: 'text-secondary',
+        accent: 'text-accent-11',
+        destructive: 'text-accent-11',
       },
     },
     defaultVariants: {

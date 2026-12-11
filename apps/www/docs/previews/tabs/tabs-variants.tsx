@@ -9,13 +9,13 @@ export function TabsSoft() {
         <TabsTab value="reports">Reports</TabsTab>
       </TabsList>
       <TabsPanel value="overview">
-        <p className="mt-4 text-sm text-secondary">Overview content</p>
+        <p className="mt-4 text-sm text-gray-11">Overview content</p>
       </TabsPanel>
       <TabsPanel value="analytics">
-        <p className="mt-4 text-sm text-secondary">Analytics content</p>
+        <p className="mt-4 text-sm text-gray-11">Analytics content</p>
       </TabsPanel>
       <TabsPanel value="reports">
-        <p className="mt-4 text-sm text-secondary">Reports content</p>
+        <p className="mt-4 text-sm text-gray-11">Reports content</p>
       </TabsPanel>
     </Tabs>
   );
@@ -30,13 +30,13 @@ export function TabsSolid() {
         <TabsTab value="reports">Reports</TabsTab>
       </TabsList>
       <TabsPanel value="overview">
-        <p className="mt-4 text-sm text-secondary">Overview content</p>
+        <p className="mt-4 text-sm text-gray-11">Overview content</p>
       </TabsPanel>
       <TabsPanel value="analytics">
-        <p className="mt-4 text-sm text-secondary">Analytics content</p>
+        <p className="mt-4 text-sm text-gray-11">Analytics content</p>
       </TabsPanel>
       <TabsPanel value="reports">
-        <p className="mt-4 text-sm text-secondary">Reports content</p>
+        <p className="mt-4 text-sm text-gray-11">Reports content</p>
       </TabsPanel>
     </Tabs>
   );

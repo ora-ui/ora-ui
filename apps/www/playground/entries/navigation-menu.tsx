@@ -30,7 +30,7 @@ function Panel({ links }: { links: PanelLink[] }) {
         <li key={link.title}>
           <NavigationMenuLink href="#">
             <span className="font-medium">{link.title}</span>
-            <span className="text-secondary">{link.description}</span>
+            <span className="text-gray-11">{link.description}</span>
           </NavigationMenuLink>
         </li>
       ))}

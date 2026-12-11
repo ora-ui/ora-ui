@@ -6,18 +6,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 
 const buttonVariants = cva(
-  "group/button inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-dynamic text-sm text-ui-label font-medium select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3 shrink-0 [&_svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-ring aria-expanded:data-[icon=inline-start]:pl-7! data-[slot=select-trigger]:font-normal",
+  "group/button inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-dynamic text-sm text-accent-11 font-medium select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3 shrink-0 [&_svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-accent-8 aria-expanded:data-[icon=inline-start]:pl-7! data-[slot=select-trigger]:font-normal",
   {
     variants: {
       variant: {
         solid:
-          'bg-solid text-on-solid hover:bg-solid-interactive active:bg-solid-interactive aria-expanded:bg-solid-interactive focus-visible:outline-ring focus-visible:outline-offset-2',
+          'bg-accent-9 text-accent-contrast hover:bg-accent-10 active:bg-accent-10 aria-expanded:bg-accent-10 focus-visible:outline-accent-8 focus-visible:outline-offset-2',
         outline:
-          'border border-border bg-transparent hover:bg-ui-subtle active:bg-interactive-subtle aria-expanded:bg-ui-subtle',
+          'border border-accent-a7 bg-transparent hover:bg-accent-a2 active:bg-accent-a3 aria-expanded:bg-accent-a2',
         surface:
-          'border border-border bg-ui-subtle hover:border-border-strong active:bg-interactive-subtle aria-expanded:border-border-strong',
-        soft: 'bg-ui hover:bg-interactive active:bg-interactive-strong aria-expanded:bg-interactive',
-        ghost: 'hover:bg-interactive-subtle active:bg-interactive aria-expanded:bg-interactive',
+          'border border-accent-a7 bg-accent-a2 hover:border-accent-a8 active:bg-accent-a3 aria-expanded:border-accent-a8',
+        soft: 'bg-accent-a3 hover:bg-accent-a4 active:bg-accent-a5 aria-expanded:bg-accent-a4',
+        ghost: 'hover:bg-accent-a3 active:bg-accent-a4 aria-expanded:bg-accent-a4',
       },
       size: {
         sm: "h-7 gap-1.5 px-2 has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",

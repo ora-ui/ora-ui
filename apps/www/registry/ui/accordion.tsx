@@ -9,7 +9,7 @@ import { cn } from '@/registry/lib/utils';
 const accordionVariants = cva('flex flex-col justify-center text-sm', {
   variants: {
     bordered: {
-      true: 'outline outline-border-subtle rounded-md',
+      true: 'outline outline-gray-a6 rounded-md',
     },
   },
   defaultVariants: {
@@ -18,7 +18,7 @@ const accordionVariants = cva('flex flex-col justify-center text-sm', {
 });
 
 const accordionItemVariants = cva(
-  'group/accordion-item border-b border-border-subtle in-data-bordered:last:border-b-0',
+  'group/accordion-item border-b border-gray-a6 in-data-bordered:last:border-b-0',
   {
     variants: {
       variant: {
@@ -74,10 +74,10 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         data-icon-position={iconPosition}
         className={cn(
-          'group relative flex w-full items-center gap-2 py-2 px-3 text-left font-normal focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-ring',
+          'group relative flex w-full items-center gap-2 py-2 px-3 text-left font-normal focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-gray-8',
           'data-[icon-position=end]:justify-between data-[icon-position=start]:flex-row-reverse data-[icon-position=start]:justify-end',
-          'in-data-[variant=underline]:hover:underline in-data-[variant=underline]:hover:decoration-1 in-data-[variant=underline]:underline-offset-2 in-data-[variant=underline]:decoration-secondary',
-          'in-data-[variant=soft]:hover:bg-interactive-subtle in-data-[variant=soft]:aria-expanded:bg-interactive',
+          'in-data-[variant=underline]:hover:underline in-data-[variant=underline]:hover:decoration-1 in-data-[variant=underline]:underline-offset-2 in-data-[variant=underline]:decoration-gray-11',
+          'in-data-[variant=soft]:hover:bg-gray-a3 in-data-[variant=soft]:aria-expanded:bg-gray-a4',
           // soft variant paints a square bg into the bordered root's rounded
           // corners; round the trigger to inscribe inside the outline. last item's
           // bottom only rounds while collapsed (open, the panel is the bottom edge).
@@ -94,7 +94,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon
           data-slot="accordion-trigger-icon-default"
-          className="size-4 shrink-0 text-secondary motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:rotate-180"
+          className="size-4 shrink-0 text-gray-11 motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -105,7 +105,7 @@ function AccordionContent({ className, children, ...props }: AccordionPrimitive.
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden text-secondary motion-safe:transition-[height] motion-safe:ease-out data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden text-gray-11 motion-safe:transition-[height] motion-safe:ease-out data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div className={cn('p-3', className)}>{children}</div>

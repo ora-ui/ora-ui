@@ -38,7 +38,7 @@ export default function CheckboxGroupNested() {
         />
         <span className="text-sm font-medium text-foreground">All genres</span>
       </label>
-      <div className="ml-6 flex flex-col gap-2 border-l border-line-subtle pl-4">
+      <div className="ml-6 flex flex-col gap-2 border-l border-gray-a6 pl-4">
         <label className="flex items-center gap-2">
           <Checkbox value="pop" />
           <span className="text-sm text-foreground">Pop</span>
@@ -62,7 +62,7 @@ export default function CheckboxGroupNested() {
             />
             <span className="text-sm font-medium text-foreground">Electronic</span>
           </label>
-          <div className="ml-6 flex flex-col gap-2 border-l border-line-subtle pl-4">
+          <div className="ml-6 flex flex-col gap-2 border-l border-gray-a6 pl-4">
             {ELECTRONIC.map((item) => (
               <label key={item.value} className="flex items-center gap-2">
                 <Checkbox value={item.value} />

@@ -16,7 +16,7 @@ function SearchInputIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-muted"
+      className="shrink-0 text-gray-11"
     >
       <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.5" />
       <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -32,7 +32,7 @@ function SpinnerIcon() {
       viewBox="0 0 14 14"
       fill="none"
       aria-hidden="true"
-      className="animate-spin shrink-0 text-muted"
+      className="animate-spin shrink-0 text-gray-11"
     >
       <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.3" />
       <path
@@ -53,7 +53,7 @@ function PageIcon() {
       viewBox="0 0 13 13"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-muted mt-px"
+      className="shrink-0 text-gray-11 mt-px"
     >
       <rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.2" />
       <path
@@ -74,7 +74,7 @@ function HeadingIcon() {
       viewBox="0 0 13 13"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-muted mt-px"
+      className="shrink-0 text-gray-11 mt-px"
     >
       <path
         d="M2 3V10M2 6.5H7.5M7.5 3V10"
@@ -108,17 +108,17 @@ function ResultItem({ result, active, onMouseEnter, onClick }: ResultItemProps) 
         onMouseEnter={onMouseEnter}
         className={cn(
           'flex items-start gap-2.5 px-3 py-2.5 mx-2 rounded-md text-sm cursor-pointer transition-colors no-underline',
-          isPage ? 'font-medium text-primary' : 'text-secondary',
-          active ? 'bg-hover text-primary' : 'hover:bg-hover'
+          isPage ? 'font-medium text-gray-12' : 'text-gray-11',
+          active ? 'bg-gray-a4 text-gray-12' : 'hover:bg-gray-a4'
         )}
       >
         <span className="mt-0.5">{isPage ? <PageIcon /> : <HeadingIcon />}</span>
         <div className="flex flex-col gap-0.5 min-w-0">
           {result.breadcrumbs && result.breadcrumbs.length > 0 && !isPage && (
-            <span className="text-xs text-muted truncate">{result.breadcrumbs.join(' › ')}</span>
+            <span className="text-xs text-gray-11 truncate">{result.breadcrumbs.join(' › ')}</span>
           )}
           <span
-            className="leading-snug [&_mark]:bg-transparent [&_mark]:text-primary [&_mark]:font-semibold"
+            className="leading-snug [&_mark]:bg-transparent [&_mark]:text-gray-12 [&_mark]:font-semibold"
             dangerouslySetInnerHTML={{ __html: result.content }}
           />
         </div>
@@ -170,12 +170,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/40 transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
         <DialogPrimitive.Popup
-          className="fixed left-1/2 top-[10vh] z-50 w-full max-w-lg -translate-x-1/2 rounded-xl border border-line-subtle bg-overlay shadow-xl outline-none transition-[opacity,transform] duration-150 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0"
+          className="fixed left-1/2 top-[10vh] z-50 w-full max-w-lg -translate-x-1/2 rounded-xl border border-gray-a6 bg-panel shadow-xl outline-none transition-[opacity,transform] duration-150 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:opacity-0"
           onAnimationEnd={() => {
             if (open) inputRef.current?.focus();
           }}
         >
-          <div className="flex items-center gap-3 border-b border-line-subtle px-3.5">
+          <div className="flex items-center gap-3 border-b border-gray-a6 px-3.5">
             <SearchInputIcon />
             <input
               ref={inputRef}
@@ -183,7 +183,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Search docs..."
-              className="flex-1 bg-transparent py-3.5 text-sm text-primary placeholder:text-muted outline-none"
+              className="flex-1 bg-transparent py-3.5 text-sm text-gray-12 placeholder:text-gray-11 outline-none"
               autoComplete="off"
               spellCheck={false}
             />
@@ -207,24 +207,24 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                 ))}
               </ul>
             ) : search && !query.isLoading ? (
-              <p className="px-4 py-8 text-center text-sm text-secondary">
+              <p className="px-4 py-8 text-center text-sm text-gray-11">
                 No results for &ldquo;{search}&rdquo;
               </p>
             ) : (
-              <p className="px-4 py-8 text-center text-sm text-muted">
+              <p className="px-4 py-8 text-center text-sm text-gray-11">
                 Type to search documentation&hellip;
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-3 border-t border-line-subtle px-4 py-2.5">
-            <span className="text-xs text-muted">
+          <div className="flex items-center gap-3 border-t border-gray-a6 px-4 py-2.5">
+            <span className="text-xs text-gray-11">
               <kbd className="font-sans">↑↓</kbd> navigate
             </span>
-            <span className="text-xs text-muted">
+            <span className="text-xs text-gray-11">
               <kbd className="font-sans">↵</kbd> open
             </span>
-            <span className="text-xs text-muted">
+            <span className="text-xs text-gray-11">
               <kbd className="font-sans">esc</kbd> close
             </span>
           </div>

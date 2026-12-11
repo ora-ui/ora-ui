@@ -82,13 +82,13 @@ export default function DialogScrollable() {
             {RELEASE_NOTES.map(({ version, date, changes }) => (
               <div key={version} className="flex flex-col gap-2">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-sm font-medium text-primary">v{version}</span>
-                  <span className="text-xs text-muted">{date}</span>
+                  <span className="text-sm font-medium text-gray-12">v{version}</span>
+                  <span className="text-xs text-gray-11">{date}</span>
                 </div>
                 <ul className="flex flex-col gap-1">
                   {changes.map((change) => (
-                    <li key={change} className="flex gap-2 text-sm text-secondary">
-                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-muted" />
+                    <li key={change} className="flex gap-2 text-sm text-gray-11">
+                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-gray-11" />
                       {change}
                     </li>
                   ))}

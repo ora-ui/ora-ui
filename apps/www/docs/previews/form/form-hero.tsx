@@ -19,7 +19,7 @@ export default function FormHero() {
         <FieldDescription>Must be at least 8 characters.</FieldDescription>
         <FieldError />
       </Field>
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
         <Checkbox name="remember" />
         Remember me for 30 days
       </label>

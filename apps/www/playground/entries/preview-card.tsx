@@ -70,7 +70,7 @@ export const previewCardEntry: EntrySchema = {
           className="flex flex-col gap-1"
         >
           <p className="font-medium">{inputs.title as string}</p>
-          <p className="text-secondary">{inputs.description as string}</p>
+          <p className="text-gray-11">{inputs.description as string}</p>
         </PreviewCardContent>
       </PreviewCard>
     );
