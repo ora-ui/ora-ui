@@ -72,6 +72,51 @@ describe('check-conventions', () => {
     );
   });
 
+  const chip = (classes: string) =>
+    `export function Chip() { return <span data-slot="chip" className={cn('${classes}')} />; }`;
+
+  it('flags old role names, old 50 to 950 steps and old step variables', () => {
+    component(
+      'chip',
+      chip('bg-solid hover:text-primary border-border-subtle bg-gray-a200 bg-(--accent-500)')
+    );
+    expect(keys()).toEqual([
+      'chip:old-colour:bg-solid',
+      'chip:old-colour:text-primary',
+      'chip:old-colour:border-border-subtle',
+      'chip:old-colour:bg-gray-a200',
+      'chip:old-colour:bg-(--accent-500)',
+    ]);
+  });
+
+  it('flags hue names, from Tailwind or from the scales', () => {
+    component('chip', chip('bg-blue-500 text-red-11/80 bg-(--scale-green-9)'));
+    expect(keys()).toEqual([
+      'chip:hue-name:bg-blue-500',
+      'chip:hue-name:text-red-11',
+      'chip:hue-name:bg-(--scale-green-9)',
+    ]);
+  });
+
+  it('flags text in steps 2 to 5 and alpha step 1', () => {
+    component('chip', chip('text-gray-3 text-accent-a5 text-gray-a1'));
+    expect(keys()).toEqual([
+      'chip:faint-text:text-gray-3',
+      'chip:faint-text:text-accent-a5',
+      'chip:faint-text:text-gray-a1',
+    ]);
+  });
+
+  it('allows role scale steps, step 1 text on a fill, and non-colour utilities', () => {
+    component(
+      'chip',
+      chip(
+        'bg-gray-12 text-gray-1 bg-accent-9 text-accent-contrast border-gray-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
+      )
+    );
+    expect(keys()).toEqual([]);
+  });
+
   it('lets a baselined violation through', () => {
     component('chip', `export function ChipText() { return <span />; }`);
     expect(checkConventions(root, ['chip:data-slot:ChipText'])).toMatchObject({

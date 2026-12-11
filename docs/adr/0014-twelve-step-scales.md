@@ -196,7 +196,8 @@ that wiring. One ancestor attribute themes a whole region instead.
   each component on the specimen sheet. The codemod is
   `apps/www/scripts/codemods/twelve-step.mjs`.
 - Add a convention check that fails on old role names, on hue names in
-  components, and on text in steps 1 to 5.
+  components, and on text in steps 2 to 5. Step 1 stays allowed as the text
+  on a step 12 fill. The check is in `apps/www/scripts/check-conventions.ts`.
 - Move the ramp generator into the repo.
 - Add the `prefers-contrast: more` rule to the generator. Decide whether
   it also strengthens borders, for example step 6 to step 7.

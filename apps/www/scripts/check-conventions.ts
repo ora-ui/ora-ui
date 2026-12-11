@@ -2,7 +2,14 @@ import fs from 'fs';
 import path from 'path';
 import ts from 'typescript';
 
-type RuleId = 'data-slot' | 'docs-page' | 'playground-entry' | 'install-file';
+type RuleId =
+  | 'data-slot'
+  | 'docs-page'
+  | 'playground-entry'
+  | 'install-file'
+  | 'old-colour'
+  | 'hue-name'
+  | 'faint-text';
 
 interface Violation {
   component: string;
@@ -16,13 +23,14 @@ interface Component {
 }
 
 interface Rule {
-  section: string;
+  see: string;
   find: (component: Component, wwwRoot: string) => Violation[];
   problem: (v: Violation) => string;
   fix: (v: Violation) => string;
 }
 
 const ARCHETYPES = 'docs/patterns/archetypes.md';
+const STEP_JOBS = 'docs/adr/0014-twelve-step-scales.md#each-step-has-a-job';
 const BASELINE_FILE = 'scripts/conventions-baseline.json';
 
 export const violationKey = (v: Violation) =>
@@ -85,7 +93,7 @@ function fileRule(
   rule: RuleId
 ): Rule {
   return {
-    section: 'docs-page-playground-entry-and-install-file',
+    see: `${ARCHETYPES}#docs-page-playground-entry-and-install-file`,
     find: ({ slug }, wwwRoot) =>
       fs.existsSync(path.join(wwwRoot, relPath(slug))) ? [] : [{ component: slug, rule }],
     problem: () => `no ${what}`,
@@ -93,9 +101,97 @@ function fileRule(
   };
 }
 
+const ROLE_SCALES = 'gray|accent|success|warning|destructive';
+
+const OLD_ROLES = new Set([
+  'active',
+  'border',
+  'border-strong',
+  'border-subtle',
+  'disabled',
+  'fill',
+  'focus',
+  'focus-fill',
+  'hover',
+  'interactive',
+  'interactive-strong',
+  'interactive-subtle',
+  'line',
+  'line-subtle',
+  'line-ui',
+  'muted',
+  'on-fill',
+  'on-solid',
+  'overlay',
+  'primary',
+  'ring',
+  'secondary',
+  'separator',
+  'solid',
+  'solid-interactive',
+  'subtle',
+  'surface-1',
+  'surface-2',
+  'ui',
+  'ui-label',
+  'ui-subtle',
+]);
+
+const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
+/* Step 1 stays allowed because it is the text on a step 12 fill. */
+const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
+const HUE =
+  /^(scale-)?(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
+const COLOUR_UTILITY =
+  /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;
+const LINE_STYLE_UTILITIES = new Set(['border', 'outline', 'decoration', 'divide']);
+
+interface ColourClass {
+  utility: string;
+  colour: string;
+  token: string;
+}
+
+function colourClasses(source: ts.SourceFile): ColourClass[] {
+  const classes: ColourClass[] = [];
+  walk(source, (n) => {
+    if (!ts.isStringLiteralLike(n) && !ts.isTemplateLiteralToken(n)) return;
+    for (const raw of n.text.split(/\s+/)) {
+      const token = raw
+        .split(':')
+        .pop()!
+        .replace(/^[!-]+|!$/g, '')
+        .replace(/\/[\w.[\]]+$/, '');
+      const match = COLOUR_UTILITY.exec(token);
+      if (!match) continue;
+      const [, utility, value] = match;
+      const colour = value.replace(/^\(--(?:color-)?(.+)\)$/, '$1');
+      classes.push({ utility: utility.replace(/-[xytrblse]$/, ''), colour, token });
+    }
+  });
+  return classes;
+}
+
+function colourRule(
+  rule: RuleId,
+  matches: (c: ColourClass) => boolean,
+  problem: (part: string) => string,
+  fix: string
+): Rule {
+  return {
+    see: STEP_JOBS,
+    find: ({ slug, source }) =>
+      colourClasses(source)
+        .filter(matches)
+        .map((c) => ({ component: slug, rule, part: c.token })),
+    problem: (v) => problem(v.part!),
+    fix: () => fix,
+  };
+}
+
 const RULES: Record<RuleId, Rule> = {
   'data-slot': {
-    section: 'data-attributes',
+    see: `${ARCHETYPES}#data-attributes`,
     find: ({ slug, source }) =>
       [...exportedComponents(source)]
         .filter(([, fn]) => {
@@ -140,6 +236,26 @@ const RULES: Record<RuleId, Rule> = {
     'published install file',
     () => '`pnpm --filter www build:registry` writes it',
     'install-file'
+  ),
+  'old-colour': colourRule(
+    'old-colour',
+    ({ utility, colour }) =>
+      OLD_STEP.test(colour) ||
+      (OLD_ROLES.has(colour) && !(colour === 'solid' && LINE_STYLE_UTILITIES.has(utility))),
+    (part) => `${part} uses a colour name from before the twelve-step scales`,
+    'use a role scale step, such as bg-accent-9, text-gray-11 or border-gray-a7'
+  ),
+  'hue-name': colourRule(
+    'hue-name',
+    ({ colour }) => HUE.test(colour),
+    (part) => `${part} names a hue`,
+    'use a role scale (gray, accent, success, warning or destructive). data-accent picks the hue'
+  ),
+  'faint-text': colourRule(
+    'faint-text',
+    ({ utility, colour }) => utility === 'text' && FAINT_STEP.test(colour),
+    (part) => `${part} sets text in steps 2 to 5, which are backgrounds`,
+    'use step 11 or 12 for text'
   ),
 };
 
@@ -193,7 +309,7 @@ export function formatViolation(v: Violation): string {
   return [
     `${v.component}: ${rule.problem(v)} [${violationKey(v)}]`,
     `  fix: ${rule.fix(v)}`,
-    `  see: ${ARCHETYPES}#${rule.section}`,
+    `  see: ${rule.see}`,
   ].join('\n');
 }
 

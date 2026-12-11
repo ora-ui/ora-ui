@@ -94,7 +94,7 @@ function MenubarTrigger({
       data-slot="menubar-trigger"
       data-variant={resolvedVariant}
       className={cn(
-        "inline-flex h-7.5 shrink-0 items-center justify-start gap-1.5 rounded-(--menu-item-radius) px-3 text-sm font-medium whitespace-nowrap text-gray-12 select-none hover:bg-(--gray-a200) focus-visible:outline-2 focus-visible:outline-accent-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+        "inline-flex h-7.5 shrink-0 items-center justify-start gap-1.5 rounded-(--menu-item-radius) px-3 text-sm font-medium whitespace-nowrap text-gray-12 select-none hover:bg-gray-a4 focus-visible:outline-2 focus-visible:outline-accent-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
         resolvedVariant === 'solid'
           ? 'data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-popup-open:hover:bg-accent-9'
           : 'data-popup-open:bg-accent-a4 data-popup-open:text-accent-12',
