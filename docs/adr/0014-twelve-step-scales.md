@@ -119,6 +119,27 @@ Every scale defaults to step 9, gray included. Many people expect the
 high-contrast gray, but forcing it would be unnatural, so the default
 stays the sensible one. The docs show how to turn high contrast on.
 
+### System contrast settings stack on top
+
+`data-contrast` is a design choice. Two operating system settings sit
+beside it, and the CSS handles each one separately.
+
+`prefers-contrast: more` reports the user's "Increase contrast" setting on
+macOS, iOS, Windows, and Android. When it matches, the generated CSS applies
+the high-contrast mapping to the whole page. The user's setting wins over
+our default, because it is an accessibility need, not a style choice.
+Radix Themes does not connect its high-contrast option to this setting, so
+this part is ours.
+
+`forced-colors: active` reports a Windows contrast theme. The browser
+replaces our colours with the user's system colours, so no scale or
+`data-contrast` value has any effect. A control that relies on a background
+alone to be seen turns into floating text. Every control therefore draws a
+border, transparent when the design wants none, which the system then
+paints in its own colour. Focus rings stay outlines, which forced colours
+keep. Tailwind's `forced-colors:` variant covers the rare case that needs
+more.
+
 ## Alternatives considered
 
 ### Keep the semantic layer
@@ -160,6 +181,7 @@ that wiring. One ancestor attribute themes a whole region instead.
   `grep -rlE 'theme\?: ' apps/www/registry/ui`.
 - Light gray 11 is darker than today's `gray-900` (lightness 0.478 against
   0.556).
+
 - Placeholder contrast in light mode drops from 4.31 to 4.06. Both values
   are below the 4.5 ratio that WCAG AA sets for body text, as today.
 
@@ -170,3 +192,7 @@ that wiring. One ancestor attribute themes a whole region instead.
 - Add a convention check that fails on old role names, on hue names in
   components, and on text in steps 1 to 5.
 - Move the ramp generator into the repo.
+- Add the `prefers-contrast: more` rule to the generator. Decide whether
+  it also strengthens borders, for example step 6 to step 7.
+- Check every component with forced colours on during the migration, and
+  give each borderless control a transparent border.
