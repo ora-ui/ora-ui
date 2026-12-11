@@ -82,6 +82,9 @@ red scale for everything inside that element. Components take no `theme`
 prop and need no context to follow the theme. They copy and paste through
 the shadcn registry with nothing to wire up.
 
+At the root, `accent` points at gray. Neutral is always the default, and
+a hue appears only where an ancestor sets one.
+
 Parts that stay neutral read `gray` directly. Input is gray in every theme,
 so a red section doesn't produce red text fields.
 
@@ -106,7 +109,9 @@ Radius stays as [ADR-0010](0010-radius-tiers-by-role.md) sets it.
 ### High contrast is opt-in
 
 `data-contrast="high"` on any ancestor maps step 9 to step 12, step 10 to a
-mix of steps 12 and 11, and `accent-contrast` to step 1. A gray solid then
+mix of steps 12 and 11, step 11 to step 12, and `accent-contrast` to step 1.
+Soft, outline, and ghost variants and link text therefore use step 12 for
+their text too. A gray solid then
 turns near-black in light mode and near-white in dark mode, as today's gray
 buttons do.
 
@@ -160,11 +165,6 @@ that wiring. One ancestor attribute themes a whole region instead.
 
 ## Followups
 
-- Decide what `accent` points to at the root. Components default to gray
-  today.
-- Review soft, outline, ghost, and link text under high contrast. The
-  prototype maps them to step 12. It is still open whether only the solid
-  should change.
 - Write a codemod that maps each old role to a default step. Then review
   each component on the specimen sheet.
 - Add a convention check that fails on old role names, on hue names in
