@@ -10,18 +10,15 @@ import { InputGroup, InputGroupButton } from '@/registry/ui/input-group';
 import { inputVariants } from '@/registry/ui/input';
 
 type AutocompleteVariant = 'soft' | 'solid';
-type AutocompleteTheme = 'gray' | 'accent' | (string & {});
 type AutocompleteDensity = 'none' | 'compact' | 'comfortable';
 
 interface AutocompleteContextValue {
   variant: AutocompleteVariant;
-  theme: AutocompleteTheme;
   density: AutocompleteDensity;
 }
 
 const AutocompleteContext = React.createContext<AutocompleteContextValue>({
   variant: 'soft',
-  theme: 'gray',
   density: 'comfortable',
 });
 
@@ -134,17 +131,15 @@ function AutocompleteContent({
   align = 'start',
   alignOffset = 0,
   variant = 'soft',
-  theme = 'gray',
   density = 'comfortable',
   ...props
 }: AutocompletePrimitive.Popup.Props &
   Pick<AutocompletePrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: AutocompleteVariant;
-    theme?: AutocompleteTheme;
     density?: AutocompleteDensity;
   }) {
   return (
-    <AutocompleteContext.Provider value={{ variant, theme, density }}>
+    <AutocompleteContext.Provider value={{ variant, density }}>
       <AutocompletePrimitive.Portal>
         <AutocompletePrimitive.Positioner
           side={side}
@@ -156,7 +151,6 @@ function AutocompleteContent({
           <AutocompletePrimitive.Popup
             data-slot="autocomplete-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
             data-density={density}
             className={cn(autocompleteContentBaseStyles, className)}
             {...props}
@@ -208,7 +202,7 @@ function AutocompleteItem({
         'rounded-(--menu-item-radius)',
         variant === 'solid'
           ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
-          : 'data-highlighted:bg-accent-a4 data-highlighted:text-(--menu-item-highlight-text)',
+          : 'data-highlighted:bg-accent-a4 data-highlighted:text-accent-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

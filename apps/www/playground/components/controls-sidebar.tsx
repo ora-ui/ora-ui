@@ -206,7 +206,7 @@ function EnumRow({
     );
   }
   const stringValue = value as string;
-  const isThemeSwatch = allowThemeSwatch && controlKey === 'theme';
+  const isThemeSwatch = allowThemeSwatch && controlKey === 'accent';
   const forceSelect = controlKey === 'variant';
   const isTwoState = !isThemeSwatch && !forceSelect && spec.values.length === 2;
   const isBooleanPair =
@@ -591,7 +591,7 @@ function ThemeSwatchInput({
           key={v}
           value={v}
           aria-label={v}
-          data-theme={v}
+          data-accent={v}
           className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
         >
           <Tooltip>
@@ -599,7 +599,7 @@ function ThemeSwatchInput({
               render={
                 <span
                   className="size-full rounded-(--swatch-radius)"
-                  style={{ backgroundColor: 'var(--gray-9)' }}
+                  style={{ backgroundColor: 'var(--accent-9)' }}
                 />
               }
             />
@@ -685,7 +685,7 @@ function ColorSwatch({ name }: { name: string }) {
     <RadioPrimitive.Root
       value={name}
       aria-label={name}
-      data-theme={name}
+      data-accent={name}
       className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
     >
       <Tooltip>
@@ -693,7 +693,7 @@ function ColorSwatch({ name }: { name: string }) {
           render={
             <span
               className="size-full rounded-(--swatch-radius)"
-              style={{ backgroundColor: 'var(--gray-9)' }}
+              style={{ backgroundColor: 'var(--accent-9)' }}
             />
           }
         />
@@ -752,7 +752,7 @@ function getNotHydrated() {
 function ThemingPanel() {
   const { resolvedTheme, setTheme } = useTheme();
   const [gray, setGray] = useState('gray');
-  const [accent, setAccent] = useState('accent');
+  const [accent, setAccent] = useState('blue');
   const radius = useSyncExternalStore(subscribeRadius, getRadius, getServerRadius);
   const mounted = useSyncExternalStore(subscribeNever, getHydrated, getNotHydrated);
   const mode = mounted && resolvedTheme === 'dark' ? 'dark' : 'light';
@@ -777,7 +777,7 @@ function ThemingPanel() {
           onValueChange={(next) => setAccent(next as string)}
           className="flex flex-wrap gap-1"
         >
-          <ColorSwatch name="accent" />
+          <ColorSwatch name="blue" />
         </RadioGroupPrimitive>
       </section>
 
@@ -836,7 +836,6 @@ function ThemingPanel() {
             >
               <span className="flex size-10 items-center justify-center rounded-sm p-2 ring-1 ring-inset ring-gray-a7/50 group-data-checked/radius:ring-0 group-data-checked/radius:outline-2 group-data-checked/radius:outline-gray-12">
                 <span
-                  data-theme="accent"
                   className="size-full border-l-2 border-t-2 border-gray-8 bg-gray-a3"
                   style={{ borderTopLeftRadius: r }}
                 />

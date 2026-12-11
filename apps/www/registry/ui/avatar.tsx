@@ -5,22 +5,17 @@ import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 
 import { cn } from '@/registry/lib/utils';
 
-type Theme = 'gray' | 'accent' | (string & {});
-
 function Avatar({
   className,
   size = 'default',
-  theme = 'gray',
   ...props
 }: AvatarPrimitive.Root.Props & {
   size?: 'default' | 'sm' | 'lg';
-  theme?: Theme;
 }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       data-size={size}
-      data-theme={theme !== 'gray' ? theme : undefined}
       className={cn(
         'group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-gray-a7 after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten',
         className

@@ -10,9 +10,9 @@ export const {{camel}}Entry: EntrySchema = {
       label: 'Variant',
       default: '{{defaultVariant}}',
     },
-    theme: {
-      values: ['gray', 'accent'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue'],
+      label: 'Accent',
       default: 'gray',
     },
   },
@@ -29,7 +29,7 @@ export const {{camel}}Entry: EntrySchema = {
         <{{Name}}
           defaultChecked
           variant={variants.variant as {{variantUnion}} }
-          theme={variants.theme as string}
+          data-accent={variants.accent as string}
         />
         <span className="text-sm text-foreground">{inputs.label as string}</span>
       </label>

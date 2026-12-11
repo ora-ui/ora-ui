@@ -11,7 +11,7 @@ export function CheckboxGroupGray() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-medium text-foreground">Pick a genre</p>
-      <CheckboxGroup theme="gray" defaultValue={['jazz']}>
+      <CheckboxGroup defaultValue={['jazz']}>
         {GENRES.map((genre) => (
           <label key={genre.value} className="flex items-center gap-2">
             <Checkbox value={genre.value} />
@@ -23,11 +23,11 @@ export function CheckboxGroupGray() {
   );
 }
 
-export function CheckboxGroupAccent() {
+export function CheckboxGroupBlue() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-medium text-foreground">Pick a genre</p>
-      <CheckboxGroup theme="accent" defaultValue={['jazz']}>
+      <CheckboxGroup data-accent="blue" defaultValue={['jazz']}>
         {GENRES.map((genre) => (
           <label key={genre.value} className="flex items-center gap-2">
             <Checkbox value={genre.value} />

@@ -66,18 +66,17 @@ Pair with `Field` and `FieldLabel` to associate a label with the switch in a set
 
 <ComponentPreview name="switch-with-label" />
 
-### Theme
+### Accent
 
-The `theme` prop applies a color scheme to the checked state.
+Set `data-accent` to a hue, such as `blue` or `red`, to recolor the checked state. The default accent is gray. An ancestor's `data-accent` works too.
 
-<ComponentPreview name="switch-theme" select={['gray', 'accent']} />
+<ComponentPreview name="switch-accent" select={['gray', 'blue']} />
 
 ## API Reference
 
-| Prop        | Type                 | Default     |
-| ----------- | -------------------- | ----------- |
-| `size`      | `"default" \| "sm"`  | `"default"` |
-| `theme`     | `"gray" \| "accent"` | `"gray"`    |
-| `className` | `string`             | —           |
+| Prop        | Type                | Default     |
+| ----------- | ------------------- | ----------- |
+| `size`      | `"default" \| "sm"` | `"default"` |
+| `className` | `string`            | —           |
 
 All other props are forwarded to the underlying [Base UI Switch](https://base-ui.com/react/components/switch) primitive.

@@ -4,10 +4,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/registry/lib/utils';
 
-type Theme = 'gray' | 'accent' | 'destructive' | (string & {});
-
 const linkVariants = cva(
-  'decoration-1 decoration-accent-11 underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-gray-8 rounded-xs',
+  'decoration-1 decoration-accent-11 underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-gray-8 rounded-xs data-accent:text-accent-11',
   {
     variants: {
       underline: {
@@ -15,35 +13,23 @@ const linkVariants = cva(
         hover: 'no-underline hover:underline',
         none: 'no-underline',
       },
-      theme: {
-        gray: '',
-        accent: 'text-accent-11',
-        destructive: 'text-accent-11',
-      },
     },
     defaultVariants: {
       underline: 'hover',
-      theme: 'gray',
     },
   }
 );
 
-interface LinkProps
-  extends useRender.ComponentProps<'a'>, Omit<VariantProps<typeof linkVariants>, 'theme'> {
-  theme?: Theme;
-}
+type LinkProps = useRender.ComponentProps<'a'> & VariantProps<typeof linkVariants>;
 
-function Link({ className, underline, theme = 'gray', render, ...props }: LinkProps) {
+function Link({ className, underline, render, ...props }: LinkProps) {
   return useRender({
     defaultTagName: 'a',
     props: mergeProps<'a'>(
       {
-        className: cn(
-          linkVariants({ underline, theme: theme as 'gray' | 'accent' | 'destructive', className })
-        ),
+        className: cn(linkVariants({ underline, className })),
         ...({
           'data-slot': 'link',
-          'data-theme': theme !== 'gray' ? theme : undefined,
         } as React.HTMLAttributes<HTMLAnchorElement>),
       },
       props

@@ -99,6 +99,14 @@ const THEMED = {
   menubar: ['Menubar'],
 };
 
+const THEMED_ARCHETYPES = ['action', 'group', 'list-popup', 'selection-control', 'status-display'];
+
+function themedChunks(file) {
+  if (file.startsWith('registry/ui/')) return THEMED[path.basename(file, '.tsx')];
+  const archetype = file.match(/^templates\/archetypes\/([\w-]+)\/component\.tsx\.hbs$/)?.[1];
+  return THEMED_ARCHETYPES.includes(archetype) ? [] : undefined;
+}
+
 const ROLE = (role, scale) =>
   role in THEMABLE
     ? `${scale}-${THEMABLE[role]}`
@@ -133,7 +141,7 @@ function rewrite(source, scale) {
 }
 
 function rewriteThemed(source, grayChunks) {
-  const starts = [...source.matchAll(/^(?:export )?(?:function|const) (\w+)/gm)];
+  const starts = [...source.matchAll(/^(?:export )?(?:function|const) ([\w{}]+)/gm)];
   let out = source.slice(0, starts[0]?.index ?? source.length);
   starts.forEach((m, i) => {
     const chunk = source.slice(m.index, starts[i + 1]?.index ?? source.length);
@@ -142,7 +150,10 @@ function rewriteThemed(source, grayChunks) {
   return out;
 }
 
-const files = execSync("git ls-files '*.ts' '*.tsx' '*.mdx'", { cwd: wwwRoot, encoding: 'utf-8' })
+const files = execSync("git ls-files '*.ts' '*.tsx' '*.mdx' '*.hbs'", {
+  cwd: wwwRoot,
+  encoding: 'utf-8',
+})
   .trim()
   .split('\n')
   .filter((f) => !f.includes('.generated.') && !f.startsWith('scripts/'));
@@ -151,7 +162,7 @@ let changed = 0;
 for (const file of files) {
   const abs = path.join(wwwRoot, file);
   const source = fs.readFileSync(abs, 'utf-8');
-  const themed = file.startsWith('registry/ui/') && THEMED[path.basename(file, '.tsx')];
+  const themed = themedChunks(file);
   const next = themed ? rewriteThemed(source, themed) : rewrite(source, 'gray');
   if (next === source) continue;
   changed++;

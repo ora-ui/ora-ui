@@ -90,20 +90,19 @@ The `variant` prop on `DropdownMenuContent` controls how focused items are highl
 
 <ComponentPreview name="dropdown-menu-variant" select={['soft', 'solid']} />
 
-### Theme
+### Accent
 
-The `theme` prop applies a color scheme to the focused item highlight across all variants.
+Set `data-accent` to a hue, such as `blue`, on `DropdownMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-accent` on an ancestor of the trigger does not reach it. Submenus inherit it.
 
-<ComponentPreview name="dropdown-menu-theme" select={['gray', 'accent']} />
+<ComponentPreview name="dropdown-menu-accent" select={['gray', 'blue']} />
 
 ## API Reference
 
 ### DropdownMenuContent
 
-| Prop      | Type                 | Default  |
-| --------- | -------------------- | -------- |
-| `variant` | `"soft" \| "solid"`  | `"soft"` |
-| `theme`   | `"gray" \| "accent"` | `"gray"` |
+| Prop      | Type                | Default  |
+| --------- | ------------------- | -------- |
+| `variant` | `"soft" \| "solid"` | `"soft"` |
 
 ### DropdownMenuItem
 

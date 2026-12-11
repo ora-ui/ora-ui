@@ -23,13 +23,13 @@ const tags = [
   'Typography',
 ];
 
-function TagAutocomplete({ theme }: { theme: 'gray' | 'accent' }) {
+function TagAutocomplete({ accent }: { accent?: string }) {
   return (
     <Autocomplete openOnInputClick items={tags}>
       <AutocompleteInputGroup className="w-64">
         <AutocompleteInput aria-label="Tag" placeholder="Search tags" />
       </AutocompleteInputGroup>
-      <AutocompleteContent theme={theme}>
+      <AutocompleteContent data-accent={accent}>
         <AutocompleteEmpty>No tags found.</AutocompleteEmpty>
         <AutocompleteList>
           {(tag: string) => (
@@ -44,11 +44,11 @@ function TagAutocomplete({ theme }: { theme: 'gray' | 'accent' }) {
 }
 
 export function AutocompleteGray() {
-  return <TagAutocomplete theme="gray" />;
+  return <TagAutocomplete />;
 }
 
-export function AutocompleteAccent() {
-  return <TagAutocomplete theme="accent" />;
+export function AutocompleteBlue() {
+  return <TagAutocomplete accent="blue" />;
 }
 
 export default AutocompleteGray;

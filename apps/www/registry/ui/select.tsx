@@ -7,20 +7,17 @@ import { CheckIcon, CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react';
 import { cn } from '@/registry/lib/utils';
 
 type SelectVariant = 'soft' | 'solid';
-type SelectTheme = 'gray' | 'accent';
 type SelectIconPosition = 'start' | 'end';
 type SelectDensity = 'none' | 'compact' | 'comfortable';
 
 interface SelectContextValue {
   variant: SelectVariant;
-  theme: SelectTheme;
   iconPosition: SelectIconPosition;
   density: SelectDensity;
 }
 
 const SelectContext = React.createContext<SelectContextValue>({
   variant: 'soft',
-  theme: 'gray',
   iconPosition: 'end',
   density: 'comfortable',
 });
@@ -101,7 +98,6 @@ function SelectContent({
   alignOffset = 0,
   alignItemWithTrigger = false,
   variant = 'soft',
-  theme = 'gray',
   iconPosition = 'end',
   density = 'comfortable',
   ...props
@@ -111,12 +107,11 @@ function SelectContent({
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
   > & {
     variant?: SelectVariant;
-    theme?: SelectTheme;
     iconPosition?: SelectIconPosition;
     density?: SelectDensity;
   }) {
   return (
-    <SelectContext.Provider value={{ variant, theme, iconPosition, density }}>
+    <SelectContext.Provider value={{ variant, iconPosition, density }}>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Positioner
           side={side}
@@ -134,7 +129,6 @@ function SelectContent({
           <SelectPrimitive.Popup
             data-slot="select-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
             data-density={density}
             data-align-trigger={alignItemWithTrigger}
             className={cn(selectContentBaseStyles, densityPad[density], className)}
@@ -173,7 +167,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         iconStart ? 'pl-7 pr-2' : 'pl-1.5 pr-8',
         variant === 'solid'
           ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
-          : 'data-highlighted:bg-accent-a4 data-highlighted:text-(--menu-item-highlight-text)',
+          : 'data-highlighted:bg-accent-a4 data-highlighted:text-accent-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className

@@ -23,22 +23,17 @@ const {{camel}}Variants = cva(
   }
 );
 
-type Theme = 'gray' | 'accent' | (string & {});
+type {{Name}}Props = CheckboxPrimitive.Root.Props & VariantProps<typeof {{camel}}Variants>;
 
-interface {{Name}}Props extends CheckboxPrimitive.Root.Props, VariantProps<typeof {{camel}}Variants> {
-  theme?: Theme;
-}
-
-function {{Name}}({ className, variant = '{{defaultVariant}}', theme = 'gray', ...props }: {{Name}}Props) {
+function {{Name}}({ className, variant = '{{defaultVariant}}', ...props }: {{Name}}Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="{{name}}"
       data-variant={variant}
-      data-theme={theme !== 'gray' ? theme : undefined}
       className={cn(
         {{camel}}Variants({ variant }),
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
-        'focus-visible:outline-2 focus-visible:outline-focus',
+        'focus-visible:outline-2 focus-visible:outline-gray-8',
         className
       )}
       {...props}

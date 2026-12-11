@@ -179,6 +179,11 @@ that wiring. One ancestor attribute themes a whole region instead.
 - 13 components lose the `theme` prop, along with the context code that
   passes it to portaled parts. To list them, run
   `grep -rlE 'theme\?: ' apps/www/registry/ui`.
+- `data-accent` reaches only the DOM below it, and a popup renders in a
+  portal outside that tree. A popup takes `data-accent` on its `Content`.
+  Menus pass their accent on to submenus through context, and Menubar
+  passes its root `data-accent` to each menu's `Content`. That context is
+  smaller than the old `theme` wiring, but it does not go away.
 - Light gray 11 is darker than today's `gray-900` (lightness 0.478 against
   0.556).
 
@@ -188,7 +193,8 @@ that wiring. One ancestor attribute themes a whole region instead.
 ## Followups
 
 - Write a codemod that maps each old role to a default step. Then review
-  each component on the specimen sheet.
+  each component on the specimen sheet. The codemod is
+  `apps/www/scripts/codemods/twelve-step.mjs`.
 - Add a convention check that fails on old role names, on hue names in
   components, and on text in steps 1 to 5.
 - Move the ramp generator into the repo.

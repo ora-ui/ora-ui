@@ -92,11 +92,11 @@ The `variant` prop on `AutocompleteContent` styles the highlighted suggestion.
 
 <ComponentPreview name="autocomplete-variants" select={['soft', 'solid']} />
 
-### Theme
+### Accent
 
-The `theme` prop on `AutocompleteContent` recolors the highlighted suggestion.
+Set `data-accent` to a hue, such as `blue`, on `AutocompleteContent` to recolor the highlighted suggestion. The popup renders in a portal, so a `data-accent` on an ancestor of the trigger does not reach it.
 
-<ComponentPreview name="autocomplete-theme" select={['gray', 'accent']} />
+<ComponentPreview name="autocomplete-accent" select={['gray', 'blue']} />
 
 ### Groups
 
@@ -153,7 +153,6 @@ Inside a `Field`, the input group takes the invalid state from the field.
 | Prop      | Type                                   | Default         |
 | --------- | -------------------------------------- | --------------- |
 | `variant` | `'soft' \| 'solid'`                    | `'soft'`        |
-| `theme`   | `'gray' \| 'accent' \| (string & {})`  | `'gray'`        |
 | `density` | `'none' \| 'compact' \| 'comfortable'` | `'comfortable'` |
 
 #### Structure

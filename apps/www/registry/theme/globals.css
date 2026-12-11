@@ -85,7 +85,6 @@ pre.shiki code .line:last-child:empty {
     min(var(--radius), 2px)
   );
   --menu-item-radius: min(var(--menu-item-radius-outer), 6px);
-  --menu-item-highlight-text: var(--accent-12);
 
   &[data-density='compact'] {
     --menu-pad: 2px;

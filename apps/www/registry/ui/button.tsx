@@ -35,24 +35,13 @@ const buttonVariants = cva(
   }
 );
 
-type Theme = 'gray' | 'accent' | 'destructive' | (string & {});
+type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;
 
-interface ButtonProps extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {
-  theme?: Theme;
-}
-
-function Button({
-  className,
-  variant = 'solid',
-  theme = 'gray',
-  size = 'md',
-  ...props
-}: ButtonProps) {
+function Button({ className, variant = 'solid', size = 'md', ...props }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
-      data-theme={theme !== 'gray' ? theme : undefined}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

@@ -48,18 +48,15 @@ const toggleGroupVariants = cva(['group/toggle-group flex w-fit'], {
 
 type ItemVariant = VariantProps<typeof toggleVariants>['variant'];
 type ItemSize = VariantProps<typeof toggleVariants>['size'];
-type Theme = 'gray' | 'accent' | (string & {});
 
 const ToggleGroupContext = React.createContext<{
   itemVariant?: ItemVariant;
   size?: ItemSize;
-  theme?: Theme;
   attached?: boolean;
   orientation?: 'horizontal' | 'vertical';
 }>({
   itemVariant: 'soft',
   size: 'md',
-  theme: 'gray',
   attached: false,
   orientation: 'horizontal',
 });
@@ -69,7 +66,6 @@ function ToggleGroup({
   variant = 'none',
   itemVariant = 'soft',
   size = 'md',
-  theme = 'gray',
   attached = false,
   orientation = 'horizontal',
   density = 'comfortable',
@@ -79,7 +75,6 @@ function ToggleGroup({
   VariantProps<typeof toggleGroupVariants> & {
     itemVariant?: ItemVariant;
     size?: ItemSize;
-    theme?: Theme;
   }) {
   const itemRadiusClass =
     variant === 'none'
@@ -101,9 +96,7 @@ function ToggleGroup({
       )}
       {...props}
     >
-      <ToggleGroupContext.Provider
-        value={{ itemVariant, size, theme, attached: !!attached, orientation }}
-      >
+      <ToggleGroupContext.Provider value={{ itemVariant, size, attached: !!attached, orientation }}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
@@ -115,20 +108,17 @@ function ToggleGroupItem({
   children,
   variant,
   size,
-  theme,
   ...props
 }: React.ComponentProps<typeof Toggle>) {
   const context = React.useContext(ToggleGroupContext);
   const resolvedVariant = variant ?? context.itemVariant;
   const resolvedSize = size ?? context.size;
-  const resolvedTheme = theme ?? context.theme;
 
   return (
     <Toggle
       data-slot="toggle-group-item"
       variant={resolvedVariant}
       size={resolvedSize}
-      theme={resolvedTheme}
       className={cn(
         'shrink-0 focus:z-10 focus-visible:z-10',
         // --item-radius is set by the parent (see ToggleGroup body).

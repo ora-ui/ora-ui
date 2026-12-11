@@ -88,7 +88,7 @@ export const alertDialogEntry: EntrySchema = {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
-            <AlertDialogAction variant="solid" theme="destructive">
+            <AlertDialogAction variant="solid" data-accent="red">
               {actionLabel}
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -63,14 +63,11 @@ The `variant` prop controls the visual style of the badge.
 
 <ComponentPreview name="badge-variants" select={['solid', 'outline', 'surface', 'soft']} />
 
-### Theme
+### Accent
 
-The `theme` prop applies a color scheme across all variants.
+Set `data-accent` to a hue, such as `blue` or `red`, to recolor every variant. The default accent is gray. An ancestor's `data-accent` works too.
 
-<ComponentPreview
-  name="badge-theme"
-  select={['gray', 'accent', 'destructive', 'warning', 'success']}
-/>
+<ComponentPreview name="badge-accent" select={['gray', 'blue', 'red', 'yellow', 'green']} />
 
 ### With icon
 
@@ -100,12 +97,11 @@ Pass `render={<a />}` to render the badge as an anchor element.
 
 ### Badge
 
-| Prop        | Type                                                            | Default     |
-| ----------- | --------------------------------------------------------------- | ----------- |
-| `variant`   | `"solid" \| "soft" \| "outline" \| "surface"`                   | `"soft"`    |
-| `size`      | `"default" \| "icon"`                                           | `"default"` |
-| `theme`     | `"gray" \| "accent" \| "destructive" \| "warning" \| "success"` | `"gray"`    |
-| `render`    | `React.ReactElement`                                            | `<span>`    |
-| `className` | `string`                                                        | —           |
+| Prop        | Type                                          | Default     |
+| ----------- | --------------------------------------------- | ----------- |
+| `variant`   | `"solid" \| "soft" \| "outline" \| "surface"` | `"soft"`    |
+| `size`      | `"default" \| "icon"`                         | `"default"` |
+| `render`    | `React.ReactElement`                          | `<span>`    |
+| `className` | `string`                                      | —           |
 
 All other props are forwarded to the rendered element.

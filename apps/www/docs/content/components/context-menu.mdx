@@ -84,11 +84,11 @@ The `variant` prop on `ContextMenuContent` controls how the focused item is high
 
 <ComponentPreview name="context-menu-variants" select={['soft', 'solid']} />
 
-### Theme
+### Accent
 
-The `theme` prop applies a color scheme to the focused item highlight.
+Set `data-accent` to a hue, such as `blue`, on `ContextMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-accent` on an ancestor of the trigger does not reach it. Submenus inherit it.
 
-<ComponentPreview name="context-menu-theme" select={['gray', 'accent']} />
+<ComponentPreview name="context-menu-accent" select={['gray', 'blue']} />
 
 ### Shortcuts
 
@@ -132,10 +132,9 @@ Set `disabled` on an item to make it unavailable.
 
 #### Appearance
 
-| Prop      | Type                           | Default  |
-| --------- | ------------------------------ | -------- |
-| `variant` | `"soft" \| "solid"`            | `"soft"` |
-| `theme`   | `"gray" \| "accent" \| string` | `"gray"` |
+| Prop      | Type                | Default  |
+| --------- | ------------------- | -------- |
+| `variant` | `"soft" \| "solid"` | `"soft"` |
 
 #### Structure
 
@@ -146,7 +145,7 @@ Set `disabled` on an item to make it unavailable.
 | `sideOffset`  | `number`                                                                   | Base UI default                      |
 | `alignOffset` | `number`                                                                   | Base UI default                      |
 
-`ContextMenuSubContent` takes the same props and inherits `variant` and `theme` from the parent content. Its defaults are `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-3}`.
+`ContextMenuSubContent` takes the same props and inherits `variant` and `data-accent` from the parent content. Its defaults are `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-3}`.
 
 ### ContextMenuItem
 
@@ -157,6 +156,6 @@ Set `disabled` on an item to make it unavailable.
 
 `ContextMenuLabel`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuSubTrigger` and `ContextMenuSeparator` also take `inset`.
 
-Content and item styling reads `--menu-item-radius` and `--menu-item-highlight-text`, set on `[data-slot="context-menu-content"]` and `[data-slot="context-menu-sub-content"]`. Parts carry `data-slot` names of the form `context-menu-<part>`.
+Content and item styling reads `--menu-item-radius`, set on `[data-slot="context-menu-content"]` and `[data-slot="context-menu-sub-content"]`. Parts carry `data-slot` names of the form `context-menu-<part>`.
 
 All other props are forwarded to the underlying [Base UI Context Menu](https://base-ui.com/react/components/context-menu) primitive. The trigger is a plain `div`, so keyboard users open the menu with the context-menu key or Shift+F10 while it has focus.

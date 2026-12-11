@@ -10,9 +10,9 @@ export const toggleEntry: EntrySchema = {
       label: 'Variant',
       default: 'soft',
     },
-    theme: {
-      values: ['gray', 'accent'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue'],
+      label: 'Accent',
       default: 'gray',
     },
   },

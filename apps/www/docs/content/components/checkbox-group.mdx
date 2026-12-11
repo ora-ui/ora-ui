@@ -82,11 +82,11 @@ Two visual styles are available: `solid` fills the checkbox on check, `surface` 
 
 <ComponentPreview name="checkbox-group-variant" select={['solid', 'surface']} />
 
-### Theme
+### Accent
 
-Use the `theme` prop to apply a color theme to the group. `gray` is the default; `accent` uses the brand color.
+Set `data-accent` to a hue, such as `blue`, on the group to recolor every checkbox in it. The default accent is gray.
 
-<ComponentPreview name="checkbox-group-theme" select={['gray', 'accent']} />
+<ComponentPreview name="checkbox-group-accent" select={['gray', 'blue']} />
 
 ### Parent checkbox
 
@@ -107,6 +107,5 @@ Combine a top-level parent with nested category parents to build multi-level sel
 | Prop      | Type                   | Default   |
 | --------- | ---------------------- | --------- |
 | `variant` | `"solid" \| "surface"` | `"solid"` |
-| `theme`   | `"gray" \| "accent"`   | `"gray"`  |
 
 All other props are forwarded to the underlying [Base UI CheckboxGroup](https://base-ui.com/react/components/checkbox-group#api-reference) primitive.

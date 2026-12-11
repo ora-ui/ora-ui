@@ -29,17 +29,13 @@ function component(slug: string, source: string) {
 }
 
 const conforming = `
-type Theme = 'gray' | 'accent' | (string & {});
-function Chip({ theme = 'gray', ...props }: { theme?: Theme }) {
-  return <span data-slot="chip" data-theme={theme !== 'gray' ? theme : undefined} {...props} />;
-}
-function ChipToggle({ theme = 'gray', pressed }: { theme?: Theme; pressed?: boolean }) {
-  return <button data-slot="chip-toggle" data-theme={theme !== 'gray' && pressed ? theme : undefined} />;
+function Chip(props: React.ComponentProps<'span'>) {
+  return <span data-slot="chip" {...props} />;
 }
 function ChipProvider({ children }: { children: React.ReactNode }) {
   return <ChipContext.Provider value={{}}>{children}</ChipContext.Provider>;
 }
-export { Chip, ChipToggle, ChipProvider };
+export { Chip, ChipProvider };
 `;
 
 const keys = (baseline: string[] = []) => checkConventions(root, baseline).added.map(violationKey);
@@ -53,32 +49,6 @@ describe('check-conventions', () => {
   it('flags an exported part that renders without a data-slot', () => {
     component('chip', `export function ChipText() { return <span />; }`);
     expect(keys()).toEqual(['chip:data-slot:ChipText']);
-  });
-
-  it('flags data-theme set without the documented formula', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) { return <span data-slot="chip" data-theme={v === 'x' ? 'x' : undefined} />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-formula:Chip']);
-  });
-
-  it('flags a theme prop typed as a closed union', () => {
-    component(
-      'chip',
-      `type Theme = 'gray' | 'accent';
-       export function Chip({ theme }: { theme?: Theme }) { return <span data-slot="chip" />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-open']);
-  });
-
-  it('flags a theme that only comes from a cva variant', () => {
-    component(
-      'chip',
-      `const chipVariants = cva('', { variants: { theme: { gray: '', accent: '' } } });
-       export function Chip() { return <span data-slot="chip" />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-open']);
   });
 
   it('flags a missing docs page, playground entry and install file', () => {
@@ -108,27 +78,6 @@ describe('check-conventions', () => {
       added: [],
       fixed: [],
     });
-  });
-
-  it('flags a second break under a key the baseline already holds once', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) {
-         return <span data-slot="chip" data-theme={v ? 'a' : undefined}><i data-theme={v ? 'b' : undefined} /></span>;
-       }`
-    );
-    expect(keys(['chip:theme-formula:Chip'])).toEqual(['chip:theme-formula:Chip']);
-  });
-
-  it('keys a break by its top-level component, not a nested const', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) {
-         const props = { 'data-theme': v ? 'a' : undefined };
-         return <span data-slot="chip" {...props} />;
-       }`
-    );
-    expect(keys()).toEqual(['chip:theme-formula:Chip']);
   });
 
   it('reports a baselined violation that has been fixed, so the baseline only shrinks', () => {

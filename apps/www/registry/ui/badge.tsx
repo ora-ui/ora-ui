@@ -21,18 +21,10 @@ const badgeVariants = cva(
         default: 'min-w-4.5 h-5 px-1.5 text-xs',
         icon: 'size-5 p-0 text-xs',
       },
-      theme: {
-        gray: '',
-        accent: '',
-        destructive: '',
-        warning: '',
-        success: '',
-      },
     },
     defaultVariants: {
       variant: 'soft',
       size: 'default',
-      theme: 'gray',
     },
   }
 );
@@ -41,7 +33,6 @@ function Badge({
   className,
   variant = 'soft',
   size = 'default',
-  theme = 'gray',
   render,
   ...props
 }: useRender.ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
@@ -49,11 +40,10 @@ function Badge({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn(badgeVariants({ variant, size, theme }), className),
+        className: cn(badgeVariants({ variant, size }), className),
         ...({
           'data-slot': 'badge',
           'data-variant': variant,
-          'data-theme': theme !== 'gray' ? theme : undefined,
         } as React.HTMLAttributes<HTMLSpanElement>),
       },
       props

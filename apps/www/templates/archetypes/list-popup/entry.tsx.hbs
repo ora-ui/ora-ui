@@ -17,9 +17,9 @@ export const {{camel}}Entry: EntrySchema = {
       label: 'Variant',
       default: '{{defaultVariant}}',
     },
-    theme: {
-      values: ['gray', 'accent'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue'],
+      label: 'Accent',
       default: 'gray',
     },
   },
@@ -31,7 +31,7 @@ export const {{camel}}Entry: EntrySchema = {
         </{{Name}}Trigger>
         <{{Name}}Content
           variant={variants.variant as {{variantUnion}} }
-          theme={variants.theme as string}
+          data-accent={variants.accent as string}
         >
           <{{Name}}Item value="apple">Apple</{{Name}}Item>
           <{{Name}}Item value="banana">Banana</{{Name}}Item>

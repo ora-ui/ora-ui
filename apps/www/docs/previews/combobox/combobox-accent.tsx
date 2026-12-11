@@ -24,14 +24,14 @@ const fruits = [
   'Strawberry',
 ];
 
-function FruitCombobox({ theme }: { theme: 'gray' | 'accent' }) {
+function FruitCombobox({ accent }: { accent?: string }) {
   return (
     <Combobox items={fruits} defaultValue="Apple">
       <ComboboxInputGroup className="w-64">
         <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />
         <ComboboxTrigger />
       </ComboboxInputGroup>
-      <ComboboxContent theme={theme}>
+      <ComboboxContent data-accent={accent}>
         <ComboboxEmpty>No fruits found.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
@@ -46,11 +46,11 @@ function FruitCombobox({ theme }: { theme: 'gray' | 'accent' }) {
 }
 
 export function ComboboxGray() {
-  return <FruitCombobox theme="gray" />;
+  return <FruitCombobox />;
 }
 
-export function ComboboxAccent() {
-  return <FruitCombobox theme="accent" />;
+export function ComboboxBlue() {
+  return <FruitCombobox accent="blue" />;
 }
 
 export default ComboboxGray;

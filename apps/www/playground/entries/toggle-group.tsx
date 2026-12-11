@@ -15,9 +15,9 @@ export const toggleGroupEntry: EntrySchema = {
       label: 'Item variant',
       default: 'soft',
     },
-    theme: {
-      values: ['gray', 'accent'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue'],
+      label: 'Accent',
       default: 'gray',
     },
     orientation: {

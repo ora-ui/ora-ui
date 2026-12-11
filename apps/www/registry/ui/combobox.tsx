@@ -10,18 +10,15 @@ import { InputGroup, InputGroupButton } from '@/registry/ui/input-group';
 import { inputVariants } from '@/registry/ui/input';
 
 type ComboboxVariant = 'soft' | 'solid';
-type ComboboxTheme = 'gray' | 'accent' | (string & {});
 type ComboboxDensity = 'none' | 'compact' | 'comfortable';
 
 interface ComboboxContextValue {
   variant: ComboboxVariant;
-  theme: ComboboxTheme;
   density: ComboboxDensity;
 }
 
 const ComboboxContext = React.createContext<ComboboxContextValue>({
   variant: 'soft',
-  theme: 'gray',
   density: 'comfortable',
 });
 
@@ -177,17 +174,15 @@ function ComboboxContent({
   align = 'start',
   alignOffset = 0,
   variant = 'soft',
-  theme = 'gray',
   density = 'comfortable',
   ...props
 }: ComboboxPrimitive.Popup.Props &
   Pick<ComboboxPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: ComboboxVariant;
-    theme?: ComboboxTheme;
     density?: ComboboxDensity;
   }) {
   return (
-    <ComboboxContext.Provider value={{ variant, theme, density }}>
+    <ComboboxContext.Provider value={{ variant, density }}>
       <ComboboxPrimitive.Portal>
         <ComboboxPrimitive.Positioner
           side={side}
@@ -199,7 +194,6 @@ function ComboboxContent({
           <ComboboxPrimitive.Popup
             data-slot="combobox-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
             data-density={density}
             className={cn(comboboxContentBaseStyles, className)}
             {...props}
@@ -250,7 +244,7 @@ function ComboboxItem({
         'rounded-(--menu-item-radius)',
         variant === 'solid'
           ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
-          : 'data-highlighted:bg-accent-a4 data-highlighted:text-(--menu-item-highlight-text)',
+          : 'data-highlighted:bg-accent-a4 data-highlighted:text-accent-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

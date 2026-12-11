@@ -8,18 +8,16 @@ import { CheckIcon, CaretRightIcon as ChevronRightIcon } from '@phosphor-icons/r
 import { cn } from '@/registry/lib/utils';
 
 type MenubarVariant = 'soft' | 'solid';
-type MenubarTheme = 'gray' | 'accent' | (string & {});
 type MenubarOrientation = 'horizontal' | 'vertical';
 
 interface MenubarContextValue {
   variant: MenubarVariant;
-  theme: MenubarTheme;
+  accent?: string;
   orientation: MenubarOrientation;
 }
 
 const MenubarContext = React.createContext<MenubarContextValue>({
   variant: 'soft',
-  theme: 'gray',
   orientation: 'horizontal',
 });
 
@@ -29,6 +27,18 @@ const menuContentBaseStyles = [
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
 ] as const;
+
+const itemHighlight = {
+  soft: {
+    default: 'focus:bg-accent-a4 focus:text-accent-12 focus:**:text-accent-12',
+    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+  },
+  solid: {
+    default: 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast',
+    destructive:
+      'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
+  },
+} as const;
 
 const menuItemBaseStyles = [
   'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-12 outline-hidden select-none',
@@ -43,18 +53,19 @@ const menuIndicatorItemBaseStyles =
 function Menubar({
   className,
   variant = 'soft',
-  theme = 'gray',
   orientation = 'horizontal',
+  'data-accent': accent,
   ...props
 }: MenubarPrimitive.Props & {
   variant?: MenubarVariant;
-  theme?: MenubarTheme;
+  'data-accent'?: string;
 }) {
   return (
-    <MenubarContext.Provider value={{ variant, theme, orientation }}>
+    <MenubarContext.Provider value={{ variant, accent, orientation }}>
       <MenubarPrimitive
         data-slot="menubar"
         data-variant={variant}
+        data-accent={accent}
         orientation={orientation}
         className={cn(
           'flex w-fit items-center gap-0.5 rounded-md border border-gray-a7 bg-gray-a2 p-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
@@ -71,21 +82,17 @@ function MenubarMenu({ ...props }: MenuPrimitive.Root.Props) {
 function MenubarTrigger({
   className,
   variant,
-  theme,
   ...props
 }: MenuPrimitive.Trigger.Props & {
   variant?: MenubarVariant;
-  theme?: MenubarTheme;
 }) {
   const root = React.useContext(MenubarContext);
   const resolvedVariant = variant ?? root.variant;
-  const resolvedTheme = theme ?? root.theme;
 
   return (
     <MenuPrimitive.Trigger
       data-slot="menubar-trigger"
       data-variant={resolvedVariant}
-      data-theme={resolvedTheme !== 'gray' ? resolvedTheme : undefined}
       className={cn(
         "inline-flex h-7.5 shrink-0 items-center justify-start gap-1.5 rounded-(--menu-item-radius) px-3 text-sm font-medium whitespace-nowrap text-gray-12 select-none hover:bg-(--gray-a200) focus-visible:outline-2 focus-visible:outline-accent-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
         resolvedVariant === 'solid'
@@ -103,21 +110,21 @@ function MenubarContent({
   side,
   sideOffset = 4,
   variant,
-  theme,
+  'data-accent': accent,
   className,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: MenubarVariant;
-    theme?: MenubarTheme;
+    'data-accent'?: string;
   }) {
   const root = React.useContext(MenubarContext);
   const resolvedVariant = variant ?? root.variant;
-  const resolvedTheme = theme ?? root.theme;
+  const resolvedAccent = accent ?? root.accent;
   const vertical = root.orientation === 'vertical';
 
   return (
-    <MenubarContext.Provider value={{ ...root, variant: resolvedVariant, theme: resolvedTheme }}>
+    <MenubarContext.Provider value={{ ...root, variant: resolvedVariant, accent: resolvedAccent }}>
       <MenuPrimitive.Portal>
         <MenuPrimitive.Positioner
           className="isolate z-50 outline-none"
@@ -129,7 +136,7 @@ function MenubarContent({
           <MenuPrimitive.Popup
             data-slot="menubar-content"
             data-variant={resolvedVariant}
-            data-theme={resolvedTheme !== 'gray' ? resolvedTheme : undefined}
+            data-accent={resolvedAccent}
             className={cn(menuContentBaseStyles, className)}
             {...props}
           />
@@ -167,20 +174,16 @@ function MenubarItem({
   variant?: 'default' | 'destructive';
 }) {
   const { variant: menuVariant } = React.useContext(MenubarContext);
-  const itemTheme = variant === 'destructive' ? 'destructive' : 'gray';
 
   return (
     <MenuPrimitive.Item
       data-slot="menubar-item"
       data-inset={inset}
       data-variant={variant}
-      data-theme={itemTheme !== 'gray' ? itemTheme : undefined}
       className={cn(
         'group/menubar-item',
         menuItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a4 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+        itemHighlight[menuVariant][variant],
         className
       )}
       {...props}
@@ -206,7 +209,7 @@ function MenubarCheckboxItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
         className
       )}
       checked={checked}
@@ -245,7 +248,7 @@ function MenubarRadioItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
         className
       )}
       {...props}
@@ -283,7 +286,7 @@ function MenubarSubTrigger({
         menuItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-open:bg-accent-9 data-open:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) data-popup-open:bg-accent-a5 data-popup-open:text-(--menu-item-highlight-text) data-open:bg-accent-a5 data-open:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 data-popup-open:bg-accent-a5 data-popup-open:text-accent-12 data-open:bg-accent-a5 data-open:text-accent-12',
         className
       )}
       {...props}
@@ -300,7 +303,7 @@ function MenubarSubContent({
   sideOffset = 0,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof MenubarContent>, 'variant' | 'theme'>) {
+}: Omit<React.ComponentProps<typeof MenubarContent>, 'variant'>) {
   return (
     <MenubarContent
       data-slot="menubar-sub-content"

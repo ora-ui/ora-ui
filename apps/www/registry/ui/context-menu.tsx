@@ -7,16 +7,14 @@ import { cn } from '@/registry/lib/utils';
 import { CheckIcon, CaretRightIcon as ChevronRightIcon } from '@phosphor-icons/react';
 
 type ContextMenuVariant = 'soft' | 'solid';
-type ContextMenuTheme = 'gray' | 'accent' | (string & {});
 
 interface ContextMenuContextValue {
   variant: ContextMenuVariant;
-  theme: ContextMenuTheme;
+  accent?: string;
 }
 
 const ContextMenuContext = React.createContext<ContextMenuContextValue>({
   variant: 'soft',
-  theme: 'gray',
 });
 
 const menuContentBaseStyles = [
@@ -25,6 +23,18 @@ const menuContentBaseStyles = [
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
 ] as const;
+
+const itemHighlight = {
+  soft: {
+    default: 'focus:bg-accent-a4 focus:text-accent-12 focus:**:text-accent-12',
+    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+  },
+  solid: {
+    default: 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast',
+    destructive:
+      'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
+  },
+} as const;
 
 const menuItemBaseStyles = [
   'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-12 outline-hidden select-none',
@@ -48,16 +58,16 @@ function ContextMenuContent({
   side,
   sideOffset,
   variant = 'soft',
-  theme = 'gray',
+  'data-accent': accent,
   className,
   ...props
 }: ContextMenuPrimitive.Popup.Props &
   Pick<ContextMenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: ContextMenuVariant;
-    theme?: ContextMenuTheme;
+    'data-accent'?: string;
   }) {
   return (
-    <ContextMenuContext.Provider value={{ variant, theme }}>
+    <ContextMenuContext.Provider value={{ variant, accent }}>
       <ContextMenuPrimitive.Portal>
         <ContextMenuPrimitive.Positioner
           className="isolate z-50 outline-none"
@@ -69,7 +79,7 @@ function ContextMenuContent({
           <ContextMenuPrimitive.Popup
             data-slot="context-menu-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
+            data-accent={accent}
             className={cn(menuContentBaseStyles, className)}
             {...props}
           />
@@ -107,20 +117,16 @@ function ContextMenuItem({
   variant?: 'default' | 'destructive';
 }) {
   const { variant: menuVariant } = React.useContext(ContextMenuContext);
-  const itemTheme = variant === 'destructive' ? 'destructive' : 'gray';
 
   return (
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
       data-inset={inset}
       data-variant={variant}
-      data-theme={itemTheme !== 'gray' ? itemTheme : undefined}
       className={cn(
         'group/context-menu-item',
         menuItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a4 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+        itemHighlight[menuVariant][variant],
         className
       )}
       {...props}
@@ -148,7 +154,7 @@ function ContextMenuSubTrigger({
         menuItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-open:bg-accent-9 data-open:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) data-popup-open:bg-accent-a5 data-popup-open:text-(--menu-item-highlight-text) data-open:bg-accent-a5 data-open:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 data-popup-open:bg-accent-a5 data-popup-open:text-accent-12 data-open:bg-accent-a5 data-open:text-accent-12',
         className
       )}
       {...props}
@@ -165,13 +171,13 @@ function ContextMenuSubContent({
   sideOffset = 0,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof ContextMenuContent>, 'variant' | 'theme'>) {
-  const { variant, theme } = React.useContext(ContextMenuContext);
+}: Omit<React.ComponentProps<typeof ContextMenuContent>, 'variant'>) {
+  const { variant, accent } = React.useContext(ContextMenuContext);
   return (
     <ContextMenuContent
       data-slot="context-menu-sub-content"
       variant={variant}
-      theme={theme}
+      data-accent={accent}
       className={cn('w-auto min-w-24', className)}
       align={align}
       alignOffset={alignOffset}
@@ -200,7 +206,7 @@ function ContextMenuCheckboxItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
         className
       )}
       checked={checked}
@@ -239,7 +245,7 @@ function ContextMenuRadioItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
         className
       )}
       {...props}

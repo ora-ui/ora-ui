@@ -10,9 +10,9 @@ export const {{camel}}Entry: EntrySchema = {
       label: 'Variant',
       default: '{{defaultVariant}}',
     },
-    theme: {
-      values: ['gray', 'accent'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue'],
+      label: 'Accent',
       default: 'gray',
     },
   },
@@ -22,7 +22,7 @@ export const {{camel}}Entry: EntrySchema = {
         aria-label="{{Sentence}}"
         defaultValue={['one']}
         variant={variants.variant as {{variantUnion}} }
-        theme={variants.theme as string}
+        data-accent={variants.accent as string}
       >
         <{{Name}}Item value="one">One</{{Name}}Item>
         <{{Name}}Item value="two">Two</{{Name}}Item>

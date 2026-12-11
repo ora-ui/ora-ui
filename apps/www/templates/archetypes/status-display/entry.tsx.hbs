@@ -10,9 +10,9 @@ export const {{camel}}Entry: EntrySchema = {
       label: 'Variant',
       default: '{{defaultVariant}}',
     },
-    theme: {
-      values: ['gray', 'accent', 'destructive', 'warning', 'success'],
-      label: 'Theme',
+    accent: {
+      values: ['gray', 'blue', 'red', 'yellow', 'green'],
+      label: 'Accent',
       default: 'gray',
     },
   },
@@ -25,7 +25,7 @@ export const {{camel}}Entry: EntrySchema = {
   },
   render: function {{Name}}Render({ variants, inputs }) {
     return (
-      <{{Name}} variant={variants.variant as {{variantUnion}} } theme={variants.theme as string}>
+      <{{Name}} variant={variants.variant as {{variantUnion}} } data-accent={variants.accent as string}>
         {inputs.label as string}
       </{{Name}}>
     );
