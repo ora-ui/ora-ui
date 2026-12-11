@@ -97,6 +97,10 @@ export function parsePreviewFile(filePath: string): PreviewEntry {
   const dirName = path.basename(path.dirname(filePath));
   const dirPascal = dirToPascal(dirName);
 
+  if (!slug.startsWith(`${dirName}-`) || slug.length === dirName.length + 1) {
+    throw new Error(`${filePath}:1 — file name must be \`${dirName}-<section>.tsx\``);
+  }
+
   const sourceFile = ts.createSourceFile(
     fileName,
     source,
@@ -201,6 +205,7 @@ export function renderRegistryModule(entries: ParsedPreview[]): string {
     entryLines.push(
       `  ${JSON.stringify(entry.slug)}: {
     slug: ${JSON.stringify(entry.slug)},
+    component: ${JSON.stringify(entry.componentDir)},
     defaultExport: { name: ${JSON.stringify(entry.defaultExport.name)}, value: ${JSON.stringify(entry.defaultExport.value)}, label: ${JSON.stringify(entry.defaultExport.label)}, component: ${componentRef(moduleAlias, entry.defaultExport)}, snippet: ${JSON.stringify(entry.defaultExport.snippet)} },
     exports: [
 ${exportLines.join('\n')}
@@ -225,6 +230,7 @@ interface PreviewExport {
 
 export interface PreviewEntry {
   slug: string;
+  component: string;
   defaultExport: PreviewExport;
   exports: PreviewExport[];
   source: string;

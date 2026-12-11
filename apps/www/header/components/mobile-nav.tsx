@@ -36,6 +36,7 @@ function MenuIcon() {
 }
 
 const primaryLinks = [
+  { href: '/specimens', label: 'Components' },
   { href: '/docs', label: 'Documentation' },
   { href: '/playground', label: 'Playground' },
 ];
