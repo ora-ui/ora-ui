@@ -9,10 +9,10 @@ export function CheckboxGray() {
   );
 }
 
-export function CheckboxBlue() {
+export function CheckboxAccent() {
   return (
     <label className="flex items-center gap-2">
-      <Checkbox data-accent="blue" defaultChecked />
+      <Checkbox data-theme="accent" defaultChecked />
       <span className="text-sm text-foreground">Accept terms and conditions</span>
     </label>
   );

@@ -20,13 +20,15 @@ const HUES = {
   yellow: hex(0.867, 0.176, 90.669),
 };
 
-const ROLES = {
+const SETS = {
   gray: 'gray',
-  accent: 'gray',
+  accent: 'blue',
   success: 'green',
   warning: 'yellow',
   destructive: 'red',
 };
+
+const SCALES = [...Object.keys(SETS), 'theme'];
 
 const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -46,16 +48,16 @@ const hueScale = (appearance) =>
     `--scale-${name}-contrast: ${ramp.contrast[appearance]};`,
   ]);
 
-const pointAt = (role, hue) => [
+const pointAt = (name, target) => [
   ...STEPS.flatMap((n) => [
-    `--${role}-${n}: var(--scale-${hue}-${n});`,
-    `--${role}-a${n}: var(--scale-${hue}-a${n});`,
+    `--${name}-${n}: var(--${target}-${n});`,
+    `--${name}-a${n}: var(--${target}-a${n});`,
   ]),
-  `--${role}-contrast: var(--scale-${hue}-contrast);`,
-  `--${role}-11-base: var(--scale-${hue}-11);`,
+  `--${name}-contrast: var(--${target}-contrast);`,
+  `--${name}-11-base: var(--${target}-11${target.startsWith('scale-') ? '' : '-base'});`,
 ];
 
-const highContrast = Object.keys(ROLES).flatMap((role) => [
+const highContrast = SCALES.flatMap((role) => [
   `--${role}-9: var(--${role}-12);`,
   `--${role}-10: color-mix(in oklab, var(--${role}-12), var(--${role}-11-base));`,
   `--${role}-11: var(--${role}-12);`,
@@ -65,7 +67,7 @@ const highContrast = Object.keys(ROLES).flatMap((role) => [
 const theme = [
   '--color-background: var(--background);',
   '--color-panel: var(--panel);',
-  ...Object.keys(ROLES).flatMap((role) => [
+  ...SCALES.flatMap((role) => [
     ...STEPS.flatMap((n) => [
       `--color-${role}-${n}: var(--${role}-${n});`,
       `--color-${role}-a${n}: var(--${role}-a${n});`,
@@ -80,16 +82,17 @@ const css = [
     `--background: ${backgrounds.light};`,
     '--panel: var(--background);',
     ...hueScale('light'),
-    ...Object.entries(ROLES).flatMap(([role, hue]) => pointAt(role, hue)),
+    ...Object.entries(SETS).flatMap(([set, hue]) => pointAt(set, `scale-${hue}`)),
+    ...pointAt('theme', 'gray'),
   ]),
   rule('.dark', [
     `--background: ${backgrounds.dark};`,
     '--panel: var(--scale-gray-2);',
     ...hueScale('dark'),
   ]),
-  ...Object.keys(HUES).map((hue) => rule(`[data-accent='${hue}']`, pointAt('accent', hue))),
-  rule("[data-contrast='high'],\n[data-contrast='high'] [data-accent]", highContrast),
-  `@media (prefers-contrast: more) {\n${rule(':root,\n[data-accent]', highContrast).replace(/^/gm, '  ')}}\n`,
+  ...Object.keys(SETS).map((set) => rule(`[data-theme='${set}']`, pointAt('theme', set))),
+  rule("[data-contrast='high'],\n[data-contrast='high'] [data-theme]", highContrast),
+  `@media (prefers-contrast: more) {\n${rule(':root,\n[data-theme]', highContrast).replace(/^/gm, '  ')}}\n`,
   rule('@theme inline', theme),
 ].join('\n');
 

@@ -37,9 +37,9 @@ export const selectEntry: EntrySchema = {
       label: 'Trigger variant',
       default: 'soft',
     },
-    accent: {
-      values: ['gray', 'blue'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent'],
+      label: 'Theme',
       default: 'gray',
     },
     iconPosition: {
@@ -91,7 +91,7 @@ export const selectEntry: EntrySchema = {
       | 'surface'
       | 'ghost'
       | 'solid';
-    const accent = variants.accent as string;
+    const theme = variants.theme as string;
     const iconPosition = variants.iconPosition as 'start' | 'end';
     const density = variants.density as 'none' | 'compact' | 'comfortable';
     const alignItemWithTrigger = behavior.alignItemWithTrigger === 'true';
@@ -131,7 +131,7 @@ export const selectEntry: EntrySchema = {
     const content = (
       <SelectContent
         variant={variant}
-        data-accent={accent}
+        data-theme={theme}
         side={side}
         alignItemWithTrigger={alignItemWithTrigger}
         iconPosition={iconPosition}

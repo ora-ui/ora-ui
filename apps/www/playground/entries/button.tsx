@@ -11,9 +11,9 @@ export const buttonEntry: EntrySchema = {
       label: 'Variant',
       default: 'solid',
     },
-    accent: {
-      values: ['gray', 'blue', 'red'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent', 'destructive'],
+      label: 'Theme',
       default: 'gray',
     },
   },
@@ -51,7 +51,7 @@ export const buttonEntry: EntrySchema = {
     return (
       <Button
         variant={variants.variant as 'solid' | 'outline' | 'surface' | 'soft' | 'ghost'}
-        data-accent={variants.accent as string}
+        data-theme={variants.theme as string}
       >
         {icon && iconPosition === 'leading' && <LogoMark />}
         {label}

@@ -65,11 +65,11 @@ body:
     validations:
       required: true
   - type: 'input'
-    id: 'accent'
+    id: 'theme'
     attributes:
-      label: 'Accent'
-      description: '`accent` if it reads the accent scale (set with `data-accent`), or `none`.'
-      placeholder: 'accent'
+      label: 'Theme'
+      description: '`theme` if it reads the theme scale (set with `data-theme`), or `none`.'
+      placeholder: 'theme'
     validations:
       required: true
   - type: 'input'
@@ -100,8 +100,8 @@ body:
       description: 'Optional. One line per example, hero first, as `<kebab-name>: <what it shows and its content>`. Mark an example whose options switch in place with `(select)`. Left empty, the agent uses the default examples in the document-component skill.'
       placeholder: |
         hero: a gray bar labelled "Export data" with its value, 64%
-        accent (select): one bar per hue
-        status: blue while running, green when done, red on failure
+        theme (select): one bar per role
+        status: accent while running, success when done, destructive on failure
   - type: 'textarea'
     id: 'notes'
     attributes:

@@ -33,9 +33,9 @@ export const autocompleteEntry: EntrySchema = {
       label: 'Variant',
       default: 'soft',
     },
-    accent: {
-      values: ['gray', 'blue'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent'],
+      label: 'Theme',
       default: 'gray',
     },
     density: {
@@ -74,7 +74,7 @@ export const autocompleteEntry: EntrySchema = {
   },
   render: function AutocompleteRender({ variants, behavior, inputs }) {
     const variant = variants.variant as 'soft' | 'solid';
-    const accent = variants.accent as string;
+    const theme = variants.theme as string;
     const density = variants.density as 'none' | 'compact' | 'comfortable';
     const mode = behavior.mode as 'list' | 'both' | 'inline' | 'none';
     const showTrigger = behavior.showTrigger === true;
@@ -96,7 +96,7 @@ export const autocompleteEntry: EntrySchema = {
           {showClear && <AutocompleteClear />}
           {showTrigger && <AutocompleteTrigger />}
         </AutocompleteInputGroup>
-        <AutocompleteContent variant={variant} data-accent={accent} density={density}>
+        <AutocompleteContent variant={variant} data-theme={theme} density={density}>
           <AutocompleteEmpty>No suggestions found.</AutocompleteEmpty>
           <AutocompleteList>
             {(item: string) => (

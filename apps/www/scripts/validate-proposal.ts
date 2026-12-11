@@ -13,7 +13,7 @@ export interface Proposal {
   archetype: string;
   noArchetypeReason: string;
   parts: SourcedField;
-  accent: SourcedField;
+  theme: SourcedField;
   variants: SourcedField;
   sizes: SourcedField;
 }
@@ -51,7 +51,7 @@ export interface Verdict {
 const NO_ARCHETYPE = 'none';
 const DOCS_URL = /^https:\/\/base-ui\.com\/\S+$/;
 const REFERENCE = /^reference\s+([\w-]+)$/i;
-const SOURCED_FIELDS = ['parts', 'accent', 'variants', 'sizes'] as const;
+const SOURCED_FIELDS = ['parts', 'theme', 'variants', 'sizes'] as const;
 
 const slugify = (label: string) =>
   label
@@ -86,7 +86,7 @@ export function parseProposal(body: string): Proposal {
     archetype: get('Archetype'),
     noArchetypeReason: get('No archetype fit'),
     parts: sourced(get('Parts')),
-    accent: sourced(get('Accent')),
+    theme: sourced(get('Theme')),
     variants: sourced(get('Variants')),
     sizes: sourced(get('Sizes')),
   };
@@ -131,7 +131,7 @@ export function validateProposal(proposal: Proposal, facts: Facts): Verdict {
     ['Base UI primitive', proposal.primitive],
     ['Archetype', proposal.archetype],
     ['Parts', proposal.parts.value],
-    ['Accent', proposal.accent.value],
+    ['Theme', proposal.theme.value],
     ['Variants', proposal.variants.value],
     ['Sizes', proposal.sizes.value],
   ]) {

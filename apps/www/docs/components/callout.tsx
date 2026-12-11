@@ -3,10 +3,10 @@ import { cn } from '@/registry/lib/utils';
 
 type CalloutVariant = 'default' | 'info' | 'warning';
 
-const accentMap: Record<CalloutVariant, string | undefined> = {
+const themeMap: Record<CalloutVariant, string | undefined> = {
   default: undefined,
-  info: 'blue',
-  warning: 'yellow',
+  info: 'accent',
+  warning: 'warning',
 };
 
 interface CalloutProps extends React.ComponentProps<'div'> {
@@ -25,17 +25,17 @@ function Callout({
 }: CalloutProps) {
   return (
     <div
-      data-accent={accentMap[variant]}
-      className={cn('my-6 rounded-lg border border-accent-a7 bg-accent-a3 px-4 py-3.5', className)}
+      data-theme={themeMap[variant]}
+      className={cn('my-6 rounded-lg border border-theme-a7 bg-theme-a3 px-4 py-3.5', className)}
       {...props}
     >
       {(icon || title) && (
-        <div className="mb-2 flex items-center gap-2 font-medium text-accent-12">
+        <div className="mb-2 flex items-center gap-2 font-medium text-theme-12">
           {icon}
           {title && <span>{title}</span>}
         </div>
       )}
-      <div className="text-sm leading-relaxed text-accent-11">{children}</div>
+      <div className="text-sm leading-relaxed text-theme-11">{children}</div>
     </div>
   );
 }

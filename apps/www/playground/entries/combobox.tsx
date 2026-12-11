@@ -37,9 +37,9 @@ export const comboboxEntry: EntrySchema = {
       label: 'Variant',
       default: 'soft',
     },
-    accent: {
-      values: ['gray', 'blue'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent'],
+      label: 'Theme',
       default: 'gray',
     },
     density: {
@@ -73,7 +73,7 @@ export const comboboxEntry: EntrySchema = {
   },
   render: function ComboboxRender({ variants, behavior, inputs }) {
     const variant = variants.variant as 'soft' | 'solid';
-    const accent = variants.accent as string;
+    const theme = variants.theme as string;
     const density = variants.density as 'none' | 'compact' | 'comfortable';
     const multiple = behavior.multiple === true;
     const showClear = behavior.showClear === true;
@@ -126,7 +126,7 @@ export const comboboxEntry: EntrySchema = {
           )}
           {controls}
         </ComboboxInputGroup>
-        <ComboboxContent variant={variant} data-accent={accent} density={density}>
+        <ComboboxContent variant={variant} data-theme={theme} density={density}>
           <ComboboxEmpty>No fruits found.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (

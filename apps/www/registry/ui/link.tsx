@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 
 const linkVariants = cva(
-  'decoration-1 decoration-accent-11 underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-gray-8 rounded-xs data-accent:text-accent-11',
+  'decoration-1 decoration-theme-11 underline-offset-[calc(.025em+2px)] focus-visible:outline-2 focus-visible:outline-gray-8 rounded-xs data-theme:text-theme-11',
   {
     variants: {
       underline: {

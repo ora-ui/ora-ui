@@ -23,10 +23,10 @@ export default async ({ page, step, shot, aria, check, expect }) => {
     await expect(row('Variant').getByRole('combobox')).toContainText('outline');
   });
 
-  await step('Controls > Accent: gray -> blue swatch', async () => {
-    await controls.getByRole('radio', { name: 'blue' }).first().click();
-    await expect(page).toHaveURL(/[?&]accent=blue/);
-    await shot('outline-blue');
+  await step('Controls > Theme: gray -> accent swatch', async () => {
+    await controls.getByRole('radio', { name: 'accent' }).click();
+    await expect(page).toHaveURL(/[?&]theme=accent/);
+    await shot('outline-accent');
   });
 
   await step('Content > Label: type "Ship it"', async () => {

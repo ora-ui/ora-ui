@@ -10,7 +10,7 @@ type DropdownVariant = 'soft' | 'solid';
 
 interface DropdownMenuContextValue {
   variant: DropdownVariant;
-  accent?: string;
+  theme?: string;
 }
 
 const DropdownMenuContext = React.createContext<DropdownMenuContextValue>({
@@ -32,16 +32,16 @@ function DropdownMenuContent({
   side = 'bottom',
   sideOffset = 4,
   variant = 'soft',
-  'data-accent': accent,
+  'data-theme': theme,
   className,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: DropdownVariant;
-    'data-accent'?: string;
+    'data-theme'?: string;
   }) {
   return (
-    <DropdownMenuContext.Provider value={{ variant, accent }}>
+    <DropdownMenuContext.Provider value={{ variant, theme }}>
       <MenuPrimitive.Portal>
         <MenuPrimitive.Positioner
           className="isolate z-50 outline-none"
@@ -53,7 +53,7 @@ function DropdownMenuContent({
           <MenuPrimitive.Popup
             data-slot="dropdown-menu-content"
             data-variant={variant}
-            data-accent={accent}
+            data-theme={theme}
             className={cn(menuContentBaseStyles, className)}
             {...props}
           />
@@ -76,13 +76,13 @@ function DropdownMenuLabel({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn('px-1.5 py-1 text-xs text-accent-11 data-inset:pl-7', className)}
+      className={cn('px-1.5 py-1 text-xs text-theme-11 data-inset:pl-7', className)}
       {...props}
     />
   );
 }
 const menuContentBaseStyles = [
-  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
+  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -90,11 +90,11 @@ const menuContentBaseStyles = [
 
 const itemHighlight = {
   soft: {
-    default: 'focus:bg-accent-a4 focus:text-accent-12 focus:**:text-accent-12',
+    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
     destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
   },
   solid: {
-    default: 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast',
+    default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
     destructive:
       'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
   },
@@ -153,8 +153,8 @@ function DropdownMenuSubTrigger({
       className={cn(
         menuItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-open:bg-accent-9 data-open:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 data-popup-open:bg-accent-a5 data-popup-open:text-accent-12 data-open:bg-accent-a5 data-open:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
         className
       )}
       {...props}
@@ -172,12 +172,12 @@ function DropdownMenuSubContent({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof DropdownMenuContent>, 'variant'>) {
-  const { variant, accent } = React.useContext(DropdownMenuContext);
+  const { variant, theme } = React.useContext(DropdownMenuContext);
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
       variant={variant}
-      data-accent={accent}
+      data-theme={theme}
       className={cn('w-auto min-w-24', className)}
       align={align}
       alignOffset={alignOffset}
@@ -205,8 +205,8 @@ function DropdownMenuCheckboxItem({
       className={cn(
         'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       checked={checked}
@@ -244,8 +244,8 @@ function DropdownMenuRadioItem({
       className={cn(
         'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       {...props}
@@ -283,7 +283,7 @@ function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<'spa
     <span
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        'ml-auto pl-4 text-xs tracking-widest text-accent-11 group-focus/dropdown-menu-item:text-inherit',
+        'ml-auto pl-4 text-xs tracking-widest text-theme-11 group-focus/dropdown-menu-item:text-inherit',
         className
       )}
       {...props}

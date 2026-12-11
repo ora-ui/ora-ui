@@ -34,7 +34,7 @@ export function ToggleGroupRender({ variants, behavior, inputs }: EntryState) {
     | 'ghost'
     | 'solid'
     | 'on-solid';
-  const accent = variants.accent as string;
+  const theme = variants.theme as string;
   const orientation = (variants.orientation as 'horizontal' | 'vertical') ?? 'horizontal';
   const density = (variants.density as 'none' | 'compact' | 'comfortable') ?? 'comfortable';
   const attached = behavior.attached === 'true';
@@ -50,7 +50,7 @@ export function ToggleGroupRender({ variants, behavior, inputs }: EntryState) {
   return (
     <ToggleGroup
       variant={variant}
-      data-accent={accent}
+      data-theme={theme}
       itemVariant={itemVariant}
       orientation={orientation}
       density={density}

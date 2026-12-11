@@ -30,8 +30,8 @@ ProgressLabel (Label)
 ProgressValue (Value)
 Source: https://base-ui.com/react/components/progress
 
-### Accent
-accent
+### Theme
+theme
 Source: reference badge
 
 ### Variants
@@ -110,13 +110,13 @@ describe('validateProposal', () => {
     const body = PROPOSAL.replace('Source: reference badge\n\n### Variants', '\n### Variants');
     const verdict = verdictFor(body);
     expect(verdict.defects.map((d) => d.code)).toEqual(['missing-source']);
-    expect(verdict.defects[0].message).toMatch(/Missing source: "Accent"/);
+    expect(verdict.defects[0].message).toMatch(/Missing source: "Theme"/);
   });
 
   it('fails a source that is neither a Base UI docs URL nor a registry reference', () => {
     const wrongUrl = PROPOSAL.replace(
-      'https://base-ui.com/react/components/progress\n\n### Accent',
-      'https://example.com/progress\n\n### Accent'
+      'https://base-ui.com/react/components/progress\n\n### Theme',
+      'https://example.com/progress\n\n### Theme'
     );
     expect(verdictFor(wrongUrl).defects.map((d) => d.code)).toEqual(['unknown-source']);
     const wrongReference = PROPOSAL.replace(
@@ -156,10 +156,10 @@ describe('validateProposal', () => {
 describe('field completeness', () => {
   it('fails an empty requirement field', () => {
     const body = PROPOSAL.replace(
-      '### Accent\naccent\nSource: reference badge',
-      '### Accent\nSource: reference badge'
+      '### Theme\ntheme\nSource: reference badge',
+      '### Theme\nSource: reference badge'
     );
-    expect(messages(body).join('\n')).toMatch(/Missing field: "Accent"/);
+    expect(messages(body).join('\n')).toMatch(/Missing field: "Theme"/);
   });
 
   it('accepts none for Variants and Sizes without a source', () => {

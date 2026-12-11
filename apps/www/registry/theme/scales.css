@@ -154,32 +154,32 @@
   --gray-a12: var(--scale-gray-a12);
   --gray-contrast: var(--scale-gray-contrast);
   --gray-11-base: var(--scale-gray-11);
-  --accent-1: var(--scale-gray-1);
-  --accent-a1: var(--scale-gray-a1);
-  --accent-2: var(--scale-gray-2);
-  --accent-a2: var(--scale-gray-a2);
-  --accent-3: var(--scale-gray-3);
-  --accent-a3: var(--scale-gray-a3);
-  --accent-4: var(--scale-gray-4);
-  --accent-a4: var(--scale-gray-a4);
-  --accent-5: var(--scale-gray-5);
-  --accent-a5: var(--scale-gray-a5);
-  --accent-6: var(--scale-gray-6);
-  --accent-a6: var(--scale-gray-a6);
-  --accent-7: var(--scale-gray-7);
-  --accent-a7: var(--scale-gray-a7);
-  --accent-8: var(--scale-gray-8);
-  --accent-a8: var(--scale-gray-a8);
-  --accent-9: var(--scale-gray-9);
-  --accent-a9: var(--scale-gray-a9);
-  --accent-10: var(--scale-gray-10);
-  --accent-a10: var(--scale-gray-a10);
-  --accent-11: var(--scale-gray-11);
-  --accent-a11: var(--scale-gray-a11);
-  --accent-12: var(--scale-gray-12);
-  --accent-a12: var(--scale-gray-a12);
-  --accent-contrast: var(--scale-gray-contrast);
-  --accent-11-base: var(--scale-gray-11);
+  --accent-1: var(--scale-blue-1);
+  --accent-a1: var(--scale-blue-a1);
+  --accent-2: var(--scale-blue-2);
+  --accent-a2: var(--scale-blue-a2);
+  --accent-3: var(--scale-blue-3);
+  --accent-a3: var(--scale-blue-a3);
+  --accent-4: var(--scale-blue-4);
+  --accent-a4: var(--scale-blue-a4);
+  --accent-5: var(--scale-blue-5);
+  --accent-a5: var(--scale-blue-a5);
+  --accent-6: var(--scale-blue-6);
+  --accent-a6: var(--scale-blue-a6);
+  --accent-7: var(--scale-blue-7);
+  --accent-a7: var(--scale-blue-a7);
+  --accent-8: var(--scale-blue-8);
+  --accent-a8: var(--scale-blue-a8);
+  --accent-9: var(--scale-blue-9);
+  --accent-a9: var(--scale-blue-a9);
+  --accent-10: var(--scale-blue-10);
+  --accent-a10: var(--scale-blue-a10);
+  --accent-11: var(--scale-blue-11);
+  --accent-a11: var(--scale-blue-a11);
+  --accent-12: var(--scale-blue-12);
+  --accent-a12: var(--scale-blue-a12);
+  --accent-contrast: var(--scale-blue-contrast);
+  --accent-11-base: var(--scale-blue-11);
   --success-1: var(--scale-green-1);
   --success-a1: var(--scale-green-a1);
   --success-2: var(--scale-green-2);
@@ -258,6 +258,32 @@
   --destructive-a12: var(--scale-red-a12);
   --destructive-contrast: var(--scale-red-contrast);
   --destructive-11-base: var(--scale-red-11);
+  --theme-1: var(--gray-1);
+  --theme-a1: var(--gray-a1);
+  --theme-2: var(--gray-2);
+  --theme-a2: var(--gray-a2);
+  --theme-3: var(--gray-3);
+  --theme-a3: var(--gray-a3);
+  --theme-4: var(--gray-4);
+  --theme-a4: var(--gray-a4);
+  --theme-5: var(--gray-5);
+  --theme-a5: var(--gray-a5);
+  --theme-6: var(--gray-6);
+  --theme-a6: var(--gray-a6);
+  --theme-7: var(--gray-7);
+  --theme-a7: var(--gray-a7);
+  --theme-8: var(--gray-8);
+  --theme-a8: var(--gray-a8);
+  --theme-9: var(--gray-9);
+  --theme-a9: var(--gray-a9);
+  --theme-10: var(--gray-10);
+  --theme-a10: var(--gray-a10);
+  --theme-11: var(--gray-11);
+  --theme-a11: var(--gray-a11);
+  --theme-12: var(--gray-12);
+  --theme-a12: var(--gray-a12);
+  --theme-contrast: var(--gray-contrast);
+  --theme-11-base: var(--gray-11-base);
 }
 
 .dark {
@@ -390,153 +416,153 @@
   --scale-yellow-contrast: #292109;
 }
 
-[data-accent='gray'] {
-  --accent-1: var(--scale-gray-1);
-  --accent-a1: var(--scale-gray-a1);
-  --accent-2: var(--scale-gray-2);
-  --accent-a2: var(--scale-gray-a2);
-  --accent-3: var(--scale-gray-3);
-  --accent-a3: var(--scale-gray-a3);
-  --accent-4: var(--scale-gray-4);
-  --accent-a4: var(--scale-gray-a4);
-  --accent-5: var(--scale-gray-5);
-  --accent-a5: var(--scale-gray-a5);
-  --accent-6: var(--scale-gray-6);
-  --accent-a6: var(--scale-gray-a6);
-  --accent-7: var(--scale-gray-7);
-  --accent-a7: var(--scale-gray-a7);
-  --accent-8: var(--scale-gray-8);
-  --accent-a8: var(--scale-gray-a8);
-  --accent-9: var(--scale-gray-9);
-  --accent-a9: var(--scale-gray-a9);
-  --accent-10: var(--scale-gray-10);
-  --accent-a10: var(--scale-gray-a10);
-  --accent-11: var(--scale-gray-11);
-  --accent-a11: var(--scale-gray-a11);
-  --accent-12: var(--scale-gray-12);
-  --accent-a12: var(--scale-gray-a12);
-  --accent-contrast: var(--scale-gray-contrast);
-  --accent-11-base: var(--scale-gray-11);
+[data-theme='gray'] {
+  --theme-1: var(--gray-1);
+  --theme-a1: var(--gray-a1);
+  --theme-2: var(--gray-2);
+  --theme-a2: var(--gray-a2);
+  --theme-3: var(--gray-3);
+  --theme-a3: var(--gray-a3);
+  --theme-4: var(--gray-4);
+  --theme-a4: var(--gray-a4);
+  --theme-5: var(--gray-5);
+  --theme-a5: var(--gray-a5);
+  --theme-6: var(--gray-6);
+  --theme-a6: var(--gray-a6);
+  --theme-7: var(--gray-7);
+  --theme-a7: var(--gray-a7);
+  --theme-8: var(--gray-8);
+  --theme-a8: var(--gray-a8);
+  --theme-9: var(--gray-9);
+  --theme-a9: var(--gray-a9);
+  --theme-10: var(--gray-10);
+  --theme-a10: var(--gray-a10);
+  --theme-11: var(--gray-11);
+  --theme-a11: var(--gray-a11);
+  --theme-12: var(--gray-12);
+  --theme-a12: var(--gray-a12);
+  --theme-contrast: var(--gray-contrast);
+  --theme-11-base: var(--gray-11-base);
 }
 
-[data-accent='blue'] {
-  --accent-1: var(--scale-blue-1);
-  --accent-a1: var(--scale-blue-a1);
-  --accent-2: var(--scale-blue-2);
-  --accent-a2: var(--scale-blue-a2);
-  --accent-3: var(--scale-blue-3);
-  --accent-a3: var(--scale-blue-a3);
-  --accent-4: var(--scale-blue-4);
-  --accent-a4: var(--scale-blue-a4);
-  --accent-5: var(--scale-blue-5);
-  --accent-a5: var(--scale-blue-a5);
-  --accent-6: var(--scale-blue-6);
-  --accent-a6: var(--scale-blue-a6);
-  --accent-7: var(--scale-blue-7);
-  --accent-a7: var(--scale-blue-a7);
-  --accent-8: var(--scale-blue-8);
-  --accent-a8: var(--scale-blue-a8);
-  --accent-9: var(--scale-blue-9);
-  --accent-a9: var(--scale-blue-a9);
-  --accent-10: var(--scale-blue-10);
-  --accent-a10: var(--scale-blue-a10);
-  --accent-11: var(--scale-blue-11);
-  --accent-a11: var(--scale-blue-a11);
-  --accent-12: var(--scale-blue-12);
-  --accent-a12: var(--scale-blue-a12);
-  --accent-contrast: var(--scale-blue-contrast);
-  --accent-11-base: var(--scale-blue-11);
+[data-theme='accent'] {
+  --theme-1: var(--accent-1);
+  --theme-a1: var(--accent-a1);
+  --theme-2: var(--accent-2);
+  --theme-a2: var(--accent-a2);
+  --theme-3: var(--accent-3);
+  --theme-a3: var(--accent-a3);
+  --theme-4: var(--accent-4);
+  --theme-a4: var(--accent-a4);
+  --theme-5: var(--accent-5);
+  --theme-a5: var(--accent-a5);
+  --theme-6: var(--accent-6);
+  --theme-a6: var(--accent-a6);
+  --theme-7: var(--accent-7);
+  --theme-a7: var(--accent-a7);
+  --theme-8: var(--accent-8);
+  --theme-a8: var(--accent-a8);
+  --theme-9: var(--accent-9);
+  --theme-a9: var(--accent-a9);
+  --theme-10: var(--accent-10);
+  --theme-a10: var(--accent-a10);
+  --theme-11: var(--accent-11);
+  --theme-a11: var(--accent-a11);
+  --theme-12: var(--accent-12);
+  --theme-a12: var(--accent-a12);
+  --theme-contrast: var(--accent-contrast);
+  --theme-11-base: var(--accent-11-base);
 }
 
-[data-accent='red'] {
-  --accent-1: var(--scale-red-1);
-  --accent-a1: var(--scale-red-a1);
-  --accent-2: var(--scale-red-2);
-  --accent-a2: var(--scale-red-a2);
-  --accent-3: var(--scale-red-3);
-  --accent-a3: var(--scale-red-a3);
-  --accent-4: var(--scale-red-4);
-  --accent-a4: var(--scale-red-a4);
-  --accent-5: var(--scale-red-5);
-  --accent-a5: var(--scale-red-a5);
-  --accent-6: var(--scale-red-6);
-  --accent-a6: var(--scale-red-a6);
-  --accent-7: var(--scale-red-7);
-  --accent-a7: var(--scale-red-a7);
-  --accent-8: var(--scale-red-8);
-  --accent-a8: var(--scale-red-a8);
-  --accent-9: var(--scale-red-9);
-  --accent-a9: var(--scale-red-a9);
-  --accent-10: var(--scale-red-10);
-  --accent-a10: var(--scale-red-a10);
-  --accent-11: var(--scale-red-11);
-  --accent-a11: var(--scale-red-a11);
-  --accent-12: var(--scale-red-12);
-  --accent-a12: var(--scale-red-a12);
-  --accent-contrast: var(--scale-red-contrast);
-  --accent-11-base: var(--scale-red-11);
+[data-theme='success'] {
+  --theme-1: var(--success-1);
+  --theme-a1: var(--success-a1);
+  --theme-2: var(--success-2);
+  --theme-a2: var(--success-a2);
+  --theme-3: var(--success-3);
+  --theme-a3: var(--success-a3);
+  --theme-4: var(--success-4);
+  --theme-a4: var(--success-a4);
+  --theme-5: var(--success-5);
+  --theme-a5: var(--success-a5);
+  --theme-6: var(--success-6);
+  --theme-a6: var(--success-a6);
+  --theme-7: var(--success-7);
+  --theme-a7: var(--success-a7);
+  --theme-8: var(--success-8);
+  --theme-a8: var(--success-a8);
+  --theme-9: var(--success-9);
+  --theme-a9: var(--success-a9);
+  --theme-10: var(--success-10);
+  --theme-a10: var(--success-a10);
+  --theme-11: var(--success-11);
+  --theme-a11: var(--success-a11);
+  --theme-12: var(--success-12);
+  --theme-a12: var(--success-a12);
+  --theme-contrast: var(--success-contrast);
+  --theme-11-base: var(--success-11-base);
 }
 
-[data-accent='green'] {
-  --accent-1: var(--scale-green-1);
-  --accent-a1: var(--scale-green-a1);
-  --accent-2: var(--scale-green-2);
-  --accent-a2: var(--scale-green-a2);
-  --accent-3: var(--scale-green-3);
-  --accent-a3: var(--scale-green-a3);
-  --accent-4: var(--scale-green-4);
-  --accent-a4: var(--scale-green-a4);
-  --accent-5: var(--scale-green-5);
-  --accent-a5: var(--scale-green-a5);
-  --accent-6: var(--scale-green-6);
-  --accent-a6: var(--scale-green-a6);
-  --accent-7: var(--scale-green-7);
-  --accent-a7: var(--scale-green-a7);
-  --accent-8: var(--scale-green-8);
-  --accent-a8: var(--scale-green-a8);
-  --accent-9: var(--scale-green-9);
-  --accent-a9: var(--scale-green-a9);
-  --accent-10: var(--scale-green-10);
-  --accent-a10: var(--scale-green-a10);
-  --accent-11: var(--scale-green-11);
-  --accent-a11: var(--scale-green-a11);
-  --accent-12: var(--scale-green-12);
-  --accent-a12: var(--scale-green-a12);
-  --accent-contrast: var(--scale-green-contrast);
-  --accent-11-base: var(--scale-green-11);
+[data-theme='warning'] {
+  --theme-1: var(--warning-1);
+  --theme-a1: var(--warning-a1);
+  --theme-2: var(--warning-2);
+  --theme-a2: var(--warning-a2);
+  --theme-3: var(--warning-3);
+  --theme-a3: var(--warning-a3);
+  --theme-4: var(--warning-4);
+  --theme-a4: var(--warning-a4);
+  --theme-5: var(--warning-5);
+  --theme-a5: var(--warning-a5);
+  --theme-6: var(--warning-6);
+  --theme-a6: var(--warning-a6);
+  --theme-7: var(--warning-7);
+  --theme-a7: var(--warning-a7);
+  --theme-8: var(--warning-8);
+  --theme-a8: var(--warning-a8);
+  --theme-9: var(--warning-9);
+  --theme-a9: var(--warning-a9);
+  --theme-10: var(--warning-10);
+  --theme-a10: var(--warning-a10);
+  --theme-11: var(--warning-11);
+  --theme-a11: var(--warning-a11);
+  --theme-12: var(--warning-12);
+  --theme-a12: var(--warning-a12);
+  --theme-contrast: var(--warning-contrast);
+  --theme-11-base: var(--warning-11-base);
 }
 
-[data-accent='yellow'] {
-  --accent-1: var(--scale-yellow-1);
-  --accent-a1: var(--scale-yellow-a1);
-  --accent-2: var(--scale-yellow-2);
-  --accent-a2: var(--scale-yellow-a2);
-  --accent-3: var(--scale-yellow-3);
-  --accent-a3: var(--scale-yellow-a3);
-  --accent-4: var(--scale-yellow-4);
-  --accent-a4: var(--scale-yellow-a4);
-  --accent-5: var(--scale-yellow-5);
-  --accent-a5: var(--scale-yellow-a5);
-  --accent-6: var(--scale-yellow-6);
-  --accent-a6: var(--scale-yellow-a6);
-  --accent-7: var(--scale-yellow-7);
-  --accent-a7: var(--scale-yellow-a7);
-  --accent-8: var(--scale-yellow-8);
-  --accent-a8: var(--scale-yellow-a8);
-  --accent-9: var(--scale-yellow-9);
-  --accent-a9: var(--scale-yellow-a9);
-  --accent-10: var(--scale-yellow-10);
-  --accent-a10: var(--scale-yellow-a10);
-  --accent-11: var(--scale-yellow-11);
-  --accent-a11: var(--scale-yellow-a11);
-  --accent-12: var(--scale-yellow-12);
-  --accent-a12: var(--scale-yellow-a12);
-  --accent-contrast: var(--scale-yellow-contrast);
-  --accent-11-base: var(--scale-yellow-11);
+[data-theme='destructive'] {
+  --theme-1: var(--destructive-1);
+  --theme-a1: var(--destructive-a1);
+  --theme-2: var(--destructive-2);
+  --theme-a2: var(--destructive-a2);
+  --theme-3: var(--destructive-3);
+  --theme-a3: var(--destructive-a3);
+  --theme-4: var(--destructive-4);
+  --theme-a4: var(--destructive-a4);
+  --theme-5: var(--destructive-5);
+  --theme-a5: var(--destructive-a5);
+  --theme-6: var(--destructive-6);
+  --theme-a6: var(--destructive-a6);
+  --theme-7: var(--destructive-7);
+  --theme-a7: var(--destructive-a7);
+  --theme-8: var(--destructive-8);
+  --theme-a8: var(--destructive-a8);
+  --theme-9: var(--destructive-9);
+  --theme-a9: var(--destructive-a9);
+  --theme-10: var(--destructive-10);
+  --theme-a10: var(--destructive-a10);
+  --theme-11: var(--destructive-11);
+  --theme-a11: var(--destructive-a11);
+  --theme-12: var(--destructive-12);
+  --theme-a12: var(--destructive-a12);
+  --theme-contrast: var(--destructive-contrast);
+  --theme-11-base: var(--destructive-11-base);
 }
 
 [data-contrast='high'],
-[data-contrast='high'] [data-accent] {
+[data-contrast='high'] [data-theme] {
   --gray-9: var(--gray-12);
   --gray-10: color-mix(in oklab, var(--gray-12), var(--gray-11-base));
   --gray-11: var(--gray-12);
@@ -557,11 +583,15 @@
   --destructive-10: color-mix(in oklab, var(--destructive-12), var(--destructive-11-base));
   --destructive-11: var(--destructive-12);
   --destructive-contrast: var(--destructive-1);
+  --theme-9: var(--theme-12);
+  --theme-10: color-mix(in oklab, var(--theme-12), var(--theme-11-base));
+  --theme-11: var(--theme-12);
+  --theme-contrast: var(--theme-1);
 }
 
 @media (prefers-contrast: more) {
   :root,
-  [data-accent] {
+  [data-theme] {
     --gray-9: var(--gray-12);
     --gray-10: color-mix(in oklab, var(--gray-12), var(--gray-11-base));
     --gray-11: var(--gray-12);
@@ -582,6 +612,10 @@
     --destructive-10: color-mix(in oklab, var(--destructive-12), var(--destructive-11-base));
     --destructive-11: var(--destructive-12);
     --destructive-contrast: var(--destructive-1);
+    --theme-9: var(--theme-12);
+    --theme-10: color-mix(in oklab, var(--theme-12), var(--theme-11-base));
+    --theme-11: var(--theme-12);
+    --theme-contrast: var(--theme-1);
   }
   }
 
@@ -713,4 +747,29 @@
   --color-destructive-12: var(--destructive-12);
   --color-destructive-a12: var(--destructive-a12);
   --color-destructive-contrast: var(--destructive-contrast);
+  --color-theme-1: var(--theme-1);
+  --color-theme-a1: var(--theme-a1);
+  --color-theme-2: var(--theme-2);
+  --color-theme-a2: var(--theme-a2);
+  --color-theme-3: var(--theme-3);
+  --color-theme-a3: var(--theme-a3);
+  --color-theme-4: var(--theme-4);
+  --color-theme-a4: var(--theme-a4);
+  --color-theme-5: var(--theme-5);
+  --color-theme-a5: var(--theme-a5);
+  --color-theme-6: var(--theme-6);
+  --color-theme-a6: var(--theme-a6);
+  --color-theme-7: var(--theme-7);
+  --color-theme-a7: var(--theme-a7);
+  --color-theme-8: var(--theme-8);
+  --color-theme-a8: var(--theme-a8);
+  --color-theme-9: var(--theme-9);
+  --color-theme-a9: var(--theme-a9);
+  --color-theme-10: var(--theme-10);
+  --color-theme-a10: var(--theme-a10);
+  --color-theme-11: var(--theme-11);
+  --color-theme-a11: var(--theme-a11);
+  --color-theme-12: var(--theme-12);
+  --color-theme-a12: var(--theme-a12);
+  --color-theme-contrast: var(--theme-contrast);
 }

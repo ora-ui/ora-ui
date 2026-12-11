@@ -27,9 +27,9 @@ export const contextMenuEntry: EntrySchema = {
       label: 'Variant',
       default: 'soft',
     },
-    accent: {
-      values: ['gray', 'blue'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent'],
+      label: 'Theme',
       default: 'gray',
     },
   },
@@ -89,7 +89,7 @@ export const contextMenuEntry: EntrySchema = {
         </ContextMenuTrigger>
         <ContextMenuContent
           variant={variants.variant as 'soft' | 'solid'}
-          data-accent={variants.accent as string}
+          data-theme={variants.theme as string}
         >
           <ContextMenuGroup>
             {items.map((item, index) => (

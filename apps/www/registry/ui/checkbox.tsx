@@ -17,8 +17,8 @@ const checkboxVariants = cva(
     variants: {
       variant: {
         solid:
-          'border-gray-a7 bg-gray-a3 text-accent-11 data-checked:border-none data-checked:bg-gray-12 data-checked:text-gray-1',
-        surface: 'border-gray-a7 bg-gray-a3 text-accent-11',
+          'border-gray-a7 bg-gray-a3 text-theme-11 data-checked:border-none data-checked:bg-gray-12 data-checked:text-gray-1',
+        surface: 'border-gray-a7 bg-gray-a3 text-theme-11',
       },
     },
     defaultVariants: {

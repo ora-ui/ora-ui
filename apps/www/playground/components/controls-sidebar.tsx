@@ -206,7 +206,7 @@ function EnumRow({
     );
   }
   const stringValue = value as string;
-  const isThemeSwatch = allowThemeSwatch && controlKey === 'accent';
+  const isThemeSwatch = allowThemeSwatch && controlKey === 'theme';
   const forceSelect = controlKey === 'variant';
   const isTwoState = !isThemeSwatch && !forceSelect && spec.values.length === 2;
   const isBooleanPair =
@@ -591,7 +591,7 @@ function ThemeSwatchInput({
           key={v}
           value={v}
           aria-label={v}
-          data-accent={v}
+          data-theme={v}
           className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
         >
           <Tooltip>
@@ -599,7 +599,7 @@ function ThemeSwatchInput({
               render={
                 <span
                   className="size-full rounded-(--swatch-radius)"
-                  style={{ backgroundColor: 'var(--accent-9)' }}
+                  style={{ backgroundColor: 'var(--theme-9)' }}
                 />
               }
             />
@@ -685,7 +685,6 @@ function ColorSwatch({ name }: { name: string }) {
     <RadioPrimitive.Root
       value={name}
       aria-label={name}
-      data-accent={name}
       className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
     >
       <Tooltip>
@@ -693,7 +692,7 @@ function ColorSwatch({ name }: { name: string }) {
           render={
             <span
               className="size-full rounded-(--swatch-radius)"
-              style={{ backgroundColor: 'var(--accent-9)' }}
+              style={{ backgroundColor: `var(--scale-${name}-9)` }}
             />
           }
         />

@@ -3,7 +3,7 @@
 Most Ora components fall into one of a few **archetypes**: groups of
 components with the same role, and so the same styling concerns. Classify
 a new component first, and most of its API follows: whether it reads the
-accent scale,
+theme scale,
 which variants it offers, its radius tier, whether it propagates context.
 
 **Mostly direction.** Most of this page describes the current code, not
@@ -21,7 +21,7 @@ pre-commit hook and in CI. It fails when a component breaks one of these:
   checked.
 - [Docs page, playground entry and install file](#docs-page-playground-entry-and-install-file):
   each component has all three.
-- [Accent](#accent): classes use the role scales. A colour name from
+- [Theme](#theme): classes use the role scales. A colour name from
   before [ADR-0014](../adr/0014-twelve-step-scales.md) (`bg-solid`,
   `bg-gray-a200`), a hue name (`bg-blue-9`), and text in steps 2 to 5
   each fail. The old-name rule is temporary and goes once no open branch
@@ -39,17 +39,17 @@ Related: [Group](group.md), [Item](item.md),
 
 ## At a glance
 
-| Archetype         | Built                                                                         | To build (Base UI)     | Accent                                                                       | Variant                                                                                                                                | Radius                                                                                                                                                                  | Reference          |
-| ----------------- | ----------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| Action            | button, toggle, link                                                          | —                      | accent scale (Toggle: pressed only)                                          | `solid \| outline \| surface \| soft \| ghost` (+`on-solid` for Toggle in a filled container; Link has none, only `underline`)         | dynamic (Link: fixed `xs`)                                                                                                                                              | `button.tsx`       |
-| Selection control | checkbox, radio-group, switch                                                 | Slider                 | accent scale, checked state only (Checkbox; Switch and RadioGroup stay gray) | `solid \| surface` (Checkbox, RadioGroupItem; Switch has none)                                                                         | intrinsic: full (radio, switch) or `sm` (checkbox)                                                                                                                      | `checkbox.tsx`     |
-| Text field        | input, textarea, input-group, number-field                                    | OTP field              | none                                                                         | `surface \| outline \| soft` (InputGroup has none; its addon variant is declared but not wired)                                        | dynamic (Input, InputGroup); clamped `md` (Textarea, see exceptions)                                                                                                    | `input.tsx`        |
-| List popup        | select, dropdown-menu, autocomplete, combobox, context-menu, menubar          | —                      | accent scale on the popup                                                    | `soft \| solid`                                                                                                                        | container `md`, items concentric                                                                                                                                        | `select.tsx`       |
-| Plain overlay     | dialog, alert-dialog, drawer, tooltip, popover, preview-card, navigation-menu | —                      | none                                                                         | none                                                                                                                                   | fixed, no `size` prop: `lg` (Dialog, AlertDialog), `rounded-t-xl` (Drawer), `md` (Tooltip, Popover, PreviewCard, NavigationMenu popup)                                  | `dialog.tsx`       |
-| Group             | toggle-group, checkbox-group, button-group, avatar-group, toolbar             | Fieldset               | through their items (Toggle, Checkbox); others none                          | ToggleGroup (`itemVariant`), CheckboxGroup (`variant`) via context; others none                                                        | ToggleGroup: container dynamic, items concentric; others see Context propagation                                                                                        | `toggle-group.tsx` |
-| Disclosure        | accordion, collapsible, tabs                                                  | —                      | none                                                                         | Accordion item: `underline \| soft`, plus a root `bordered` boolean. Collapsible root: `underline \| soft`. Tabs list: `soft \| solid` | clamped `md` (bordered Accordion, TabsSurface); Tabs triggers `sm`, Accordion triggers square with outer corners concentric to the root; Collapsible has no root radius | `accordion.tsx`    |
-| Status / display  | badge, avatar, kbd                                                            | Meter, Progress, Toast | accent scale (Badge, Avatar). Kbd: none                                      | Badge `solid \| soft \| outline \| surface`, Kbd `ghost \| soft \| surface`, Avatar none                                               | varies (badge formula, avatar full, kbd `sm`)                                                                                                                           | `badge.tsx`        |
-| Layout            | separator, scroll-area, label, form, box, flex, grid, center                  | —                      | none                                                                         | none                                                                                                                                   | none                                                                                                                                                                    | `separator.tsx`    |
+| Archetype         | Built                                                                         | To build (Base UI)     | Theme                                                                       | Variant                                                                                                                                | Radius                                                                                                                                                                  | Reference          |
+| ----------------- | ----------------------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Action            | button, toggle, link                                                          | —                      | theme scale (Toggle: pressed only)                                          | `solid \| outline \| surface \| soft \| ghost` (+`on-solid` for Toggle in a filled container; Link has none, only `underline`)         | dynamic (Link: fixed `xs`)                                                                                                                                              | `button.tsx`       |
+| Selection control | checkbox, radio-group, switch                                                 | Slider                 | theme scale, checked state only (Checkbox; Switch and RadioGroup stay gray) | `solid \| surface` (Checkbox, RadioGroupItem; Switch has none)                                                                         | intrinsic: full (radio, switch) or `sm` (checkbox)                                                                                                                      | `checkbox.tsx`     |
+| Text field        | input, textarea, input-group, number-field                                    | OTP field              | none                                                                        | `surface \| outline \| soft` (InputGroup has none; its addon variant is declared but not wired)                                        | dynamic (Input, InputGroup); clamped `md` (Textarea, see exceptions)                                                                                                    | `input.tsx`        |
+| List popup        | select, dropdown-menu, autocomplete, combobox, context-menu, menubar          | —                      | theme scale on the popup                                                    | `soft \| solid`                                                                                                                        | container `md`, items concentric                                                                                                                                        | `select.tsx`       |
+| Plain overlay     | dialog, alert-dialog, drawer, tooltip, popover, preview-card, navigation-menu | —                      | none                                                                        | none                                                                                                                                   | fixed, no `size` prop: `lg` (Dialog, AlertDialog), `rounded-t-xl` (Drawer), `md` (Tooltip, Popover, PreviewCard, NavigationMenu popup)                                  | `dialog.tsx`       |
+| Group             | toggle-group, checkbox-group, button-group, avatar-group, toolbar             | Fieldset               | through their items (Toggle, Checkbox); others none                         | ToggleGroup (`itemVariant`), CheckboxGroup (`variant`) via context; others none                                                        | ToggleGroup: container dynamic, items concentric; others see Context propagation                                                                                        | `toggle-group.tsx` |
+| Disclosure        | accordion, collapsible, tabs                                                  | —                      | none                                                                        | Accordion item: `underline \| soft`, plus a root `bordered` boolean. Collapsible root: `underline \| soft`. Tabs list: `soft \| solid` | clamped `md` (bordered Accordion, TabsSurface); Tabs triggers `sm`, Accordion triggers square with outer corners concentric to the root; Collapsible has no root radius | `accordion.tsx`    |
+| Status / display  | badge, avatar, kbd                                                            | Meter, Progress, Toast | theme scale (Badge, Avatar). Kbd: none                                      | Badge `solid \| soft \| outline \| surface`, Kbd `ghost \| soft \| surface`, Avatar none                                               | varies (badge formula, avatar full, kbd `sm`)                                                                                                                           | `badge.tsx`        |
+| Layout            | separator, scroll-area, label, form, box, flex, grid, center                  | —                      | none                                                                        | none                                                                                                                                   | none                                                                                                                                                                    | `separator.tsx`    |
 
 ### Outside the archetype model
 
@@ -83,38 +83,39 @@ parts. If it fits none, say so and ask.
 
 ## Concerns by archetype
 
-### Accent
+### Theme
 
 Components take no `theme` prop. A themed component builds its colours
-from the `accent` scale, and the consumer picks the hue with
-`data-accent` on the component or any ancestor:
+from the `theme` scale, and the consumer picks a role with `data-theme`
+on the component or any ancestor:
 
 ```tsx
-<Button data-accent="red">Delete</Button>
-<section data-accent="green">...</section>
+<Button data-theme="destructive">Delete</Button>
+<section data-theme="success">...</section>
 ```
 
-The root accent is `gray`, so an untouched page is neutral. The hues are
-`gray`, `blue`, `red`, `green` and `yellow` (see
+The root theme is `gray`, so an untouched page is neutral. The roles are
+`gray`, `accent`, `success`, `warning` and `destructive`. Each is also a
+fixed scale that ignores `data-theme` (see
 [ADR-0014](../adr/0014-twelve-step-scales.md)).
 
 - Actions, selection controls, list popups and status displays read
-  `accent-*`.
+  `theme-*`.
 - Text fields, overlays, disclosures and layout read `gray-*` only. Text
   fields show errors through the invalid state, which reads
   `destructive-*`.
-- Status that must not follow the accent (a warning icon, a delete
-  confirmation) reads the `destructive`, `warning` or `success` scale directly.
+- Colour that must not follow the theme (a warning icon, a delete
+  confirmation, a brand mark) reads a fixed role scale directly.
 
-**Active state only.** Toggle uses the accent only while pressed, and
+**Active state only.** Toggle uses the theme only while pressed, and
 Checkbox only while checked or indeterminate, so the idle state stays
 gray. A slider track will do the same.
 
-**Portaled popups.** `data-accent` reaches a popup only through the DOM,
+**Portaled popups.** `data-theme` reaches a popup only through the DOM,
 and a popup renders in a portal outside its trigger's tree. Set
-`data-accent` on the popup's `Content`. Menus pass the accent of their
+`data-theme` on the popup's `Content`. Menus pass the theme of their
 `Content` on to their submenus through context, and Menubar passes its
-root `data-accent` to each menu's `Content`.
+root `data-theme` to each menu's `Content`.
 
 ### Variant
 
@@ -180,7 +181,7 @@ What each Group does today:
 ToggleGroup and CheckboxGroup match the pattern. ButtonGroup,
 AvatarGroup and Toolbar are exceptions. They are layout shells.
 
-Only propagate appearance (variant, size, density, and the accent where a portal cuts the DOM) and structure
+Only propagate appearance (variant, size, density, and the theme where a portal cuts the DOM) and structure
 (orientation, attached). Behaviour stays with Base UI.
 
 ### Data attributes
@@ -217,4 +218,4 @@ render Ora's `Button` (see `alert-dialog.tsx`).
 
 ## Open questions
 
-- Toast's colour surface (`data-accent` vs a `type` prop) is undecided.
+- Toast's colour surface (`data-theme` vs a `type` prop) is undecided.

@@ -159,7 +159,7 @@ function ComboboxChipRemove({ className, children, ...props }: ComboboxPrimitive
 }
 
 const comboboxContentBaseStyles = [
-  'group/combobox-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-panel text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100',
+  'group/combobox-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-panel text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -243,8 +243,8 @@ function ComboboxItem({
         'relative flex h-7 w-full cursor-default items-center gap-1.5 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
         variant === 'solid'
-          ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
-          : 'data-highlighted:bg-accent-a4 data-highlighted:text-accent-12',
+          ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
+          : 'data-highlighted:bg-theme-a4 data-highlighted:text-theme-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

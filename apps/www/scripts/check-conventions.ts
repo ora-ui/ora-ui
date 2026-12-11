@@ -101,7 +101,7 @@ function fileRule(
   };
 }
 
-const ROLE_SCALES = 'gray|accent|success|warning|destructive';
+const ROLE_SCALES = 'gray|accent|success|warning|destructive|theme';
 
 const OLD_ROLES = new Set([
   'active',
@@ -243,13 +243,13 @@ const RULES: Record<RuleId, Rule> = {
       OLD_STEP.test(colour) ||
       (OLD_ROLES.has(colour) && !(colour === 'solid' && LINE_STYLE_UTILITIES.has(utility))),
     (part) => `${part} uses a colour name from before the twelve-step scales`,
-    'use a role scale step, such as bg-accent-9, text-gray-11 or border-gray-a7'
+    'use a role scale step, such as bg-theme-9, text-gray-11 or border-gray-a7'
   ),
   'hue-name': colourRule(
     'hue-name',
     ({ colour }) => HUE.test(colour),
     (part) => `${part} names a hue`,
-    'use a role scale (gray, accent, success, warning or destructive). data-accent picks the hue'
+    'use theme, which data-theme points at a role, or a fixed role scale (gray, accent, success, warning or destructive)'
   ),
   'faint-text': colourRule(
     'faint-text',

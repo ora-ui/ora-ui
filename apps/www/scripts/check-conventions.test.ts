@@ -99,10 +99,11 @@ describe('check-conventions', () => {
   });
 
   it('flags text in steps 2 to 5 and alpha step 1', () => {
-    component('chip', chip('text-gray-3 text-accent-a5 text-gray-a1'));
+    component('chip', chip('text-gray-3 text-accent-a5 text-theme-4 text-gray-a1'));
     expect(keys()).toEqual([
       'chip:faint-text:text-gray-3',
       'chip:faint-text:text-accent-a5',
+      'chip:faint-text:text-theme-4',
       'chip:faint-text:text-gray-a1',
     ]);
   });
@@ -111,7 +112,7 @@ describe('check-conventions', () => {
     component(
       'chip',
       chip(
-        'bg-gray-12 text-gray-1 bg-accent-9 text-accent-contrast border-gray-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
+        'bg-gray-12 text-gray-1 bg-accent-9 text-accent-contrast bg-theme-9 text-theme-contrast border-gray-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
       )
     );
     expect(keys()).toEqual([]);

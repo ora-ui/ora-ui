@@ -33,7 +33,7 @@ All paths are relative to `apps/www/`.
      From an issue, use the draft and list it in the PR. Otherwise show
      it and let the user correct it.
    - **Which examples use `select`.** One Appearance prop's options
-     (`variant`, `size`) always do, and so does the accent hue. A `(select)` mark in the
+     (`variant`, `size`) always do, and so does the theme role. A `(select)` mark in the
      list answers it for the rest. Otherwise ask; don't infer. See
      [REFERENCE.md](REFERENCE.md#interactive-previews-select).
 
@@ -94,8 +94,8 @@ When no examples are given, draft these in order:
 1. `hero`: the most common product use, in the default appearance.
 2. `variants (select)`, one option per variant. `scaffold component`
    writes it this way.
-3. `accent (select)`, one option per hue, if the component reads the
-   accent scale, and `size (select)` if it has sizes.
+3. `theme (select)`, one option per role, if the component reads the
+   theme scale, and `size (select)` if it has sizes.
 4. Each demo on the primitive's Base UI page, named by its scenario
    and rebuilt with Ora parts. Skip any that repeat an example above.
 

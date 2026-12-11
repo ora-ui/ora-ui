@@ -10,7 +10,7 @@ type ContextMenuVariant = 'soft' | 'solid';
 
 interface ContextMenuContextValue {
   variant: ContextMenuVariant;
-  accent?: string;
+  theme?: string;
 }
 
 const ContextMenuContext = React.createContext<ContextMenuContextValue>({
@@ -18,7 +18,7 @@ const ContextMenuContext = React.createContext<ContextMenuContextValue>({
 });
 
 const menuContentBaseStyles = [
-  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
+  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -26,11 +26,11 @@ const menuContentBaseStyles = [
 
 const itemHighlight = {
   soft: {
-    default: 'focus:bg-accent-a4 focus:text-accent-12 focus:**:text-accent-12',
+    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
     destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
   },
   solid: {
-    default: 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast',
+    default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
     destructive:
       'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
   },
@@ -58,16 +58,16 @@ function ContextMenuContent({
   side,
   sideOffset,
   variant = 'soft',
-  'data-accent': accent,
+  'data-theme': theme,
   className,
   ...props
 }: ContextMenuPrimitive.Popup.Props &
   Pick<ContextMenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: ContextMenuVariant;
-    'data-accent'?: string;
+    'data-theme'?: string;
   }) {
   return (
-    <ContextMenuContext.Provider value={{ variant, accent }}>
+    <ContextMenuContext.Provider value={{ variant, theme }}>
       <ContextMenuPrimitive.Portal>
         <ContextMenuPrimitive.Positioner
           className="isolate z-50 outline-none"
@@ -79,7 +79,7 @@ function ContextMenuContent({
           <ContextMenuPrimitive.Popup
             data-slot="context-menu-content"
             data-variant={variant}
-            data-accent={accent}
+            data-theme={theme}
             className={cn(menuContentBaseStyles, className)}
             {...props}
           />
@@ -102,7 +102,7 @@ function ContextMenuLabel({
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-label"
       data-inset={inset}
-      className={cn('px-1.5 py-1 text-xs text-accent-11 data-inset:pl-7', className)}
+      className={cn('px-1.5 py-1 text-xs text-theme-11 data-inset:pl-7', className)}
       {...props}
     />
   );
@@ -153,8 +153,8 @@ function ContextMenuSubTrigger({
       className={cn(
         menuItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast data-popup-open:bg-accent-9 data-popup-open:text-accent-contrast data-open:bg-accent-9 data-open:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 data-popup-open:bg-accent-a5 data-popup-open:text-accent-12 data-open:bg-accent-a5 data-open:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
         className
       )}
       {...props}
@@ -172,12 +172,12 @@ function ContextMenuSubContent({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof ContextMenuContent>, 'variant'>) {
-  const { variant, accent } = React.useContext(ContextMenuContext);
+  const { variant, theme } = React.useContext(ContextMenuContext);
   return (
     <ContextMenuContent
       data-slot="context-menu-sub-content"
       variant={variant}
-      data-accent={accent}
+      data-theme={theme}
       className={cn('w-auto min-w-24', className)}
       align={align}
       alignOffset={alignOffset}
@@ -205,8 +205,8 @@ function ContextMenuCheckboxItem({
       className={cn(
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       checked={checked}
@@ -244,8 +244,8 @@ function ContextMenuRadioItem({
       className={cn(
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-accent-9 focus:text-accent-contrast focus:**:text-accent-contrast'
-          : 'focus:bg-accent-a5 focus:text-accent-12 focus:**:text-accent-12',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       {...props}
@@ -283,7 +283,7 @@ function ContextMenuShortcut({ className, ...props }: React.ComponentProps<'span
     <span
       data-slot="context-menu-shortcut"
       className={cn(
-        'ml-auto pl-4 text-xs tracking-widest text-accent-11 group-focus/context-menu-item:text-inherit',
+        'ml-auto pl-4 text-xs tracking-widest text-theme-11 group-focus/context-menu-item:text-inherit',
         className
       )}
       {...props}

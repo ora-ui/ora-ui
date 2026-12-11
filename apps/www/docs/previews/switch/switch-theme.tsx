@@ -4,8 +4,8 @@ export function SwitchGray() {
   return <Switch defaultChecked />;
 }
 
-export function SwitchBlue() {
-  return <Switch data-accent="blue" defaultChecked />;
+export function SwitchAccent() {
+  return <Switch data-theme="accent" defaultChecked />;
 }
 
 export default SwitchGray;

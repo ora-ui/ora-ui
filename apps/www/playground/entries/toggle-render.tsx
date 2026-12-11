@@ -15,7 +15,7 @@ export function ToggleRender({ variants, inputs }: EntryState) {
   return (
     <Toggle
       variant={variants.variant as 'soft' | 'outline' | 'surface' | 'ghost' | 'solid'}
-      data-accent={variants.accent as string}
+      data-theme={variants.theme as string}
       pressed={pressed}
       onPressedChange={setPressed}
     >

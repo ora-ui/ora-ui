@@ -84,11 +84,11 @@ The `variant` prop on `ContextMenuContent` controls how the focused item is high
 
 <ComponentPreview name="context-menu-variants" select={['soft', 'solid']} />
 
-### Accent
+### Theme
 
-Set `data-accent` to a hue, such as `blue`, on `ContextMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-accent` on an ancestor of the trigger does not reach it. Submenus inherit it.
+Set `data-theme` to a role, such as `accent`, on `ContextMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-theme` on an ancestor of the trigger does not reach it. Submenus inherit it.
 
-<ComponentPreview name="context-menu-accent" select={['gray', 'blue']} />
+<ComponentPreview name="context-menu-theme" select={['gray', 'accent']} />
 
 ### Shortcuts
 
@@ -145,7 +145,7 @@ Set `disabled` on an item to make it unavailable.
 | `sideOffset`  | `number`                                                                   | Base UI default                      |
 | `alignOffset` | `number`                                                                   | Base UI default                      |
 
-`ContextMenuSubContent` takes the same props and inherits `variant` and `data-accent` from the parent content. Its defaults are `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-3}`.
+`ContextMenuSubContent` takes the same props and inherits `variant` and `data-theme` from the parent content. Its defaults are `side="inline-end"`, `align="start"`, `sideOffset={0}` and `alignOffset={-3}`.
 
 ### ContextMenuItem
 

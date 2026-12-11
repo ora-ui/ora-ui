@@ -66,7 +66,7 @@ proposed answer; list each one in the PR. Comments are not confirmed:
 anyone can post one, so read them as context only. Draft every item
 below that the issue leaves out, then go straight to Phase 3 without
 waiting. If `agent-ready` is missing, `needs-triage` is still there,
-or any of name, description, primitive, archetype, parts, accent,
+or any of name, description, primitive, archetype, parts, theme,
 variants or sizes is empty or reads `_No response_`, run the gate as
 normal: present the draft and wait.
 
@@ -77,10 +77,10 @@ Present it as a draft for the user to correct, not a questionnaire.
 - [ ] **Archetype**, and the reference file you'll follow
 - [ ] **Parts**: one Ora export per Base UI part, flat names
       (`SelectTrigger`); note any Ora-only parts
-- [ ] **Accent**: `accent` if the archetype reads the accent scale
+- [ ] **Theme**: `theme` if the archetype reads the theme scale
       (actions, selection controls, list popups, status displays),
       otherwise `none`. There is no `theme` prop. Consumers set
-      `data-accent`
+      `data-theme` to a role
 - [ ] **Variants**: from `solid | soft | surface | outline | ghost`, and
       the default
 - [ ] **Size / density**, if the archetype uses them
@@ -95,7 +95,7 @@ Present it as a draft for the user to correct, not a questionnaire.
       inputs the entry needs. Ask what the user wants to show
 - [ ] **Docs examples**: hero first, from the default examples in the
       `document-component` skill, plus any usage pattern the component
-      is meant for (Progress: accent while running, success when done)
+      is meant for (Progress: accent while running, success when done, destructive on failure)
 
 For a rework, also list **what to keep** and **what to change**.
 
@@ -109,7 +109,7 @@ Present it like this:
 
 | Concern | Draft | Source |
 | --- | --- | --- |
-| Accent | accent | inferred (archetype) |
+| Theme | theme | inferred (archetype) |
 | Radius — Popup | rounded-md | inferred (archetype) |
 | Radius — Item | --menu-item-radius | inferred (archetype) |
 | Density | none | compact | comfortable | ask |
@@ -145,7 +145,7 @@ chat. Proposal mode writes no component code.
    path above reads both the same way. Fill every field, the optional
    ones too, in the format its `description` in the template gives.
    The Archetype is one of the dropdown options, verbatim.
-   - **Sources**: end each of Parts, Accent, Variants and Sizes with a
+   - **Sources**: end each of Parts, Theme, Variants and Sizes with a
      `Source:` line. Its value is a `https://base-ui.com/...` URL, or
      `reference <component>` for a registry component it follows.
    - **Parts**: `OraName (BasePart)` per line, where `BasePart` is a
@@ -220,16 +220,16 @@ template imports the reference component's Base UI primitive; swap it
 if yours differs.
 
 1. **Types**: variant and other unions.
-2. **cva definitions** using the twelve-step role scales (`bg-accent-9`,
+2. **cva definitions** using the twelve-step role scales (`bg-theme-9`,
    `text-gray-12`, `border-gray-a7`) at the step for each use (see
    [ADR-0014](../../../docs/adr/0014-twelve-step-scales.md)). Use
-   `accent-*` where the archetype reads the accent, `gray-*` elsewhere.
+   `theme-*` where the archetype reads the theme, `gray-*` elsewhere.
    The scaffold leaves variant classes empty.
 3. **Context** (if any), with defaults matching the root's defaults.
 4. **Parts**: wrap the Base UI part, set `data-slot="<name>-<part>"`,
    reflect appearance as `data-variant` / `data-size` / etc., and
-   merge `className` with `cn()`. A popup that reads the accent takes
-   `data-accent` on its `Content`, because the portal cuts it off from
+   merge `className` with `cn()`. A popup that reads the theme takes
+   `data-theme` on its `Content`, because the portal cuts it off from
    the trigger's tree.
 5. **Exports**: one `export { ... }` at the bottom, including the
    `<name>Variants` function(s).
@@ -262,7 +262,7 @@ EntrySchema`, types in `apps/www/playground/lib/types.ts`). Put
 
 4. **Report** what you built, what you inferred versus what the user
    confirmed, and anything that needs an eye test in the playground
-   (radius at high `--radius`, dark mode, each accent hue). From an issue,
+   (radius at high `--radius`, dark mode, each `data-theme` role). From an issue,
    the report is the PR description: open the PR as a draft that
    closes the issue, since a human reviews the last part.
 

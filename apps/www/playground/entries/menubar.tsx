@@ -17,9 +17,9 @@ export const menubarEntry: EntrySchema = {
       label: 'Variant',
       default: 'soft',
     },
-    accent: {
-      values: ['gray', 'blue'],
-      label: 'Accent',
+    theme: {
+      values: ['gray', 'accent'],
+      label: 'Theme',
       default: 'gray',
     },
     orientation: {
@@ -70,7 +70,7 @@ export const menubarEntry: EntrySchema = {
       <Menubar
         key={`${behavior.modal}-${behavior.loopFocus}-${variants.orientation}`}
         variant={variants.variant as 'soft' | 'solid'}
-        data-accent={variants.accent as string}
+        data-theme={variants.theme as string}
         orientation={vertical ? 'vertical' : 'horizontal'}
         modal={behavior.modal === 'true'}
         loopFocus={behavior.loopFocus === 'true'}

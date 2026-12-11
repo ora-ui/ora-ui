@@ -83,7 +83,7 @@ function SelectIcon(props: React.ComponentProps<typeof SelectPrimitive.Icon>) {
 }
 
 const selectContentBaseStyles = [
-  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel text-accent-12 shadow-md ring-1 ring-gray-a6 duration-100',
+  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100',
   'data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
@@ -166,8 +166,8 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         'rounded-(--menu-item-radius)',
         iconStart ? 'pl-7 pr-2' : 'pl-1.5 pr-8',
         variant === 'solid'
-          ? 'data-highlighted:bg-accent-9 data-highlighted:text-accent-contrast data-highlighted:**:text-accent-contrast'
-          : 'data-highlighted:bg-accent-a4 data-highlighted:text-accent-12',
+          ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
+          : 'data-highlighted:bg-theme-a4 data-highlighted:text-theme-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className

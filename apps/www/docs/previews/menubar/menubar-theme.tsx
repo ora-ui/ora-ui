@@ -9,9 +9,9 @@ import {
   MenubarTrigger,
 } from '@/registry/ui/menubar';
 
-function EditMenubar({ accent }: { accent?: string }) {
+function EditMenubar({ theme }: { theme?: string }) {
   return (
-    <Menubar data-accent={accent}>
+    <Menubar data-theme={theme}>
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -44,8 +44,8 @@ export function MenubarGray() {
   return <EditMenubar />;
 }
 
-export function MenubarBlue() {
-  return <EditMenubar accent="blue" />;
+export function MenubarAccent() {
+  return <EditMenubar theme="accent" />;
 }
 
 export default MenubarGray;

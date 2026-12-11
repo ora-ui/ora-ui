@@ -27,7 +27,7 @@ export default function AlertDialogDefault() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="solid" data-accent="red">
+          <AlertDialogAction variant="solid" data-theme="destructive">
             Delete Account
           </AlertDialogAction>
         </AlertDialogFooter>
