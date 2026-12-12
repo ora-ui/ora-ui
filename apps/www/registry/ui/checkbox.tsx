@@ -17,7 +17,7 @@ const checkboxVariants = cva(
     variants: {
       variant: {
         solid:
-          'border-gray-a7 bg-gray-a3 text-theme-11 data-checked:border-none data-checked:bg-gray-12 data-checked:text-gray-1',
+          'border-gray-a7 bg-gray-a3 text-theme-11 data-checked:border-none data-checked:bg-theme-9 data-checked:text-theme-contrast',
         surface: 'border-gray-a7 bg-gray-a3 text-theme-11',
       },
     },
@@ -49,7 +49,7 @@ function Checkbox({
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'focus-visible:outline-2 data-[variant=solid]:focus-visible:outline-offset-2 focus-visible:outline-gray-8',
         resolvedVariant === 'solid' &&
-          'data-checked:focus-visible:outline-gray-8 data-indeterminate:focus-visible:outline-gray-8',
+          'data-checked:focus-visible:outline-theme-8 data-indeterminate:focus-visible:outline-theme-8',
         className
       )}
       {...props}

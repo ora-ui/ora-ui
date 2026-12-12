@@ -130,6 +130,7 @@ import * as PreviewCardHeroModule from './preview-card/preview-card-hero';
 import * as PreviewCardInlineModule from './preview-card/preview-card-inline';
 import * as PreviewCardPlacementModule from './preview-card/preview-card-placement';
 import * as RadioGroupHeroModule from './radio-group/radio-group-hero';
+import * as RadioGroupThemeModule from './radio-group/radio-group-theme';
 import * as RadioGroupVariantModule from './radio-group/radio-group-variant';
 import * as SeparatorHeroModule from './separator/separator-hero';
 import * as SeparatorHorizontalModule from './separator/separator-horizontal';
@@ -1371,6 +1372,16 @@ export const registry: Record<string, PreviewEntry> = {
     { name: "RadioGroupHero", value: "hero", label: "Hero", component: RadioGroupHeroModule.default, snippet: "export default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label key={value} className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\">\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}" },
     ],
     source: "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label key={value} className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\">\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}\n",
+  },
+  "radio-group-theme": {
+    slug: "radio-group-theme",
+    component: "radio-group",
+    defaultExport: { name: "RadioGroupGray", value: "gray", label: "Gray", component: RadioGroupThemeModule.RadioGroupGray, snippet: "export function RadioGroupGray() {\n  return <Options />;\n}" },
+    exports: [
+    { name: "RadioGroupGray", value: "gray", label: "Gray", component: RadioGroupThemeModule.RadioGroupGray, snippet: "export function RadioGroupGray() {\n  return <Options />;\n}" },
+    { name: "RadioGroupAccent", value: "accent", label: "Accent", component: RadioGroupThemeModule.RadioGroupAccent, snippet: "export function RadioGroupAccent() {\n  return <Options theme=\"accent\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nfunction Options({ theme }: { theme?: string }) {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\" data-theme={theme}>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\">\n        <RadioGroupItem value=\"a\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\">\n        <RadioGroupItem value=\"b\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport function RadioGroupGray() {\n  return <Options />;\n}\n\nexport function RadioGroupAccent() {\n  return <Options theme=\"accent\" />;\n}\n\nexport default RadioGroupGray;\n",
   },
   "radio-group-variant": {
     slug: "radio-group-variant",
