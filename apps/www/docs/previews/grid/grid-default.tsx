@@ -1,6 +1,6 @@
 import { Grid } from '@/registry/ui/grid';
 
-export default function GridRender() {
+export default function GridDefault() {
   return (
     <Grid render={<ul role="list" />} className="w-72 grid-cols-2 gap-3">
       {['One', 'Two', 'Three', 'Four'].map((label) => (
