@@ -28,15 +28,6 @@
     "avatar-size/default": ["color-contrast"],
     "avatar-size/sm": ["color-contrast"],
     "avatar-size/lg": ["color-contrast"],
-    "avatar-with-badge/with-badge": ["color-contrast"],
-    "button-theme/gray": ["color-contrast"],
-    "button-hero/hero": ["color-contrast"],
-    "button-variants/solid": ["color-contrast"],
-    "button-with-icon/leading": ["color-contrast"],
-    "button-with-icon/trailing": ["color-contrast"],
-    "button-group-with-separator/with-separator": ["color-contrast"],
-    "form-hero/hero": ["color-contrast"],
-    "form-product/product": ["color-contrast"],
-    "textarea-with-button/with-button": ["color-contrast"]
+    "avatar-with-badge/with-badge": ["color-contrast"]
   }
 }

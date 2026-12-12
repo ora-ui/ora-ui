@@ -284,6 +284,10 @@
   --theme-a12: var(--gray-a12);
   --theme-contrast: var(--gray-contrast);
   --theme-11-base: var(--gray-11-base);
+  --theme-9: var(--theme-12);
+  --theme-10: color-mix(in oklab, var(--theme-12), var(--theme-11-base));
+  --theme-11: var(--theme-12);
+  --theme-contrast: var(--theme-1);
 }
 
 .dark {
@@ -443,6 +447,10 @@
   --theme-a12: var(--gray-a12);
   --theme-contrast: var(--gray-contrast);
   --theme-11-base: var(--gray-11-base);
+  --theme-9: var(--theme-12);
+  --theme-10: color-mix(in oklab, var(--theme-12), var(--theme-11-base));
+  --theme-11: var(--theme-12);
+  --theme-contrast: var(--theme-1);
 }
 
 [data-theme='accent'] {

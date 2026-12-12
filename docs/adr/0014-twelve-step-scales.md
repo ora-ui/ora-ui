@@ -113,18 +113,20 @@ with no offset, except solid buttons, which offset it by 2px. Inputs draw a
 
 Radius stays as [ADR-0010](0010-radius-tiers-by-role.md) sets it.
 
-### High contrast is opt-in
+### High contrast is opt-in, except for gray
 
 `data-contrast="high"` on any ancestor maps step 9 to step 12, step 10 to a
 mix of steps 12 and 11, step 11 to step 12, and `theme-contrast` to step 1.
 Soft, outline, and ghost variants and link text therefore use step 12 for
-their text too. A gray solid then
-turns near-black in light mode and near-white in dark mode, as today's gray
-buttons do.
+their text too.
 
-Every scale defaults to step 9, gray included. Many people expect the
-high-contrast gray, but forcing it would be unnatural, so the default
-stays the sensible one. The docs show how to turn high contrast on.
+A theme of gray uses this mapping by default, so a gray solid is
+near-black in light mode and near-white in dark mode. Gray step 9 sits too
+close to the soft variant and to a switch's off state, and white text on it
+fails WCAG contrast in light mode. The fixed `gray` scale keeps its steps,
+because components read it for UI that doesn't follow the theme. The
+generator lists the roles that contrast by default, so a project can turn
+this off.
 
 ### System contrast settings stack on top
 

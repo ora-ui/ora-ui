@@ -30,6 +30,8 @@ const SETS = {
 
 const SCALES = [...Object.keys(SETS), 'theme'];
 
+const CONTRAST_BY_DEFAULT = new Set(['gray']);
+
 const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 const ramps = Object.fromEntries(
@@ -57,12 +59,19 @@ const pointAt = (name, target) => [
   `--${name}-11-base: var(--${target}-11${target.startsWith('scale-') ? '' : '-base'});`,
 ];
 
-const highContrast = SCALES.flatMap((role) => [
+const contrastSteps = (role) => [
   `--${role}-9: var(--${role}-12);`,
   `--${role}-10: color-mix(in oklab, var(--${role}-12), var(--${role}-11-base));`,
   `--${role}-11: var(--${role}-12);`,
   `--${role}-contrast: var(--${role}-1);`,
-]);
+];
+
+const highContrast = SCALES.flatMap(contrastSteps);
+
+const themeAt = (set) => [
+  ...pointAt('theme', set),
+  ...(CONTRAST_BY_DEFAULT.has(set) ? contrastSteps('theme') : []),
+];
 
 const theme = [
   '--color-background: var(--background);',
@@ -83,14 +92,14 @@ const css = [
     '--panel: var(--background);',
     ...hueScale('light'),
     ...Object.entries(SETS).flatMap(([set, hue]) => pointAt(set, `scale-${hue}`)),
-    ...pointAt('theme', 'gray'),
+    ...themeAt('gray'),
   ]),
   rule('.dark', [
     `--background: ${backgrounds.dark};`,
     '--panel: var(--scale-gray-2);',
     ...hueScale('dark'),
   ]),
-  ...Object.keys(SETS).map((set) => rule(`[data-theme='${set}']`, pointAt('theme', set))),
+  ...Object.keys(SETS).map((set) => rule(`[data-theme='${set}']`, themeAt(set))),
   rule("[data-contrast='high'],\n[data-contrast='high'] [data-theme]", highContrast),
   `@media (prefers-contrast: more) {\n${rule(':root,\n[data-theme]', highContrast).replace(/^/gm, '  ')}}\n`,
   rule('@theme inline', theme),
