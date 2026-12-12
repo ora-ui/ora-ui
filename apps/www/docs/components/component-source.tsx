@@ -23,12 +23,11 @@ export async function ComponentSource({ name }: ComponentSourceProps) {
   });
 
   return (
-    <div className="mb-5 rounded-md border border-gray-a6">
+    <div className="mb-5 overflow-hidden rounded-2xl border border-gray-a7 bg-gray-a2">
       <CodeCollapsibleWrapper
         lineCount={lineCount}
-        triggerClassName="rounded-b-md"
         commandBar={
-          <CodeBlockCommandBar className="justify-between rounded-t-md">
+          <CodeBlockCommandBar className="justify-between">
             <span className="px-1 text-sm text-gray-11">{`components/ui/${name}.tsx`}</span>
             <CodeBlockCopyButton code={src} />
           </CodeBlockCommandBar>

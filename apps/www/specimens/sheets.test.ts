@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { PreviewEntry } from '@/docs/previews/registry.generated';
 import { registry as realRegistry } from '@/docs/previews/registry.generated';
-import { toCatalogue, toSheets } from './sheets';
+import { toCatalogue, toSection, toSheets } from './sheets';
 
 const Noop = () => null;
 
@@ -68,4 +68,33 @@ test('places every typography preview in the catalogue', () => {
     .filter((e) => e.component === 'typography' && !e.slug.endsWith('-hero'))
     .map((e) => e.slug);
   expect(placed).toEqual(expect.arrayContaining(typography));
+});
+
+test('toSection without a select lists every export', () => {
+  const section = toSection(registry['button-variants']);
+  expect(section.specimens.map((s) => s.label)).toEqual(['Solid', 'Ghost']);
+});
+
+test('toSection applies a select in the order given', () => {
+  const section = toSection(registry['button-variants'], ['ghost', 'solid']);
+  expect(section.specimens.map((s) => s.name)).toEqual(['Ghost', 'Solid']);
+});
+
+test('toSection relabels a selected export and skips an unknown one', () => {
+  const section = toSection(registry['button-variants'], [
+    { value: 'solid', label: 'Primary' },
+    'missing',
+  ]);
+  expect(section.specimens.map((s) => s.label)).toEqual(['Primary']);
+});
+
+test('toSection labels a bare select string in sentence case', () => {
+  const entryWithHyphen = entry('button', 'button-sizes', ['Extra small']);
+  entryWithHyphen.exports[0].value = 'extra-small';
+  expect(toSection(entryWithHyphen, ['extra-small']).specimens[0].label).toBe('Extra small');
+});
+
+test('toSection marks only a theme entry for the high-contrast row', () => {
+  expect(toSection(entry('button', 'button-theme', ['Gray'])).contrast).toBe(true);
+  expect(toSection(registry['button-variants']).contrast).toBe(false);
 });

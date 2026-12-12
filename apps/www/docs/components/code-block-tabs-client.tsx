@@ -2,10 +2,7 @@
 
 import * as React from 'react';
 import { CodeBlock, CodeBlockRoot } from '@/docs/components/code-block';
-import {
-  CodeBlockCommandBar,
-  CodeBlockCopyButton,
-} from '@/docs/components/code-block-command-bar';
+import { CodeBlockCommandBar, CodeBlockCopyButton } from '@/docs/components/code-block-command-bar';
 import { Tabs, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';
 
 interface CodeBlockTabsClientItem {

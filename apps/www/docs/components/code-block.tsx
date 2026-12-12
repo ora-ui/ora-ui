@@ -13,7 +13,7 @@ export function CodeBlockRoot({
   return (
     <div
       className={cn(
-        'relative mt-3 mb-5 overflow-hidden rounded-md border border-gray-a6',
+        'relative mt-3 mb-5 overflow-hidden rounded-2xl border border-gray-a7 bg-gray-a2',
         className
       )}
     >
@@ -25,7 +25,7 @@ export function CodeBlockRoot({
 export function CodeBlock({ className, style, children, ...props }: React.ComponentProps<'pre'>) {
   return (
     <pre
-      className={cn('overflow-x-auto bg-background py-4 text-sm', className)}
+      className={cn('overflow-x-auto bg-transparent py-4 text-sm', className)}
       style={style}
       {...props}
     >

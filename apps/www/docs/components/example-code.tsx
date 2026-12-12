@@ -6,7 +6,7 @@ import { CaretRightIcon } from '@phosphor-icons/react';
 import { CodeBlock } from '@/docs/components/code-block';
 import { CodeBlockCopyButton } from '@/docs/components/code-block-command-bar';
 
-export function SectionCode({
+export function ExampleCode({
   highlighted,
   source,
 }: {
@@ -29,7 +29,7 @@ export function SectionCode({
         <CodeBlockCopyButton code={source} floating className="static" />
       </div>
       <Collapsible.Panel className="border-t border-gray-a7 bg-gray-a2">
-        <CodeBlock className="max-h-96 overscroll-contain bg-transparent">{highlighted}</CodeBlock>
+        <CodeBlock className="bg-transparent">{highlighted}</CodeBlock>
       </Collapsible.Panel>
     </Collapsible.Root>
   );

@@ -187,7 +187,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       <hr className={cn('my-8 border-gray-a6', className)} {...props} />
     ),
     table: ({ className, ...props }: React.ComponentProps<'table'>) => (
-      <div className="my-6 w-full overflow-y-auto rounded-xl border border-gray-a6">
+      <div className="my-6 w-full overflow-x-auto rounded-xl border border-gray-a6">
         <table className={cn('relative w-full overflow-hidden text-sm', className)} {...props} />
       </div>
     ),
