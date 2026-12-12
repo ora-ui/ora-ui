@@ -95,7 +95,7 @@ function HeaderMobileActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
 export function Header() {
   const [searchOpen, setSearchOpen] = React.useState(false);
   const pathname = usePathname();
-  const showSearch = pathname.startsWith('/docs');
+  const showSearch = pathname.startsWith('/components');
 
   React.useEffect(() => {
     if (!showSearch) return;
