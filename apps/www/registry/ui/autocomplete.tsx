@@ -202,7 +202,7 @@ function AutocompleteItem({
         'rounded-(--menu-item-radius)',
         variant === 'solid'
           ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
-          : 'data-highlighted:bg-theme-a4 data-highlighted:text-theme-12',
+          : 'data-highlighted:bg-theme-a2 data-highlighted:text-theme-11',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

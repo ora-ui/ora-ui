@@ -90,8 +90,8 @@ const menuContentBaseStyles = [
 
 const itemHighlight = {
   soft: {
-    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
-    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+    default: 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
+    destructive: 'focus:bg-destructive-a2 focus:text-destructive-11 focus:**:text-destructive-11',
   },
   solid: {
     default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
@@ -154,7 +154,7 @@ function DropdownMenuSubTrigger({
         menuItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 data-popup-open:bg-theme-a2 data-popup-open:text-theme-11 data-open:bg-theme-a2 data-open:text-theme-11',
         className
       )}
       {...props}
@@ -206,7 +206,7 @@ function DropdownMenuCheckboxItem({
         'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-neutral-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
         className
       )}
       checked={checked}
@@ -245,7 +245,7 @@ function DropdownMenuRadioItem({
         'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-neutral-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
         className
       )}
       {...props}

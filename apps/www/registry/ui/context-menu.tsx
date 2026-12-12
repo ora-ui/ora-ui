@@ -26,8 +26,8 @@ const menuContentBaseStyles = [
 
 const itemHighlight = {
   soft: {
-    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
-    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+    default: 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
+    destructive: 'focus:bg-destructive-a2 focus:text-destructive-11 focus:**:text-destructive-11',
   },
   solid: {
     default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
@@ -154,7 +154,7 @@ function ContextMenuSubTrigger({
         menuItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 data-popup-open:bg-theme-a2 data-popup-open:text-theme-11 data-open:bg-theme-a2 data-open:text-theme-11',
         className
       )}
       {...props}
@@ -206,7 +206,7 @@ function ContextMenuCheckboxItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
         className
       )}
       checked={checked}
@@ -245,7 +245,7 @@ function ContextMenuRadioItem({
         menuIndicatorItemBaseStyles,
         menuVariant === 'solid'
           ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
+          : 'focus:bg-theme-a2 focus:text-theme-11 focus:**:text-theme-11',
         className
       )}
       {...props}
