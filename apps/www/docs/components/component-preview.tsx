@@ -1,6 +1,6 @@
 import { registry } from '@/docs/previews/registry.generated';
 import { ExampleCard } from '@/docs/components/example-card';
-import { toSection, type SelectOption } from '@/specimens/sheets';
+import { toSection, type SelectOption } from '@/docs/lib/examples';
 
 interface ComponentPreviewProps {
   name: string;
