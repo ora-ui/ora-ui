@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="context-menu-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -76,55 +78,43 @@ import {
 </ContextMenu>;
 ```
 
+---
+
 ## Examples
 
 ### Variants
-
-The `variant` prop on `ContextMenuContent` controls how the focused item is highlighted.
 
 <ComponentPreview name="context-menu-variants" select={['soft', 'solid']} />
 
 ### Theme
 
-Set `data-theme` to a role, such as `accent`, on `ContextMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-theme` on an ancestor of the trigger does not reach it. Submenus inherit it.
-
 <ComponentPreview name="context-menu-theme" select={['gray', 'accent']} />
 
 ### Shortcuts
-
-Place a `ContextMenuShortcut` inside an item to show its key hint on the right.
 
 <ComponentPreview name="context-menu-shortcuts" />
 
 ### Checkbox items
 
-Use `ContextMenuCheckboxItem` for options that switch on and off.
-
 <ComponentPreview name="context-menu-checkbox-items" />
 
 ### Radio items
-
-Wrap `ContextMenuRadioItem` parts in a `ContextMenuRadioGroup` to choose one option.
 
 <ComponentPreview name="context-menu-radio-items" />
 
 ### Submenu
 
-Nest a `ContextMenuSub` to open a second menu from an item.
-
 <ComponentPreview name="context-menu-submenu" />
 
 ### Destructive
-
-Set `variant="destructive"` on an item for an action that cannot be undone.
 
 <ComponentPreview name="context-menu-destructive" />
 
 ### Disabled items
 
-Set `disabled` on an item to make it unavailable.
-
 <ComponentPreview name="context-menu-disabled-items" />
+
+---
 
 ## API Reference
 

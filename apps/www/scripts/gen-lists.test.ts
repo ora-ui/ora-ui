@@ -68,11 +68,13 @@ describe('docs meta', () => {
     expect(pages()).toEqual(['---Components---', 'accordion', 'button', 'button-group']);
   });
 
-  it('groups layout and typography pages under their own separators', () => {
-    for (const slug of ['typography', 'grid', 'button', 'box'])
+  it('groups getting started, layout and typography pages under their own separators, in that order', () => {
+    for (const slug of ['typography', 'grid', 'button', 'box', 'introduction'])
       write(`docs/content/components/${slug}.mdx`);
     run();
     expect(pages()).toEqual([
+      '---Getting Started---',
+      'introduction',
       '---Layout---',
       'box',
       'grid',

@@ -38,7 +38,8 @@ test('toSection labels a bare select string in sentence case', () => {
   expect(toSection(entryWithHyphen, ['extra-small']).variants[0].label).toBe('Extra small');
 });
 
-test('toSection marks only a theme entry for the high-contrast row', () => {
-  expect(toSection(entry('button', 'button-theme', ['Gray'])).contrast).toBe(true);
-  expect(toSection(buttonVariants).contrast).toBe(false);
+test('toSection captions variants only for components with no place for the label', () => {
+  expect(toSection(entry('switch', 'switch-theme', ['Gray', 'Accent'])).captioned).toBe(true);
+  expect(toSection(buttonVariants).captioned).toBe(false);
+  expect(toSection(entry('switch', 'switch-hero', ['Default'])).captioned).toBe(false);
 });

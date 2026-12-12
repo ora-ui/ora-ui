@@ -5,6 +5,8 @@ description: A control that allows the user to toggle between checked and unchec
 
 <ComponentPreview name="checkbox-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -58,31 +60,27 @@ import { Checkbox } from '@/registry/ui/checkbox';
 </label>;
 ```
 
+---
+
 ## Examples
 
 ### Default
-
-A checkbox paired with a label using a native `label` element.
 
 <ComponentPreview name="checkbox-default" />
 
 ### Variant
 
-Two visual styles are available: `solid` fills the checkbox on check, `surface` uses a border treatment.
-
 <ComponentPreview name="checkbox-variant" select={['solid', 'surface']} />
 
 ### Theme
-
-Set `data-theme` to a role, such as `accent` or `destructive`, to recolor the checkbox. The default is `gray`. An ancestor's `data-theme` works too.
 
 <ComponentPreview name="checkbox-theme" select={['gray', 'accent']} />
 
 ### Indeterminate
 
-Set `indeterminate` to render a mixed state, useful for parent checkboxes in a group.
-
 <ComponentPreview name="checkbox-indeterminate" />
+
+---
 
 ## API Reference
 

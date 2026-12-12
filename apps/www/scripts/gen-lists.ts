@@ -65,26 +65,28 @@ function renderEntries(slugs: string[], dir: string): string {
   ].join('\n');
 }
 
-const LAYOUT = new Set(['box', 'center', 'flex', 'grid']);
-const TYPOGRAPHY = new Set(['typography']);
+/*
+ * Sidebar sections in order. A page not named here lands in Components, the
+ * last section.
+ */
+const SECTIONS: [title: string, slugs: ReadonlySet<string>][] = [
+  ['Getting Started', new Set(['introduction'])],
+  ['Layout', new Set(['box', 'center', 'flex', 'grid'])],
+  ['Typography', new Set(['typography'])],
+];
 
 function renderMeta(slugs: string[]): string {
-  const section = (title: string, members: string[]) =>
-    members.length > 0 ? [`---${title}---`, ...members] : [];
-  const pages = [
-    ...section(
-      'Layout',
-      slugs.filter((slug) => LAYOUT.has(slug))
-    ),
-    ...section(
-      'Typography',
-      slugs.filter((slug) => TYPOGRAPHY.has(slug))
-    ),
-    ...section(
-      'Components',
-      slugs.filter((slug) => !LAYOUT.has(slug) && !TYPOGRAPHY.has(slug))
-    ),
+  const named = (slug: string) => SECTIONS.some(([, members]) => members.has(slug));
+  const sections: [string, string[]][] = [
+    ...SECTIONS.map(([title, members]): [string, string[]] => [
+      title,
+      slugs.filter((slug) => members.has(slug)),
+    ]),
+    ['Components', slugs.filter((slug) => !named(slug))],
   ];
+  const pages = sections.flatMap(([title, members]) =>
+    members.length > 0 ? [`---${title}---`, ...members] : []
+  );
   return JSON.stringify({ title: 'Components', pages }, null, 2) + '\n';
 }
 

@@ -12,8 +12,32 @@ export interface Section {
   title: string;
   source: string;
   variants: ExampleVariant[];
-  contrast: boolean;
+  captioned: boolean;
 }
+
+/*
+ * Most examples name each variant inside the control, as its text or trigger
+ * label. These components have no natural place for it, so their variants
+ * get a caption instead.
+ */
+const CAPTIONED = new Set([
+  'autocomplete',
+  'avatar',
+  'checkbox',
+  'checkbox-group',
+  'combobox',
+  'context-menu',
+  'input',
+  'kbd',
+  'menubar',
+  'number-field',
+  'radio-group',
+  'switch',
+  'tabs',
+  'textarea',
+  'toggle',
+  'toggle-group',
+]);
 
 function sentenceCase(kebab: string): string {
   const words = kebab.replace(/-/g, ' ');
@@ -42,7 +66,7 @@ export function toSection(entry: PreviewEntry, select?: SelectOption[]): Section
     slug: entry.slug,
     title: sentenceCase(suffixOf(entry)),
     source: entry.source,
-    contrast: suffixOf(entry) === 'theme',
     variants: exports.map((e) => ({ name: e.name, label: e.label, Component: e.component })),
+    captioned: exports.length > 1 && CAPTIONED.has(entry.component),
   };
 }
