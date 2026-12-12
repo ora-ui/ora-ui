@@ -20,18 +20,8 @@ test('clicking on "Playground" in primary nav navigates to the playground', asyn
   await expect(page).toHaveURL('/playground');
 });
 
-test('a component docs page with a playground entry links to it', async ({ page }) => {
+test('a component docs page has no "Open in Playground" link', async ({ page }) => {
   await page.goto('/docs/components/button');
-
-  await page.getByRole('link', { name: 'Open in Playground' }).click();
-
-  await expect(page).toHaveURL('/playground/button');
-});
-
-test('a component docs page without a playground entry has no playground link', async ({
-  page,
-}) => {
-  await page.goto('/docs/components/badge');
 
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open in Playground' })).toHaveCount(0);

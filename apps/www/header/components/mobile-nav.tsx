@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { XMarkIcon } from '@heroicons/react/16/solid';
 
 import { source } from '@/docs';
+import { primaryLinks } from '../lib/primary-links';
 import { Button } from '@/registry/ui/button';
 import {
   Drawer,
@@ -34,12 +35,6 @@ function MenuIcon() {
     </svg>
   );
 }
-
-const primaryLinks = [
-  { href: '/specimens', label: 'Components' },
-  { href: '/docs', label: 'Documentation' },
-  { href: '/playground', label: 'Playground' },
-];
 
 export function MobileNav() {
   const [open, setOpen] = React.useState(false);
