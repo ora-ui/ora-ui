@@ -150,7 +150,7 @@ describe('scaffoldComponent', () => {
     expect(
       JSON.parse(fs.readFileSync(path.join(root, 'docs/content/components/meta.json'), 'utf-8'))
         .pages
-    ).toEqual(['zz-widget']);
+    ).toEqual(['---Components---', 'zz-widget']);
   });
 
   it('writes one switchable variants example with an option per variant', () => {

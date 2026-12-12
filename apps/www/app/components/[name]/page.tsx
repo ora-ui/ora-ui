@@ -5,12 +5,12 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
 type PageProps = {
-  params: Promise<{ slug?: string[] }>;
+  params: Promise<{ name: string }>;
 };
 
 export default async function Page(props: PageProps) {
   const params = await props.params;
-  const page = source.getPage(params.slug);
+  const page = source.getPage([params.name]);
   if (!page) notFound();
 
   const MDX = page.data.body;
@@ -35,13 +35,13 @@ export default async function Page(props: PageProps) {
   );
 }
 
-export async function generateStaticParams() {
-  return source.generateParams();
+export function generateStaticParams() {
+  return source.getPages().map((page) => ({ name: page.slugs[0] }));
 }
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const params = await props.params;
-  const page = source.getPage(params.slug);
+  const page = source.getPage([params.name]);
   if (!page) notFound();
 
   return {
