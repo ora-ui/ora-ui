@@ -37,6 +37,14 @@ test('lists each export of a section as a specimen', () => {
   expect(button.sections[0].source).toBe('// button-variants');
 });
 
+test('pairs only the theme section with a high-contrast copy', () => {
+  const [button] = toSheets({
+    ...registry,
+    'button-theme': entry('button', 'button-theme', ['Gray', 'Accent']),
+  });
+  expect(button.sections.filter((s) => s.contrast).map((s) => s.title)).toEqual(['Theme']);
+});
+
 test('sorts sheets into layout, typography and components', () => {
   const catalogue = toCatalogue({
     ...registry,
