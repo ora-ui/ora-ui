@@ -80,9 +80,10 @@ Lives in `apps/www/playground/entries/`.
 
 A stylistic CVA prop branch — changes how a Component looks without
 changing its structure or behavior. Examples: Button's
-`variant=solid|soft|...`, `size=sm|md|lg`, `theme=gray|accent|...`.
+`variant=solid|soft|...` and `size=sm|md|lg`. The playground's Theme
+control sets `data-theme`, not a prop (see [[Theme]]).
 The conventionally-named `variant` prop is always an Appearance prop,
-but Appearance covers any stylistic enum (size, theme, tone, etc.).
+but Appearance covers any stylistic enum (size, tone, etc.).
 Controls sidebar groups Appearance props together.
 
 ### Structure
@@ -175,28 +176,30 @@ One special entry exists outside `registry/ui/`:
 Token/theme distribution is documented, not enforced via registryDependencies,
 to allow incremental adoption without requiring consumers to adopt Ora's token system.
 
-### Semantic layer
-
-The middle tier of Ora's three-tier token architecture ([[Scale]] →
-Semantic layer → component vars). A small, fixed-shape set of named
-roles — backgrounds, surfaces, ui strengths, solids, borders, ring,
-foregrounds — that components actually read. Components read semantic
-roles first, and the roles map onto Scale steps; a direct Scale reach
-is allowed when no role fits (see `docs/adr/0009-token-architecture.md`).
-A theme reimplements this layer to swap aesthetics while the role names
-and their intent stay constant.
-
-See `apps/www/registry/theme/globals.css` for the full role list and
-`docs/adr/0008-interim-role-layer-for-tokens.md` for the naming convention.
-
 ### Scale
 
-The palette tier of the three-tier token architecture — raw step
-values per hue (e.g. `--gray-*`, `--accent-*`). Pure values, no
-intent. A theme is a Scale implementation: it supplies the step values
-that the [[Semantic layer]] maps onto. New themes plug in by providing
-Scale values for the same set of roles rather than forking the
-component set.
+Twelve steps of one hue, in light and dark, plus alpha steps and a
+`contrast` text colour (e.g. `--scale-blue-9`). Each step has a job:
+backgrounds, interactive fills, borders, solids, then text. Pure values,
+no intent. Components never read a Scale directly. They read a [[Role]]
+or the [[Theme]].
 
-See `apps/www/registry/theme/globals.css` for how Scales back the
-semantic roles.
+See `docs/adr/0014-twelve-step-scales.md`.
+
+### Role
+
+A named Scale with a job in the interface: `gray`, `accent`, `success`,
+`warning` and `destructive` by default (e.g. `--accent-9`). A project
+picks its roles and their hues in `apps/www/registry/theme/scales.config.json`
+and can rename or add every role except `gray` and `destructive`, which
+components read by name.
+
+### Theme
+
+The Scale that components which follow the colour context read
+(`theme-*`). `data-theme="<role>"` on any ancestor points it at a
+[[Role]]. At the root it points at `gray`, with gray's solid at step 12
+for contrast.
+
+`apps/www/registry/theme/scales.css` is generated from the config by
+`pnpm gen:scales`.

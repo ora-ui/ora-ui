@@ -19,7 +19,8 @@ This is a typescript monorepo that uses pnpm as package manager.
 
 ## Where things live
 
-- **Code is the source of truth.** Tokens: `apps/www/registry/theme/globals.css`.
+- **Code is the source of truth.** Colour roles: `apps/www/registry/theme/scales.config.json`, generated into
+  `scales.css`. Other tokens: `apps/www/registry/theme/globals.css`.
   Components: `apps/www/registry/ui/`. If a doc disagrees with the code, the code wins.
 - **Workflows** (build, document, commit, file an issue): `.agents/skills/`.
   `.claude/skills/*` are symlinks to it — edit the `.agents` copy.
