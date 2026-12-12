@@ -104,8 +104,10 @@ fixed scale that ignores `data-theme` (see
 - Text fields, overlays, disclosures and layout read `gray-*` only. Text
   fields show errors through the invalid state, which reads
   `destructive-*`.
-- Colour that must not follow the theme (a warning icon, a delete
-  confirmation, a brand mark) reads a fixed role scale directly.
+- Colour that must not follow the theme (a delete confirmation) reads
+  `gray-*` or `destructive-*` directly. A project can rename the other
+  roles in `registry/theme/scales.config.json`, so components never read
+  them by name. The `renamable-role` conventions rule checks this.
 
 **Active state only.** Toggle uses the theme only while pressed, and
 Checkbox only while checked or indeterminate, so the idle state stays

@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "gray": "gray",
+    "accent": "blue",
+    "success": "green",
+    "warning": "yellow",
+    "destructive": "red"
+  },
+  "contrastByDefault": ["gray"]
+}

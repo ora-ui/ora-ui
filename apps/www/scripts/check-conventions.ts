@@ -9,6 +9,7 @@ type RuleId =
   | 'install-file'
   | 'old-colour'
   | 'hue-name'
+  | 'renamable-role'
   | 'faint-text';
 
 interface Violation {
@@ -142,6 +143,8 @@ const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
 const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
 const HUE =
   /^(scale-)?(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
+/* registry/theme/scales.config.json can rename these, so only data-theme may choose them. */
+const RENAMABLE_ROLE = /^(accent|success|warning)-/;
 const COLOUR_UTILITY =
   /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;
 const LINE_STYLE_UTILITIES = new Set(['border', 'outline', 'decoration', 'divide']);
@@ -249,7 +252,13 @@ const RULES: Record<RuleId, Rule> = {
     'hue-name',
     ({ colour }) => HUE.test(colour),
     (part) => `${part} names a hue`,
-    'use theme, which data-theme points at a role, or a fixed role scale (gray, accent, success, warning or destructive)'
+    'use theme, which data-theme points at a role, or gray or destructive'
+  ),
+  'renamable-role': colourRule(
+    'renamable-role',
+    ({ colour }) => RENAMABLE_ROLE.test(colour),
+    (part) => `${part} reads a role that a project can rename`,
+    'use theme and let data-theme choose the role. Components read only theme, gray and destructive by name'
   ),
   'faint-text': colourRule(
     'faint-text',

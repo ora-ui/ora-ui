@@ -72,10 +72,13 @@ generated scales and the generator that makes them.
 
 ### An ancestor attribute picks the role
 
-Ora enters a project already configured. The project picks its hues once,
-in the generator, and the components never name one. There are five fixed
-role scales: `gray`, `accent`, `success`, `warning`, and `destructive`.
-`accent` is the project's brand hue, blue by default.
+Ora enters a project already configured. The project picks its roles and
+their hues once, in `registry/theme/scales.config.json`, and the components
+never name a hue. The default config has five fixed role scales: `gray`,
+`accent`, `success`, `warning`, and `destructive`. `accent` is the
+project's brand hue, blue by default. A project can rename `accent`,
+`success`, and `warning` or add roles. `gray` and `destructive` keep their
+names, because components read them directly.
 
 Components that follow the theme write a sixth scale, `theme`. A button
 writes `bg-theme-9`, never `bg-accent-9` and never `bg-blue-9`.
@@ -93,7 +96,9 @@ colour appears only where an ancestor sets one.
 `theme` and the fixed roles are separate scales so that a component can opt
 out of the theme. A part that must keep its colour inside a red section
 reads a fixed role. Input reads `gray`, so a destructive section doesn't
-produce red text fields, and a part that must stay on brand reads `accent`.
+produce red text fields. Components read only `gray` and `destructive` by
+name, and the `renamable-role` conventions rule enforces it, so renaming a
+role changes only the generated CSS.
 
 Dark mode lives at the scale layer. `.dark` swaps the hue scales, and the
 role scales follow.
@@ -125,8 +130,8 @@ near-black in light mode and near-white in dark mode. Gray step 9 sits too
 close to the soft variant and to a switch's off state, and white text on it
 fails WCAG contrast in light mode. The fixed `gray` scale keeps its steps,
 because components read it for UI that doesn't follow the theme. The
-generator lists the roles that contrast by default, so a project can turn
-this off.
+`contrastByDefault` list in `scales.config.json` names the roles that do
+this, so a project can turn it off.
 
 ### System contrast settings stack on top
 
