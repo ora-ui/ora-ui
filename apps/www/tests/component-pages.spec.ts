@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 function example(page: Page, heading: string): Locator {
   return page
     .getByRole('heading', { level: 3, name: heading, exact: true })
-    .locator('xpath=following-sibling::*[.//*[@data-example]][1]');
+    .locator('xpath=following-sibling::*[descendant-or-self::*[@data-example]][1]');
 }
 
 test('a component page opens with title, description, then the showcase preview', async ({
@@ -24,15 +24,20 @@ test('a component page opens with title, description, then the showcase preview'
   expect(h).toBeLessThan(i);
 });
 
-test('Button Variants shows five captioned variants with code hidden until opened', async ({
+test('Button Variants names each variant on its button, with code hidden until opened', async ({
   page,
 }) => {
   await page.goto('/components/button');
 
   const variants = example(page, 'Variants');
-  const captions = variants.locator('figcaption');
-  await expect(captions).toHaveText(['Solid', 'Outline', 'Surface', 'Soft', 'Ghost']);
-  await expect(variants.getByRole('button', { name: 'Sign up' })).toHaveCount(5);
+  await expect(variants.locator('figure').getByRole('button')).toHaveText([
+    'Solid',
+    'Outline',
+    'Surface',
+    'Soft',
+    'Ghost',
+  ]);
+  await expect(variants.locator('figcaption')).toHaveCount(0);
 
   await expect(variants.locator('pre.shiki')).toBeHidden();
   await variants.getByRole('button', { name: 'Show code' }).click();
@@ -40,16 +45,13 @@ test('Button Variants shows five captioned variants with code hidden until opene
   await expect(variants.locator('pre.shiki')).toContainText('ButtonSolid');
 });
 
-test('Button Theme shows the high-contrast row', async ({ page }) => {
-  await page.goto('/components/button');
+test('Switch Theme captions its variants, since a switch has no text to carry the name', async ({
+  page,
+}) => {
+  await page.goto('/components/switch');
 
-  const theme = example(page, 'Theme');
-  await expect(theme.locator('figcaption')).toHaveCount(6);
-  const contrast = theme.locator('[data-contrast="high"]');
-  await expect(contrast).toContainText('High contrast');
-  await expect(contrast.locator('figcaption')).toHaveText(['Gray', 'Accent', 'Destructive']);
-
-  await expect(example(page, 'Variants').getByText('High contrast')).toHaveCount(0);
+  await expect(example(page, 'Theme').locator('figcaption')).toHaveText(['Gray', 'Accent']);
+  await expect(page.getByText('High contrast')).toHaveCount(0);
 });
 
 test('Installation tabs switch and the copy button copies the command', async ({
