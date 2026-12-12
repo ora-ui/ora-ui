@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="preview-card-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -67,25 +69,23 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/
   it, so it must not hold anything the reader needs that the link's own page does not repeat.
 </Callout>
 
+---
+
 ## Examples
 
 ### Placement
-
-Set `side` and `align` on `PreviewCardContent` to choose where the card opens. It flips to the opposite side when there is no room.
 
 <ComponentPreview name="preview-card-placement" select={['bottom', 'top', 'right', 'left']} />
 
 ### Delay
 
-Set `delay` and `closeDelay` on `PreviewCardTrigger` to tune the timing. The card opens after 600ms by default.
-
 <ComponentPreview name="preview-card-delay" />
 
 ### Inline
 
-A link inside a paragraph of text opens a card when hovered or focused.
-
 <ComponentPreview name="preview-card-inline" />
+
+---
 
 ## API Reference
 

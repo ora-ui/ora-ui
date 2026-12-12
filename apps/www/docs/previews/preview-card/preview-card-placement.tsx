@@ -5,11 +5,11 @@ import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
-function PreviewCardOnSide({ side }: { side: Side }) {
+function PreviewCardOnSide({ side, children }: { side: Side; children: string }) {
   return (
     <PreviewCard>
       <PreviewCardTrigger render={<Link href="https://ora-ui.com" underline="always" />}>
-        Ora UI
+        {children}
       </PreviewCardTrigger>
       <PreviewCardContent side={side} className="flex flex-col gap-1">
         <p className="font-medium">Ora UI</p>
@@ -22,19 +22,19 @@ function PreviewCardOnSide({ side }: { side: Side }) {
 }
 
 export function PreviewCardTop() {
-  return <PreviewCardOnSide side="top" />;
+  return <PreviewCardOnSide side="top">Top</PreviewCardOnSide>;
 }
 
 export function PreviewCardRight() {
-  return <PreviewCardOnSide side="right" />;
+  return <PreviewCardOnSide side="right">Right</PreviewCardOnSide>;
 }
 
 export function PreviewCardBottom() {
-  return <PreviewCardOnSide side="bottom" />;
+  return <PreviewCardOnSide side="bottom">Bottom</PreviewCardOnSide>;
 }
 
 export function PreviewCardLeft() {
-  return <PreviewCardOnSide side="left" />;
+  return <PreviewCardOnSide side="left">Left</PreviewCardOnSide>;
 }
 
 export default PreviewCardBottom;

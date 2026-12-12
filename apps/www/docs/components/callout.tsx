@@ -26,7 +26,10 @@ function Callout({
   return (
     <div
       data-theme={themeMap[variant]}
-      className={cn('my-6 rounded-lg border border-theme-a7 bg-theme-a3 px-4 py-3.5', className)}
+      className={cn(
+        'rounded-(--radius-panel) border border-theme-a7 bg-theme-a3 px-4 py-3.5',
+        className
+      )}
       {...props}
     >
       {(icon || title) && (
@@ -35,7 +38,7 @@ function Callout({
           {title && <span>{title}</span>}
         </div>
       )}
-      <div className="text-sm leading-relaxed text-theme-11">{children}</div>
+      <div className="flow text-sm leading-relaxed text-theme-11">{children}</div>
     </div>
   );
 }

@@ -1,23 +1,23 @@
 import { Badge } from '@/registry/ui/badge';
 
 export function BadgeGray() {
-  return <Badge>Badge</Badge>;
+  return <Badge>Gray</Badge>;
 }
 
 export function BadgeAccent() {
-  return <Badge data-theme="accent">Badge</Badge>;
+  return <Badge data-theme="accent">Accent</Badge>;
 }
 
 export function BadgeDestructive() {
-  return <Badge data-theme="destructive">Badge</Badge>;
+  return <Badge data-theme="destructive">Destructive</Badge>;
 }
 
 export function BadgeWarning() {
-  return <Badge data-theme="warning">Badge</Badge>;
+  return <Badge data-theme="warning">Warning</Badge>;
 }
 
 export function BadgeSuccess() {
-  return <Badge data-theme="success">Badge</Badge>;
+  return <Badge data-theme="success">Success</Badge>;
 }
 
 export default BadgeGray;

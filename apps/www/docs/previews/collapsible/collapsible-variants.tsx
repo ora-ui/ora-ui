@@ -3,7 +3,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/
 export function CollapsibleUnderline() {
   return (
     <Collapsible variant="underline" className="w-full max-w-sm">
-      <CollapsibleTrigger>Show details</CollapsibleTrigger>
+      <CollapsibleTrigger>Underline</CollapsibleTrigger>
       <CollapsibleContent>
         Your plan renews on the first of each month. You can cancel at any time.
       </CollapsibleContent>
@@ -14,7 +14,7 @@ export function CollapsibleUnderline() {
 export function CollapsibleSoft() {
   return (
     <Collapsible variant="soft" className="w-full max-w-sm">
-      <CollapsibleTrigger>Show details</CollapsibleTrigger>
+      <CollapsibleTrigger>Soft</CollapsibleTrigger>
       <CollapsibleContent>
         Your plan renews on the first of each month. You can cancel at any time.
       </CollapsibleContent>
