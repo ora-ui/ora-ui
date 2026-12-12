@@ -65,7 +65,22 @@ describe('docs meta', () => {
     write('docs/content/components/button.mdx');
     write('docs/content/components/accordion.mdx');
     run();
-    expect(pages()).toEqual(['accordion', 'button', 'button-group']);
+    expect(pages()).toEqual(['---Components---', 'accordion', 'button', 'button-group']);
+  });
+
+  it('groups layout and typography pages under their own separators', () => {
+    for (const slug of ['typography', 'grid', 'button', 'box'])
+      write(`docs/content/components/${slug}.mdx`);
+    run();
+    expect(pages()).toEqual([
+      '---Layout---',
+      'box',
+      'grid',
+      '---Typography---',
+      'typography',
+      '---Components---',
+      'button',
+    ]);
   });
 
   it('ignores non-mdx files and meta.json itself', () => {
@@ -73,6 +88,6 @@ describe('docs meta', () => {
     write('docs/content/components/notes.md');
     write('docs/content/components/meta.json', '{"title":"Components","pages":["stale"]}');
     run();
-    expect(pages()).toEqual(['button']);
+    expect(pages()).toEqual(['---Components---', 'button']);
   });
 });

@@ -224,7 +224,7 @@ meaning when the project changes its hues.
 ## Followups
 
 - Write a codemod that maps each old role to a default step. Then review
-  each component on the specimen sheet. The codemod is
+  each component page. The codemod is
   `apps/www/scripts/codemods/twelve-step.mjs`.
 - Add a convention check that fails on old role names, on hue names in
   components, and on text in steps 2 to 5. Step 1 stays allowed as the text

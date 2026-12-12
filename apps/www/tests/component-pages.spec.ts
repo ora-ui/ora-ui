@@ -9,7 +9,7 @@ function example(page: Page, heading: string): Locator {
 test('a component page opens with title, description, then the showcase preview', async ({
   page,
 }) => {
-  await page.goto('/docs/components/button');
+  await page.goto('/components/button');
 
   const title = page.getByRole('heading', { level: 1, name: 'Button' });
   const description = page.getByText('Triggers an action or event');
@@ -27,7 +27,7 @@ test('a component page opens with title, description, then the showcase preview'
 test('Button Variants shows five captioned variants with code hidden until opened', async ({
   page,
 }) => {
-  await page.goto('/docs/components/button');
+  await page.goto('/components/button');
 
   const variants = example(page, 'Variants');
   const captions = variants.locator('figcaption');
@@ -41,7 +41,7 @@ test('Button Variants shows five captioned variants with code hidden until opene
 });
 
 test('Button Theme shows the high-contrast row', async ({ page }) => {
-  await page.goto('/docs/components/button');
+  await page.goto('/components/button');
 
   const theme = example(page, 'Theme');
   await expect(theme.locator('figcaption')).toHaveCount(6);
@@ -57,7 +57,7 @@ test('Installation tabs switch and the copy button copies the command', async ({
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/docs/components/button');
+  await page.goto('/components/button');
 
   await page.getByRole('tab', { name: 'Manual' }).click();
   await expect(page.getByText('Copy the component')).toBeVisible();
@@ -71,7 +71,7 @@ test('Installation tabs switch and the copy button copies the command', async ({
 });
 
 test('an example heading has no divider under it', async ({ page }) => {
-  await page.goto('/docs/components/button');
+  await page.goto('/components/button');
 
   const headings = page.locator('h3');
   const count = await headings.count();
@@ -86,7 +86,7 @@ test('an example heading has no divider under it', async ({ page }) => {
 
 for (const name of ['button', 'dialog', 'grid']) {
   test(`the ${name} page scrolls as one page, with no inner scroll area`, async ({ page }) => {
-    await page.goto(`/docs/components/${name}`);
+    await page.goto(`/components/${name}`);
     await page.getByRole('button', { name: 'Show code' }).first().click();
 
     const nested = await page.evaluate(() =>

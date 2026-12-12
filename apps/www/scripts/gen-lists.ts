@@ -65,8 +65,27 @@ function renderEntries(slugs: string[], dir: string): string {
   ].join('\n');
 }
 
+const LAYOUT = new Set(['box', 'center', 'flex', 'grid']);
+const TYPOGRAPHY = new Set(['typography']);
+
 function renderMeta(slugs: string[]): string {
-  return JSON.stringify({ title: 'Components', pages: slugs }, null, 2) + '\n';
+  const section = (title: string, members: string[]) =>
+    members.length > 0 ? [`---${title}---`, ...members] : [];
+  const pages = [
+    ...section(
+      'Layout',
+      slugs.filter((slug) => LAYOUT.has(slug))
+    ),
+    ...section(
+      'Typography',
+      slugs.filter((slug) => TYPOGRAPHY.has(slug))
+    ),
+    ...section(
+      'Components',
+      slugs.filter((slug) => !LAYOUT.has(slug) && !TYPOGRAPHY.has(slug))
+    ),
+  ];
+  return JSON.stringify({ title: 'Components', pages }, null, 2) + '\n';
 }
 
 export function createSpecs(wwwRoot: string): ListSpec[] {

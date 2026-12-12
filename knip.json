@@ -20,7 +20,6 @@
         "header/**/*.{ts,tsx}",
         "lib/**/*.{ts,tsx}",
         "playground/**/*.{ts,tsx}",
-        "specimens/**/*.{ts,tsx}",
         "registry/**/*.{ts,tsx}",
         "scripts/**/*.{ts,mjs}",
         "templates/**/*.{ts,tsx}",
