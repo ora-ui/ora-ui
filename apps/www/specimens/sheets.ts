@@ -37,6 +37,29 @@ function suffixOf(entry: PreviewEntry): string {
   return entry.slug.slice(entry.component.length + 1);
 }
 
+export type SelectOption = string | { label: string; value: string };
+
+function normalizeOption(opt: SelectOption): { label: string; value: string } {
+  return typeof opt === 'string' ? { label: sentenceCase(opt), value: opt } : opt;
+}
+
+export function toSection(entry: PreviewEntry, select?: SelectOption[]): Section {
+  const exports = select
+    ? select.map(normalizeOption).flatMap(({ value, label }) => {
+        const found = entry.exports.find((e) => e.value === value);
+        return found ? [{ ...found, label }] : [];
+      })
+    : entry.exports;
+
+  return {
+    slug: entry.slug,
+    title: sentenceCase(suffixOf(entry)),
+    source: entry.source,
+    contrast: suffixOf(entry) === 'theme',
+    specimens: exports.map((e) => ({ name: e.name, label: e.label, Component: e.component })),
+  };
+}
+
 /* Hero files are docs-page openers that repeat another section's content. */
 export function toSheets(registry: Record<string, PreviewEntry>): ComponentSheet[] {
   const groups = new Map<string, PreviewEntry[]>();
@@ -50,17 +73,7 @@ export function toSheets(registry: Record<string, PreviewEntry>): ComponentSheet
     title: sentenceCase(name),
     sections: entries
       .toSorted((a, b) => leadRank(suffixOf(a)) - leadRank(suffixOf(b)))
-      .map((entry) => ({
-        slug: entry.slug,
-        title: sentenceCase(suffixOf(entry)),
-        source: entry.source,
-        contrast: suffixOf(entry) === 'theme',
-        specimens: entry.exports.map((e) => ({
-          name: e.name,
-          label: e.label,
-          Component: e.component,
-        })),
-      })),
+      .map((entry) => toSection(entry)),
   }));
 }
 
