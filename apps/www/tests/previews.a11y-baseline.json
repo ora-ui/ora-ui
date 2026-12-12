@@ -10,7 +10,6 @@
     "switch-theme/gray": ["aria-toggle-field-name"]
   },
   "light": {
-    "avatar-group/group-preview": ["color-contrast"],
     "badge-hero/hero": ["color-contrast"],
     "badge-theme/accent": ["color-contrast"],
     "badge-theme/destructive": ["color-contrast"],
@@ -22,12 +21,6 @@
     "button-theme/destructive": ["color-contrast"],
     "switch-hero/hero": ["aria-toggle-field-name"],
     "switch-theme/accent": ["aria-toggle-field-name"],
-    "switch-theme/gray": ["aria-toggle-field-name"],
-    "avatar-default/default": ["color-contrast"],
-    "avatar-hero/hero": ["color-contrast"],
-    "avatar-size/default": ["color-contrast"],
-    "avatar-size/sm": ["color-contrast"],
-    "avatar-size/lg": ["color-contrast"],
-    "avatar-with-badge/with-badge": ["color-contrast"]
+    "switch-theme/gray": ["aria-toggle-field-name"]
   }
 }
