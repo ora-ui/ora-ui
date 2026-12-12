@@ -20,7 +20,7 @@ export function CodeBlockTabsClient({ items }: { items: CodeBlockTabsClientItem[
     <Tabs value={active} onValueChange={setActive} className="block">
       <CodeBlockRoot>
         <CodeBlockCommandBar className="justify-between">
-          <TabsList variant="solid">
+          <TabsList variant="solid" transition>
             {items.map((item) => (
               <TabsTab key={item.value} value={item.value}>
                 {item.label}
