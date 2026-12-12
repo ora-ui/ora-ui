@@ -5,15 +5,15 @@ interface SectionLink {
   url: string;
 }
 
-export interface Section {
+export interface SidebarSection {
   title: string;
   pages: SectionLink[];
 }
 
 type Tree = typeof source.pageTree;
 
-export function toSections(tree: Tree): Section[] {
-  const sections: Section[] = [];
+export function toSections(tree: Tree): SidebarSection[] {
+  const sections: SidebarSection[] = [];
   for (const node of tree.children) {
     if (node.type === 'separator') {
       sections.push({ title: String(node.name ?? ''), pages: [] });

@@ -57,9 +57,7 @@ test('/docs/components/dialog redirects to /components/dialog', async ({ page })
   await expect(page).toHaveURL('/components/dialog');
 });
 
-const retiredPage = ['spec', 'imens'].join('');
-
-for (const old of ['/docs', `/${retiredPage}`]) {
+for (const old of ['/docs', '/specimens']) {
   test(`${old} redirects to the first component page`, async ({ page }) => {
     await page.goto(old);
 
