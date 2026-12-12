@@ -96,7 +96,7 @@ The `variant` prop on `ComboboxContent` styles the highlighted item.
 
 ### Theme
 
-The `theme` prop on `ComboboxContent` recolors the highlighted item.
+Set `data-theme` to a role, such as `accent`, on `ComboboxContent` to recolor the highlighted item. The popup renders in a portal, so a `data-theme` on an ancestor of the trigger does not reach it.
 
 <ComponentPreview name="combobox-theme" select={['gray', 'accent']} />
 
@@ -161,7 +161,6 @@ Inside a `Field`, the input group takes the invalid state from the field.
 | Prop      | Type                                   | Default         |
 | --------- | -------------------------------------- | --------------- |
 | `variant` | `'soft' \| 'solid'`                    | `'soft'`        |
-| `theme`   | `'gray' \| 'accent' \| (string & {})`  | `'gray'`        |
 | `density` | `'none' \| 'compact' \| 'comfortable'` | `'comfortable'` |
 
 #### Structure

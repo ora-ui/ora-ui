@@ -5,11 +5,11 @@ import { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';
 export function RadioGroupSolid() {
   return (
     <RadioGroup defaultValue="a" className="w-48">
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
         <RadioGroupItem value="a" />
         Option A
       </label>
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
         <RadioGroupItem value="b" />
         Option B
       </label>
@@ -20,11 +20,11 @@ export function RadioGroupSolid() {
 export function RadioGroupSurface() {
   return (
     <RadioGroup defaultValue="a" className="w-48">
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
         <RadioGroupItem value="a" variant="surface" />
         Option A
       </label>
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
         <RadioGroupItem value="b" variant="surface" />
         Option B
       </label>

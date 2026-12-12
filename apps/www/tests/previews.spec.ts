@@ -47,6 +47,11 @@ for (const theme of themes)
         if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
       });
 
+      /* Remote images load on some runs and not others, so axe always checks the fallback. */
+      await page.route(
+        (url) => url.hostname !== 'localhost',
+        (route) => route.fulfill({ status: 200, body: '' })
+      );
       await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
       const response = await page.goto(`/preview/${id}`);
       expect(response?.status(), `GET /preview/${id}`).toBe(200);

@@ -5,7 +5,7 @@ export default function BoxRender() {
     <Box
       render={<section />}
       aria-label="Release notes"
-      className="w-64 rounded-md border border-separator p-4 text-sm"
+      className="w-64 rounded-md border border-gray-a6 p-4 text-sm"
     >
       This Box renders a section element.
     </Box>

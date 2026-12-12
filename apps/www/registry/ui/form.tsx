@@ -20,10 +20,7 @@ function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
-      className={cn(
-        'text-sm font-medium text-primary data-invalid:text-destructive-900',
-        className
-      )}
+      className={cn('text-sm font-medium text-gray-12 data-invalid:text-destructive-11', className)}
       {...props}
     />
   );
@@ -37,7 +34,7 @@ function FieldDescription({ className, ...props }: FieldPrimitive.Description.Pr
   return (
     <FieldPrimitive.Description
       data-slot="field-description"
-      className={cn('text-xs text-muted', className)}
+      className={cn('text-xs text-gray-11', className)}
       {...props}
     />
   );
@@ -51,7 +48,7 @@ function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
   return (
     <FieldPrimitive.Error
       data-slot="field-error"
-      className={cn('text-xs text-destructive-900', className)}
+      className={cn('text-xs text-destructive-11', className)}
       {...props}
     />
   );
@@ -75,7 +72,7 @@ function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props)
   return (
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
-      className={cn('text-sm font-medium text-primary', className)}
+      className={cn('text-sm font-medium text-gray-12', className)}
       {...props}
     />
   );

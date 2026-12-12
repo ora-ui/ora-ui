@@ -51,8 +51,8 @@ The jobs follow Radix Colors:
 | 11–12 | Low-contrast and high-contrast text             |
 
 Alpha steps are for fills and borders that sit on any surface. A soft
-button uses `bg-accent-a3 hover:bg-accent-a4 active:bg-accent-a5`. A link
-underline uses `decoration-accent-a6 hover:decoration-accent-a11`.
+button uses `bg-theme-a3 hover:bg-theme-a4 active:bg-theme-a5`. A link
+underline uses `decoration-theme-a6 hover:decoration-theme-a11`.
 
 The jobs are a default, not a rule. A component may skip a step. For
 example, a button that presses by scaling down instead of darkening uses
@@ -70,23 +70,35 @@ of the Radix custom palette generator, builds each scale from one seed
 colour. The hues stay ours, and a new hue costs one seed. We commit the
 generated scales and the generator that makes them.
 
-### An ancestor attribute picks the hue
+### An ancestor attribute picks the role
 
-Components write role scales and never hue names. The role scales are
-`gray`, `accent`, `success`, `warning`, and `destructive`. A button writes
-`bg-accent-9`, never `bg-blue-9`.
+Ora enters a project already configured. The project picks its roles and
+their hues once, in `registry/theme/scales.config.json`, and the components
+never name a hue. The default config has five fixed role scales: `gray`,
+`accent`, `success`, `warning`, and `destructive`. `accent` is the
+project's brand hue, blue by default. A project can rename `accent`,
+`success`, and `warning` or add roles. `gray` and `destructive` keep their
+names, because components read them directly.
 
-A data attribute on any ancestor retargets a role scale. With
-`data-accent="red"`, every `accent` step, solid and alpha, points at the
-red scale for everything inside that element. Components take no `theme`
-prop and need no context to follow the theme. They copy and paste through
-the shadcn registry with nothing to wire up.
+Components that follow the theme write a sixth scale, `theme`. A button
+writes `bg-theme-9`, never `bg-accent-9` and never `bg-blue-9`.
 
-At the root, `accent` points at gray. Neutral is always the default, and
-a hue appears only where an ancestor sets one.
+A data attribute on any ancestor points `theme` at a role. With
+`data-theme="destructive"`, every `theme` step, solid and alpha, reads the
+`destructive` scale for everything inside that element. The values are the
+role names: `gray`, `accent`, `success`, `warning`, and `destructive`.
+Components take no `theme` prop and need no context to follow the theme.
+They copy and paste through the shadcn registry with nothing to wire up.
 
-Parts that stay neutral read `gray` directly. Input is gray in every theme,
-so a red section doesn't produce red text fields.
+At the root, `theme` points at gray. Neutral is always the default, and a
+colour appears only where an ancestor sets one.
+
+`theme` and the fixed roles are separate scales so that a component can opt
+out of the theme. A part that must keep its colour inside a red section
+reads a fixed role. Input reads `gray`, so a destructive section doesn't
+produce red text fields. Components read only `gray` and `destructive` by
+name, and the `renamable-role` conventions rule enforces it, so renaming a
+role changes only the generated CSS.
 
 Dark mode lives at the scale layer. `.dark` swaps the hue scales, and the
 role scales follow.
@@ -95,8 +107,8 @@ role scales follow.
 
 Some values are not a single step, so they keep names:
 
-- `accent-contrast` is the text colour on step 9. It is white or
-  near-black, depending on the hue.
+- `theme-contrast` is the text colour on step 9. It is white or
+  near-black, depending on the hue. Every role scale has one.
 - `background` is the page. `panel` is raised overlays, such as popovers
   and dialogs.
 
@@ -106,18 +118,20 @@ with no offset, except solid buttons, which offset it by 2px. Inputs draw a
 
 Radius stays as [ADR-0010](0010-radius-tiers-by-role.md) sets it.
 
-### High contrast is opt-in
+### High contrast is opt-in, except for gray
 
 `data-contrast="high"` on any ancestor maps step 9 to step 12, step 10 to a
-mix of steps 12 and 11, step 11 to step 12, and `accent-contrast` to step 1.
+mix of steps 12 and 11, step 11 to step 12, and `theme-contrast` to step 1.
 Soft, outline, and ghost variants and link text therefore use step 12 for
-their text too. A gray solid then
-turns near-black in light mode and near-white in dark mode, as today's gray
-buttons do.
+their text too.
 
-Every scale defaults to step 9, gray included. Many people expect the
-high-contrast gray, but forcing it would be unnatural, so the default
-stays the sensible one. The docs show how to turn high contrast on.
+A theme of gray uses this mapping by default, so a gray solid is
+near-black in light mode and near-white in dark mode. Gray step 9 sits too
+close to the soft variant and to a switch's off state, and white text on it
+fails WCAG contrast in light mode. The fixed `gray` scale keeps its steps,
+because components read it for UI that doesn't follow the theme. The
+`contrastByDefault` list in `scales.config.json` names the roles that do
+this, so a project can turn it off.
 
 ### System contrast settings stack on top
 
@@ -169,6 +183,14 @@ Rejected. Authors had to thread the prop through every themed part, and
 through context for portaled parts. Anyone copying a component inherited
 that wiring. One ancestor attribute themes a whole region instead.
 
+### Pick a hue with `data-accent`
+
+Rejected. Radix Themes sets `data-accent-color="red"` because it serves
+many themes and lets the consumer pick any hue at runtime. Ora picks its
+hues when the project is set up, so a hue at the call site says nothing a
+role doesn't. Red only ever means destructive. A role value also keeps the
+meaning when the project changes its hues.
+
 ## Consequences
 
 - Every component's classes change. The old role names go in one wave, not
@@ -179,18 +201,36 @@ that wiring. One ancestor attribute themes a whole region instead.
 - 13 components lose the `theme` prop, along with the context code that
   passes it to portaled parts. To list them, run
   `grep -rlE 'theme\?: ' apps/www/registry/ui`.
+- `data-theme` reaches only the DOM below it, and a popup renders in a
+  portal outside that tree. A popup takes `data-theme` on its `Content`.
+  Menus pass their theme on to submenus through context, and Menubar
+  passes its root `data-theme` to each menu's `Content`. That context is
+  smaller than the old `theme` wiring, but it does not go away.
+- next-themes can write the colour mode to `data-theme` when a project sets
+  `attribute="data-theme"`. That collides with ours. The docs site uses
+  `attribute="class"`, and a project that uses next-themes must too.
 - Light gray 11 is darker than today's `gray-900` (lightness 0.478 against
   0.556).
 
 - Placeholder contrast in light mode drops from 4.31 to 4.06. Both values
   are below the 4.5 ratio that WCAG AA sets for body text, as today.
+- White text on light gray 9 is below the 4.5 ratio. Every solid gray
+  surface fails, in 15 docs previews. They are listed in
+  `apps/www/tests/previews.a11y-baseline.json` rather than given an
+  exception in the components. The fix belongs in the gray seed: a seed
+  whose step 9 carries white text passes, and the entries come out of the
+  baseline when the regenerated scales land.
 
 ## Followups
 
 - Write a codemod that maps each old role to a default step. Then review
-  each component on the specimen sheet.
+  each component on the specimen sheet. The codemod is
+  `apps/www/scripts/codemods/twelve-step.mjs`.
 - Add a convention check that fails on old role names, on hue names in
-  components, and on text in steps 1 to 5.
+  components, and on text in steps 2 to 5. Step 1 stays allowed as the text
+  on a step 12 fill. The check is in `apps/www/scripts/check-conventions.ts`.
+  The old-name rule only guards the migration. Delete it once no open
+  branch still uses the old names. The hue-name and text rules stay.
 - Move the ramp generator into the repo.
 - Add the `prefers-contrast: more` rule to the generator. Decide whether
   it also strengthens borders, for example step 6 to step 7.

@@ -30,7 +30,7 @@ export default function DialogDefault() {
             { keys: ['⌘', '↓'], label: 'Volume down' },
           ].map(({ keys, label }) => (
             <div key={label} className="flex items-center justify-between">
-              <span className="text-sm text-primary">{label}</span>
+              <span className="text-sm text-gray-12">{label}</span>
               <KbdGroup>
                 {keys.map((key) => (
                   <Kbd key={key}>{key}</Kbd>

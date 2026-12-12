@@ -65,7 +65,7 @@ The `variant` prop controls the visual style of the badge.
 
 ### Theme
 
-The `theme` prop applies a color scheme across all variants.
+Set `data-theme` to a role, such as `accent` or `destructive`, to recolor every variant. The default is `gray`. An ancestor's `data-theme` works too.
 
 <ComponentPreview
   name="badge-theme"
@@ -100,12 +100,11 @@ Pass `render={<a />}` to render the badge as an anchor element.
 
 ### Badge
 
-| Prop        | Type                                                            | Default     |
-| ----------- | --------------------------------------------------------------- | ----------- |
-| `variant`   | `"solid" \| "soft" \| "outline" \| "surface"`                   | `"soft"`    |
-| `size`      | `"default" \| "icon"`                                           | `"default"` |
-| `theme`     | `"gray" \| "accent" \| "destructive" \| "warning" \| "success"` | `"gray"`    |
-| `render`    | `React.ReactElement`                                            | `<span>`    |
-| `className` | `string`                                                        | —           |
+| Prop        | Type                                          | Default     |
+| ----------- | --------------------------------------------- | ----------- |
+| `variant`   | `"solid" \| "soft" \| "outline" \| "surface"` | `"soft"`    |
+| `size`      | `"default" \| "icon"`                         | `"default"` |
+| `render`    | `React.ReactElement`                          | `<span>`    |
+| `className` | `string`                                      | —           |
 
 All other props are forwarded to the rendered element.

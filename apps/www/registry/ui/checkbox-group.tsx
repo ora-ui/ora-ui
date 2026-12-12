@@ -7,7 +7,6 @@ import { cn } from '@/registry/lib/utils';
 
 interface CheckboxGroupContextValue {
   variant?: 'solid' | 'surface';
-  theme?: 'gray' | 'accent';
 }
 
 const CheckboxGroupContext = React.createContext<CheckboxGroupContextValue>({});
@@ -18,11 +17,10 @@ const CheckboxGroupContext = React.createContext<CheckboxGroupContextValue>({});
 function CheckboxGroup({
   className,
   variant,
-  theme,
   ...props
 }: CheckboxGroupPrimitive.Props & CheckboxGroupContextValue) {
   return (
-    <CheckboxGroupContext.Provider value={{ variant, theme }}>
+    <CheckboxGroupContext.Provider value={{ variant }}>
       <CheckboxGroupPrimitive
         data-slot="checkbox-group"
         className={cn('flex flex-col gap-2', className)}

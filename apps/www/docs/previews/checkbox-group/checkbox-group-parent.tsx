@@ -32,7 +32,7 @@ export default function CheckboxGroupParent() {
         />
         <span className="text-sm font-medium text-foreground">All genres</span>
       </label>
-      <div className="ml-6 flex flex-col gap-2 border-l border-line-subtle pl-4">
+      <div className="ml-6 flex flex-col gap-2 border-l border-gray-a6 pl-4">
         {GENRES.map((genre) => (
           <label key={genre.value} className="flex items-center gap-2">
             <Checkbox value={genre.value} />

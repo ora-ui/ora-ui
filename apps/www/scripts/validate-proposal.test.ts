@@ -31,7 +31,7 @@ ProgressValue (Value)
 Source: https://base-ui.com/react/components/progress
 
 ### Theme
-gray, accent, destructive, warning, success
+theme
 Source: reference badge
 
 ### Variants
@@ -156,8 +156,8 @@ describe('validateProposal', () => {
 describe('field completeness', () => {
   it('fails an empty requirement field', () => {
     const body = PROPOSAL.replace(
-      'gray, accent, destructive, warning, success\nSource: reference badge',
-      'Source: reference badge'
+      '### Theme\ntheme\nSource: reference badge',
+      '### Theme\nSource: reference badge'
     );
     expect(messages(body).join('\n')).toMatch(/Missing field: "Theme"/);
   });

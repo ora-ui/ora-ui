@@ -10,18 +10,15 @@ import { InputGroup, InputGroupButton } from '@/registry/ui/input-group';
 import { inputVariants } from '@/registry/ui/input';
 
 type AutocompleteVariant = 'soft' | 'solid';
-type AutocompleteTheme = 'gray' | 'accent' | (string & {});
 type AutocompleteDensity = 'none' | 'compact' | 'comfortable';
 
 interface AutocompleteContextValue {
   variant: AutocompleteVariant;
-  theme: AutocompleteTheme;
   density: AutocompleteDensity;
 }
 
 const AutocompleteContext = React.createContext<AutocompleteContextValue>({
   variant: 'soft',
-  theme: 'gray',
   density: 'comfortable',
 });
 
@@ -33,15 +30,15 @@ const densityPad: Record<AutocompleteDensity, string> = {
 
 const autocompleteInputGroupVariants = cva(
   [
-    'has-[[data-slot=autocomplete-input]:focus-visible]:border-focus has-[[data-slot=autocomplete-input]:focus-visible]:outline-2 has-[[data-slot=autocomplete-input]:focus-visible]:outline-focus',
+    'has-[[data-slot=autocomplete-input]:focus-visible]:border-gray-8 has-[[data-slot=autocomplete-input]:focus-visible]:outline-2 has-[[data-slot=autocomplete-input]:focus-visible]:outline-gray-8',
     'has-[button]:pr-1',
   ],
   {
     variants: {
       variant: {
-        surface: 'bg-ui-subtle border-border',
-        outline: 'border-border shadow-2xs',
-        soft: 'bg-ui border-transparent',
+        surface: 'bg-gray-a2 border-gray-a7',
+        outline: 'border-gray-a7 shadow-2xs',
+        soft: 'bg-gray-a3 border-transparent',
       },
     },
     defaultVariants: {
@@ -121,7 +118,7 @@ function AutocompleteClear({ children, ...props }: AutocompletePrimitive.Clear.P
 const AutocompleteValue = AutocompletePrimitive.Value;
 
 const autocompleteContentBaseStyles = [
-  'group/autocomplete-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-overlay text-primary shadow-md ring-1 ring-line duration-100',
+  'group/autocomplete-content relative isolate z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-36 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md bg-panel text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
 ] as const;
@@ -134,17 +131,15 @@ function AutocompleteContent({
   align = 'start',
   alignOffset = 0,
   variant = 'soft',
-  theme = 'gray',
   density = 'comfortable',
   ...props
 }: AutocompletePrimitive.Popup.Props &
   Pick<AutocompletePrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: AutocompleteVariant;
-    theme?: AutocompleteTheme;
     density?: AutocompleteDensity;
   }) {
   return (
-    <AutocompleteContext.Provider value={{ variant, theme, density }}>
+    <AutocompleteContext.Provider value={{ variant, density }}>
       <AutocompletePrimitive.Portal>
         <AutocompletePrimitive.Positioner
           side={side}
@@ -156,7 +151,6 @@ function AutocompleteContent({
           <AutocompletePrimitive.Popup
             data-slot="autocomplete-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
             data-density={density}
             className={cn(autocompleteContentBaseStyles, className)}
             {...props}
@@ -204,11 +198,11 @@ function AutocompleteItem({
       data-slot="autocomplete-item"
       data-variant={variant}
       className={cn(
-        'relative flex h-7 w-full cursor-default items-center gap-1.5 px-1.5 text-sm text-gray-950 outline-hidden select-none',
+        'relative flex h-7 w-full cursor-default items-center gap-1.5 px-1.5 text-sm text-gray-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
         variant === 'solid'
-          ? 'data-highlighted:bg-solid data-highlighted:text-on-solid data-highlighted:**:text-on-solid'
-          : 'data-highlighted:bg-interactive data-highlighted:text-(--menu-item-highlight-text)',
+          ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
+          : 'data-highlighted:bg-theme-a4 data-highlighted:text-theme-12',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -238,7 +232,7 @@ function AutocompleteLabel({ className, ...props }: AutocompletePrimitive.GroupL
   return (
     <AutocompletePrimitive.GroupLabel
       data-slot="autocomplete-label"
-      className={cn('px-1.5 py-1 text-xs text-muted', className)}
+      className={cn('px-1.5 py-1 text-xs text-gray-11', className)}
       {...props}
     />
   );
@@ -248,7 +242,7 @@ function AutocompleteSeparator({ className, ...props }: AutocompletePrimitive.Se
   return (
     <AutocompletePrimitive.Separator
       data-slot="autocomplete-separator"
-      className={cn('pointer-events-none -mx-1 my-1 h-px bg-line', className)}
+      className={cn('pointer-events-none -mx-1 my-1 h-px bg-gray-a6', className)}
       {...props}
     />
   );
@@ -258,7 +252,7 @@ function AutocompleteEmpty({ className, ...props }: AutocompletePrimitive.Empty.
   return (
     <AutocompletePrimitive.Empty
       data-slot="autocomplete-empty"
-      className={cn('px-2 py-3 text-center text-sm text-muted empty:m-0 empty:p-0', className)}
+      className={cn('px-2 py-3 text-center text-sm text-gray-11 empty:m-0 empty:p-0', className)}
       {...props}
     />
   );
@@ -268,7 +262,7 @@ function AutocompleteStatus({ className, ...props }: AutocompletePrimitive.Statu
   return (
     <AutocompletePrimitive.Status
       data-slot="autocomplete-status"
-      className={cn('px-2 py-1.5 text-xs text-muted empty:m-0 empty:p-0', className)}
+      className={cn('px-2 py-1.5 text-xs text-gray-11 empty:m-0 empty:p-0', className)}
       {...props}
     />
   );

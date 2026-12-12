@@ -84,7 +84,7 @@ The `variant` prop on `Menubar` controls how the open trigger and focused items 
 
 ### Theme
 
-The `theme` prop applies a color scheme to the highlight.
+Set `data-theme` to a role, such as `accent`, on `Menubar` to recolor the open trigger and the item highlight. Every menu's content and submenus inherit it.
 
 <ComponentPreview name="menubar-theme" select={['gray', 'accent']} />
 
@@ -124,10 +124,9 @@ Set `orientation="vertical"` to lay the bar out as a column. Menus open to the r
 
 #### Appearance
 
-| Prop      | Type                           | Default  |
-| --------- | ------------------------------ | -------- |
-| `variant` | `"soft" \| "solid"`            | `"soft"` |
-| `theme`   | `"gray" \| "accent" \| string` | `"gray"` |
+| Prop      | Type                | Default  |
+| --------- | ------------------- | -------- |
+| `variant` | `"soft" \| "solid"` | `"soft"` |
 
 #### Structure
 
@@ -137,23 +136,21 @@ Set `orientation="vertical"` to lay the bar out as a column. Menus open to the r
 
 ### MenubarTrigger
 
-`variant` and `theme` default to the values on `Menubar`. A value set here wins. They style the open trigger only, and a closed trigger stays gray.
+`variant` defaults to the value on `Menubar`. A value set here wins. It styles the open trigger only, and a closed trigger stays gray.
 
-| Prop      | Type                           | Default                |
-| --------- | ------------------------------ | ---------------------- |
-| `variant` | `"soft" \| "solid"`            | inherited from Menubar |
-| `theme`   | `"gray" \| "accent" \| string` | inherited from Menubar |
+| Prop      | Type                | Default                |
+| --------- | ------------------- | ---------------------- |
+| `variant` | `"soft" \| "solid"` | inherited from Menubar |
 
 ### MenubarContent
 
-`variant` and `theme` default to the values on `Menubar`. A value set here wins.
+`variant` and `data-theme` default to the values on `Menubar`. A value set here wins.
 
 #### Appearance
 
-| Prop      | Type                           | Default                |
-| --------- | ------------------------------ | ---------------------- |
-| `variant` | `"soft" \| "solid"`            | inherited from Menubar |
-| `theme`   | `"gray" \| "accent" \| string` | inherited from Menubar |
+| Prop      | Type                | Default                |
+| --------- | ------------------- | ---------------------- |
+| `variant` | `"soft" \| "solid"` | inherited from Menubar |
 
 #### Structure
 
@@ -173,8 +170,8 @@ Set `orientation="vertical"` to lay the bar out as a column. Menus open to the r
 
 `MenubarLabel`, `MenubarCheckboxItem`, `MenubarRadioItem` and `MenubarSubTrigger` also take `inset`.
 
-`MenubarSubContent` takes the same structure props as `MenubarContent` and inherits `variant` and `theme`. It defaults to `side="inline-end"` and `align="start"`.
+`MenubarSubContent` takes the same structure props as `MenubarContent` and inherits `variant` and `data-theme`. It defaults to `side="inline-end"` and `align="start"`.
 
-Every part renders `data-slot="menubar-<part>"`, such as `menubar`, `menubar-trigger`, `menubar-content`, `menubar-sub-content` and `menubar-item`. A custom `[data-theme]` block themes any of them.
+Every part renders `data-slot="menubar-<part>"`, such as `menubar`, `menubar-trigger`, `menubar-content`, `menubar-sub-content` and `menubar-item`. A `[data-theme]` on any of them points its theme scale at another role.
 
 All other props are forwarded to the underlying [Base UI Menubar](https://base-ui.com/react/components/menubar) and [Menu](https://base-ui.com/react/components/menu) primitives.

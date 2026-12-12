@@ -9,7 +9,7 @@ import { cn } from '@/registry/lib/utils';
 
 // TODO: wrap the Base UI primitive for {{name}} if it is not Select, and fill in the variant classes
 const {{camel}}Variants = cva(
-  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-overlay p-1 text-primary shadow-md ring-1 ring-line duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+  'relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
   {
     variants: {
       variant: {
@@ -25,16 +25,13 @@ const {{camel}}Variants = cva(
 );
 
 type Variant = {{variantUnion}};
-type Theme = 'gray' | 'accent' | (string & {});
 
 interface {{Name}}ContextValue {
   variant: Variant;
-  theme: Theme;
 }
 
 const {{Name}}Context = React.createContext<{{Name}}ContextValue>({
   variant: '{{defaultVariant}}',
-  theme: 'gray',
 });
 
 const {{Name}} = SelectPrimitive.Root;
@@ -60,14 +57,11 @@ function {{Name}}Content({
   sideOffset = 4,
   align = 'center',
   variant = '{{defaultVariant}}',
-  theme = 'gray',
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<SelectPrimitive.Positioner.Props, 'align' | 'side' | 'sideOffset'> &
-  VariantProps<typeof {{camel}}Variants> & {
-    theme?: Theme;
-  }) {
-  const context = { variant: variant ?? '{{defaultVariant}}', theme };
+  VariantProps<typeof {{camel}}Variants>) {
+  const context = { variant: variant ?? '{{defaultVariant}}' };
   return (
     <{{Name}}Context.Provider value={context}>
       <SelectPrimitive.Portal>
@@ -80,7 +74,6 @@ function {{Name}}Content({
           <SelectPrimitive.Popup
             data-slot="{{name}}-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
             className={cn({{camel}}Variants({ variant }), className)}
             {...props}
           >
@@ -101,7 +94,7 @@ function {{Name}}Item({ className, children, ...props }: SelectPrimitive.Item.Pr
       data-variant={variant}
       className={cn(
         'relative flex h-7 w-full cursor-default items-center gap-1.5 rounded-(--menu-item-radius) pr-8 pl-1.5 text-sm outline-hidden select-none',
-        'data-highlighted:bg-interactive',
+        'data-highlighted:bg-theme-a4',
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         className
       )}

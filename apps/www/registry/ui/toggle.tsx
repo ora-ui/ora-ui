@@ -5,31 +5,29 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/registry/lib/utils';
 
-type Theme = 'gray' | 'accent' | (string & {});
-
 const toggleVariants = cva(
   [
-    'group/toggle inline-flex items-center justify-center gap-1 rounded-dynamic text-sm font-medium text-ui-label whitespace-nowrap select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50',
+    'group/toggle inline-flex items-center justify-center gap-1 rounded-dynamic text-sm font-medium text-gray-11 whitespace-nowrap select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50',
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-    'focus-visible:outline-2 focus-visible:outline-ring',
-    'aria-invalid:border-destructive-a500 aria-invalid:focus-visible:outline-destructive-a500',
+    'focus-visible:outline-2 focus-visible:outline-gray-8',
+    'aria-invalid:border-destructive-a7 aria-invalid:focus-visible:outline-destructive-a7',
   ],
   {
     variants: {
       variant: {
-        soft: 'bg-transparent text-secondary hover:bg-interactive-subtle hover:text-ui-label aria-pressed:bg-interactive aria-pressed:hover:bg-interactive-strong aria-pressed:text-ui-label in-data-[slot=toggle-group]:hover:bg-transparent',
+        soft: 'bg-transparent text-gray-11 hover:bg-gray-a3 hover:text-gray-11 aria-pressed:bg-theme-a4 aria-pressed:hover:bg-theme-a5 aria-pressed:text-theme-11 in-data-[slot=toggle-group]:hover:bg-transparent',
         outline:
-          'border border-border bg-transparent text-secondary hover:text-primary hover:bg-ui-subtle aria-pressed:bg-transparent aria-pressed:hover:bg-ui-subtle aria-pressed:border-ring aria-pressed:text-primary data-[theme=accent]:aria-pressed:text-secondary in-data-[slot=toggle-group]:border-transparent',
+          'border border-gray-a7 bg-transparent text-gray-11 hover:text-gray-12 hover:bg-gray-a2 aria-pressed:bg-transparent aria-pressed:hover:bg-theme-a2 aria-pressed:border-theme-8 aria-pressed:text-theme-12 in-data-[slot=toggle-group]:border-transparent',
         surface:
-          'border border-border bg-ui-subtle text-secondary hover:border-border-strong hover:text-primary aria-pressed:bg-interactive-subtle aria-pressed:text-primary data-[theme=accent]:aria-pressed:text-secondary in-data-[slot=toggle-group]:bg-transparent in-data-[slot=toggle-group]:border-transparent in-data-[slot=toggle-group]:hover:border-transparent in-data-[slot=toggle-group]:hover:bg-transparent',
+          'border border-gray-a7 bg-gray-a2 text-gray-11 hover:border-gray-a8 hover:text-gray-12 aria-pressed:bg-theme-a3 aria-pressed:text-theme-12 in-data-[slot=toggle-group]:bg-transparent in-data-[slot=toggle-group]:border-transparent in-data-[slot=toggle-group]:hover:border-transparent in-data-[slot=toggle-group]:hover:bg-transparent',
         ghost:
-          'bg-transparent text-secondary hover:text-primary aria-pressed:bg-transparent aria-pressed:text-primary data-[theme=accent]:aria-pressed:text-secondary',
+          'bg-transparent text-gray-11 hover:text-gray-12 aria-pressed:bg-transparent aria-pressed:text-theme-12',
         solid:
-          'bg-transparent text-secondary hover:bg-interactive-subtle hover:text-primary aria-pressed:bg-solid aria-pressed:text-on-solid aria-pressed:focus-visible:outline-ring aria-pressed:focus-visible:outline-offset-2 in-data-[slot=toggle-group]:hover:bg-transparent',
+          'bg-transparent text-gray-11 hover:bg-gray-a3 hover:text-gray-12 aria-pressed:bg-theme-9 aria-pressed:text-theme-contrast aria-pressed:focus-visible:outline-theme-8 aria-pressed:focus-visible:outline-offset-2 in-data-[slot=toggle-group]:hover:bg-transparent',
         // For items sitting inside a filled container (e.g. a ToggleGroup with
         // a bg). Unpressed reads against the container; pressed reveals page bg.
         'on-solid':
-          'bg-transparent text-secondary hover:text-primary aria-pressed:bg-background aria-pressed:text-primary aria-pressed:shadow-xs aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-ring/30 data-[theme=accent]:aria-pressed:text-secondary group-data-[variant=solid]/toggle-group:text-on-solid/70 group-data-[variant=solid]/toggle-group:not-aria-pressed:hover:text-on-solid',
+          'bg-transparent text-gray-11 hover:text-gray-12 aria-pressed:bg-background aria-pressed:text-theme-12 aria-pressed:shadow-xs aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-theme-8/30 group-data-[variant=solid]/toggle-group:text-gray-1/70 group-data-[variant=solid]/toggle-group:not-aria-pressed:hover:text-gray-1',
       },
       size: {
         sm: "h-7 min-w-7 gap-1.5 px-2 [&_svg:not([class*='size-'])]:size-3",
@@ -48,17 +46,11 @@ function Toggle({
   className,
   variant = 'soft',
   size = 'md',
-  theme = 'gray',
-  pressed,
   ...props
-}: TogglePrimitive.Props &
-  VariantProps<typeof toggleVariants> & {
-    theme?: Theme;
-  }) {
+}: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
   return (
     <TogglePrimitive
       data-slot="toggle"
-      data-theme={theme !== 'gray' && pressed ? theme : undefined}
       className={cn(toggleVariants({ variant, size, className }))}
       {...props}
     />

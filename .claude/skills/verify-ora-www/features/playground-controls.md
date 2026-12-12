@@ -6,7 +6,7 @@ The playground lets a user pick a component from the left sidebar, change its pr
 
 - `pg-pick` opens a component from the Components sidebar; the active link is highlighted.
 - `pg-variant` changes an enum property through a select (`Variant`) and the preview restyles.
-- `pg-theme-swatch` changes the `Theme` property through gray/accent/destructive swatches.
+- `pg-theme-swatch` changes the `Theme` property through role swatches (`gray`, `accent`, `destructive`).
 - `pg-content-string` edits text content (`Label`) and the preview text follows.
 - `pg-content-group` enables a grouped option (`Icon`) and its children (`Position`).
 - `pg-deeplink` every change is written to the URL query; reloading restores it.
@@ -27,7 +27,7 @@ Preconditions:
 
 - **Pick component.** Go to `/playground`, heading `Introduction` is visible. Click `getByRole('link', { name: 'Button', exact: true })`. URL ends `/playground/button`; `main` contains button `Button`.
 - **Variant.** In `getByRole('complementary')`, find the row with text `Variant`, click its `combobox`, choose `getByRole('option', { name: 'outline' })`. URL gains `variant=outline`; combobox text reads `outline`.
-- **Theme swatch.** Click `complementary.getByRole('radio', { name: 'accent' }).first()` (the Theming tab also has an `accent` radio). URL gains `theme=accent`; preview turns accent-coloured.
+- **Theme swatch.** Click `complementary.getByRole('radio', { name: 'accent' })`. URL gains `theme=accent`; preview turns blue.
 - **Label.** Click tab `Content`, fill `getByRole('textbox', { name: 'Label' })` with `Ship it`. Preview button is named `Ship it`; URL has `label=Ship+it`.
 - **Icon group.** Click `getByRole('button', { name: 'Icon', exact: true })`. URL gains `icon=true`; click `getByRole('button', { name: 'trailing' })`. URL gains `iconPosition=trailing`; the preview button's last child is an `svg`.
 - **Deep link.** Reload the current URL. Preview still `Ship it` with trailing icon, Variant combobox still `outline`.
@@ -35,7 +35,7 @@ Preconditions:
 
 ## Gotchas
 
-- The Theming tab panel is kept mounted, so radios named `accent`/`gray` exist twice; scope to the first or to the Controls tab panel.
+- The Theming tab panel is kept mounted, so radios named `gray` exist twice; scope to the first or to the Controls tab panel.
 - `Position` is disabled unless `Icon` is on and `Label` is non-empty (`visibleWhen`). Clearing the label disables it.
 - Two-value enums render as a ToggleGroup of buttons, not a select; `Variant` is always a select; `true`/`false` pairs render as a `switch`.
 - URL updates use `history: replace`; the back button does not step through control changes.

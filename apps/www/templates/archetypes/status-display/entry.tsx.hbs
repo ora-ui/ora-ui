@@ -25,7 +25,7 @@ export const {{camel}}Entry: EntrySchema = {
   },
   render: function {{Name}}Render({ variants, inputs }) {
     return (
-      <{{Name}} variant={variants.variant as {{variantUnion}} } theme={variants.theme as string}>
+      <{{Name}} variant={variants.variant as {{variantUnion}} } data-theme={variants.theme as string}>
         {inputs.label as string}
       </{{Name}}>
     );

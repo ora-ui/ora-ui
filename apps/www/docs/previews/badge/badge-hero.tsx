@@ -4,14 +4,14 @@ import { Badge } from '@/registry/ui/badge';
 export default function BadgeHero() {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Badge variant="solid" theme="accent">
+      <Badge variant="solid" data-theme="accent">
         New
       </Badge>
-      <Badge variant="soft" theme="destructive">
+      <Badge variant="soft" data-theme="destructive">
         <SignalIcon />
         Live
       </Badge>
-      <Badge variant="outline" theme="success">
+      <Badge variant="outline" data-theme="success">
         POST
       </Badge>
     </div>

@@ -49,7 +49,7 @@ function ButtonGroupText({
   return (
     <Comp
       className={cn(
-        "bg-active flex items-center gap-2 rounded-dynamic border border-line-ui px-3 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "bg-gray-a5 flex items-center gap-2 rounded-dynamic border border-gray-a7 px-3 text-sm font-medium shadow-xs [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ function ButtonGroupSeparator({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        'relative self-stretch bg-line-subtle [[data-variant=solid]+&]:bg-gray-950/85 [&:has(+[data-variant=solid])]:bg-gray-800 data-[orientation=vertical]:my-0! data-[orientation=vertical]:ml-px data-[orientation=vertical]:h-auto data-[orientation=horizontal]:mx-0! data-[orientation=horizontal]:mt-px data-[orientation=horizontal]:w-auto',
+        'relative self-stretch bg-gray-a6 [[data-variant=solid]+&]:bg-gray-12/85 [&:has(+[data-variant=solid])]:bg-gray-10 data-[orientation=vertical]:my-0! data-[orientation=vertical]:ml-px data-[orientation=vertical]:h-auto data-[orientation=horizontal]:mx-0! data-[orientation=horizontal]:mt-px data-[orientation=horizontal]:w-auto',
         className
       )}
       {...props}

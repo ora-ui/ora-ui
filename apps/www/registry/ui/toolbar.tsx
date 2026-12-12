@@ -19,7 +19,7 @@ function ToolbarButton({ className, ...props }: ToolbarPrimitive.Button.Props) {
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding px-3 h-9 gap-1.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding px-3 h-9 gap-1.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-gray-11 hover:text-foreground focus-visible:border-gray-8 focus-visible:ring-[3px] focus-visible:ring-gray-8/50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent px-3 h-9 gap-1.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent px-3 h-9 gap-1.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-gray-11 hover:text-foreground focus-visible:border-gray-8 focus-visible:ring-[3px] focus-visible:ring-gray-8/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function ToolbarSeparator({ className, ...props }: ToolbarPrimitive.Separator.Pr
   return (
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
-      className={cn('mx-1 h-5 w-px shrink-0 bg-border/50', className)}
+      className={cn('mx-1 h-5 w-px shrink-0 bg-gray-a7/50', className)}
       {...props}
     />
   );

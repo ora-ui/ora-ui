@@ -105,7 +105,7 @@ The preview `name` is the file name without `.tsx`.
 ### Interactive previews (select)
 
 An example that shows the options of one Appearance prop (`variant`,
-`theme`, `size`) is always a `select` example: one option per value,
+`size`) or the theme roles is always a `select` example: one option per value,
 the same content in each. Every existing page does this. Don't use it
 for standalone examples (`icon-only`, `loading`), polymorphic ones
 (`as-a-link`) or examples whose markup differs. For any other example,

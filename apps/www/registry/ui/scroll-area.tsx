@@ -13,7 +13,7 @@ function ScrollArea({ className, children, ...props }: ScrollAreaPrimitive.Root.
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full overscroll-contain focus-visible:outline-2 focus-visible:outline-focus"
+        className="size-full overscroll-contain focus-visible:outline-2 focus-visible:outline-gray-8"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -41,7 +41,7 @@ function ScrollAreaScrollbar({
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="flex-1 rounded-full bg-focus"
+        className="flex-1 rounded-full bg-gray-8"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

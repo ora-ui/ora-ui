@@ -42,10 +42,10 @@ function NumberFieldGroup({
         inputVariants({ variant: resolved }),
         'group/number-field-group flex items-stretch overflow-hidden px-0 transition-colors',
         'has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
-        'has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ring/50',
-        'has-[input[aria-invalid=true]]:border-destructive-700 has-[input[aria-invalid=true]]:outline-2 has-[input[aria-invalid=true]]:outline-destructive-700',
-        'data-invalid:border-destructive-700 data-invalid:outline-2 data-invalid:outline-destructive-700',
-        'has-[input[aria-invalid=true]:focus-visible]:outline-3 has-[input[aria-invalid=true]:focus-visible]:outline-destructive-700',
+        'has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-gray-8/50',
+        'has-[input[aria-invalid=true]]:border-destructive-9 has-[input[aria-invalid=true]]:outline-2 has-[input[aria-invalid=true]]:outline-destructive-9',
+        'data-invalid:border-destructive-9 data-invalid:outline-2 data-invalid:outline-destructive-9',
+        'has-[input[aria-invalid=true]:focus-visible]:outline-3 has-[input[aria-invalid=true]:focus-visible]:outline-destructive-9',
         className
       )}
       {...props}
@@ -58,7 +58,7 @@ function NumberFieldInput({ className, ...props }: NumberFieldPrimitive.Input.Pr
     <NumberFieldPrimitive.Input
       data-slot="number-field-input"
       className={cn(
-        'h-full min-w-0 flex-1 bg-transparent px-3 text-center text-sm text-primary tabular-nums outline-none placeholder:text-secondary disabled:cursor-not-allowed',
+        'h-full min-w-0 flex-1 bg-transparent px-3 text-center text-sm text-gray-12 tabular-nums outline-none placeholder:text-gray-11 disabled:cursor-not-allowed',
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ function NumberFieldInput({ className, ...props }: NumberFieldPrimitive.Input.Pr
 }
 
 const buttonClassName =
-  'h-full w-8 shrink-0 rounded-none border-line-ui group-has-[input:disabled]/number-field-group:disabled:opacity-100';
+  'h-full w-8 shrink-0 rounded-none border-gray-a7 group-has-[input:disabled]/number-field-group:disabled:opacity-100';
 
 function NumberFieldDecrement({
   className,
@@ -115,7 +115,7 @@ function NumberFieldScrubArea({ className, ...props }: NumberFieldPrimitive.Scru
   return (
     <NumberFieldPrimitive.ScrubArea
       data-slot="number-field-scrub-area"
-      className={cn('inline-block cursor-ew-resize text-sm font-medium text-primary', className)}
+      className={cn('inline-block cursor-ew-resize text-sm font-medium text-gray-12', className)}
       {...props}
     />
   );

@@ -7,16 +7,14 @@ import { cn } from '@/registry/lib/utils';
 import { CheckIcon, CaretRightIcon as ChevronRightIcon } from '@phosphor-icons/react';
 
 type DropdownVariant = 'soft' | 'solid';
-type DropdownTheme = 'gray' | 'accent';
 
 interface DropdownMenuContextValue {
   variant: DropdownVariant;
-  theme: DropdownTheme;
+  theme?: string;
 }
 
 const DropdownMenuContext = React.createContext<DropdownMenuContextValue>({
   variant: 'soft',
-  theme: 'gray',
 });
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
@@ -34,13 +32,13 @@ function DropdownMenuContent({
   side = 'bottom',
   sideOffset = 4,
   variant = 'soft',
-  theme = 'gray',
+  'data-theme': theme,
   className,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<MenuPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     variant?: DropdownVariant;
-    theme?: DropdownTheme;
+    'data-theme'?: string;
   }) {
   return (
     <DropdownMenuContext.Provider value={{ variant, theme }}>
@@ -55,7 +53,7 @@ function DropdownMenuContent({
           <MenuPrimitive.Popup
             data-slot="dropdown-menu-content"
             data-variant={variant}
-            data-theme={theme !== 'gray' ? theme : undefined}
+            data-theme={theme}
             className={cn(menuContentBaseStyles, className)}
             {...props}
           />
@@ -78,20 +76,32 @@ function DropdownMenuLabel({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn('px-1.5 py-1 text-xs text-secondary data-inset:pl-7', className)}
+      className={cn('px-1.5 py-1 text-xs text-theme-11 data-inset:pl-7', className)}
       {...props}
     />
   );
 }
 const menuContentBaseStyles = [
-  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-overlay p-1 text-primary shadow-md ring-1 ring-line duration-100 outline-none',
+  'z-50 max-h-(--available-height) min-w-40 max-w-96 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-panel p-1 text-theme-12 shadow-md ring-1 ring-gray-a6 duration-100 outline-none',
   'data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
   'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95',
   'data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95',
 ] as const;
 
+const itemHighlight = {
+  soft: {
+    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
+    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+  },
+  solid: {
+    default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
+    destructive:
+      'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
+  },
+} as const;
+
 const menuItemBaseStyles = [
-  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-950 outline-hidden select-none',
+  'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-gray-12 outline-hidden select-none',
   'data-inset:pl-7',
   'data-disabled:pointer-events-none data-disabled:opacity-50',
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
@@ -113,13 +123,10 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      data-theme={variant === 'destructive' ? 'destructive' : undefined}
       className={cn(
         'group/dropdown-menu-item',
         menuItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+        itemHighlight[menuVariant][variant],
         className
       )}
       {...props}
@@ -146,8 +153,8 @@ function DropdownMenuSubTrigger({
       className={cn(
         menuItemBaseStyles,
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid data-popup-open:bg-solid data-popup-open:text-on-solid data-open:bg-solid data-open:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) data-popup-open:bg-interactive-strong data-popup-open:text-(--menu-item-highlight-text) data-open:bg-interactive-strong data-open:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
         className
       )}
       {...props}
@@ -164,13 +171,13 @@ function DropdownMenuSubContent({
   sideOffset = 0,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof DropdownMenuContent>, 'variant' | 'theme'>) {
+}: Omit<React.ComponentProps<typeof DropdownMenuContent>, 'variant'>) {
   const { variant, theme } = React.useContext(DropdownMenuContext);
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
       variant={variant}
-      theme={theme}
+      data-theme={theme}
       className={cn('w-auto min-w-24', className)}
       align={align}
       alignOffset={alignOffset}
@@ -196,10 +203,10 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-950 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+        'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       checked={checked}
@@ -235,10 +242,10 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(
-        'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-950 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+        'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) py-1 pr-8 pl-1.5 text-sm text-gray-12 outline-hidden select-none data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
         menuVariant === 'solid'
-          ? 'focus:bg-solid focus:text-on-solid focus:**:text-on-solid'
-          : 'focus:bg-interactive-strong focus:text-(--menu-item-highlight-text) focus:**:text-(--menu-item-highlight-text)',
+          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
+          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
         className
       )}
       {...props}
@@ -266,7 +273,7 @@ function DropdownMenuSeparator({
     <MenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
       data-inset={inset}
-      className={cn('-mx-1 my-1 h-px bg-line data-inset:mx-0', className)}
+      className={cn('-mx-1 my-1 h-px bg-gray-a6 data-inset:mx-0', className)}
       {...props}
     />
   );
@@ -276,7 +283,7 @@ function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<'spa
     <span
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        'ml-auto pl-4 text-xs tracking-widest text-secondary group-focus/dropdown-menu-item:text-inherit',
+        'ml-auto pl-4 text-xs tracking-widest text-theme-11 group-focus/dropdown-menu-item:text-inherit',
         className
       )}
       {...props}

@@ -34,7 +34,7 @@ export function ComponentPreviewClient({
       <div className="relative flex min-h-50 items-center justify-center p-6">
         {variants.length > 1 && (
           <select
-            className="absolute top-3 right-3 cursor-pointer rounded-md border border-line bg-background px-2 py-1 text-sm text-secondary"
+            className="absolute top-3 right-3 cursor-pointer rounded-md border border-gray-a6 bg-background px-2 py-1 text-sm text-gray-11"
             value={activeValue}
             onChange={(e) => setActiveValue(e.target.value)}
           >
@@ -46,11 +46,11 @@ export function ComponentPreviewClient({
           </select>
         )}
         {activeVariant?.rendered ?? (
-          <p className="text-sm text-secondary">Preview not found: {name}</p>
+          <p className="text-sm text-gray-11">Preview not found: {name}</p>
         )}
       </div>
       {activeVariant?.highlighted && (
-        <div className="border-t border-line">
+        <div className="border-t border-gray-a6">
           <CodeCollapsibleWrapper
             lineCount={activeVariant.lineCount}
             commandBar={

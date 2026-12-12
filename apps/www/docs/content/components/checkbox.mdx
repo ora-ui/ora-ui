@@ -74,7 +74,7 @@ Two visual styles are available: `solid` fills the checkbox on check, `surface` 
 
 ### Theme
 
-Use the `theme` prop to apply a color theme. `gray` is the default; `accent` uses the brand color.
+Set `data-theme` to a role, such as `accent` or `destructive`, to recolor the checkbox. The default is `gray`. An ancestor's `data-theme` works too.
 
 <ComponentPreview name="checkbox-theme" select={['gray', 'accent']} />
 

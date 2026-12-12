@@ -7,7 +7,7 @@ import { cn } from '@/registry/lib/utils';
 
 // TODO: wrap the Base UI primitive for {{name}} if it is not Button, and fill in the variant classes
 const {{camel}}Variants = cva(
-  'group/{{name}} inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-dynamic text-sm text-ui-label font-medium select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-3 shrink-0 [&_svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-ring',
+  'group/{{name}} inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-dynamic text-sm text-theme-11 font-medium select-none bg-clip-padding disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*=\'size-\'])]:size-3 shrink-0 [&_svg]:shrink-0 focus-visible:outline-2 focus-visible:outline-theme-8',
   {
     variants: {
       variant: {
@@ -22,18 +22,13 @@ const {{camel}}Variants = cva(
   }
 );
 
-type Theme = 'gray' | 'accent' | 'destructive' | (string & {});
+type {{Name}}Props = ButtonPrimitive.Props & VariantProps<typeof {{camel}}Variants>;
 
-interface {{Name}}Props extends ButtonPrimitive.Props, VariantProps<typeof {{camel}}Variants> {
-  theme?: Theme;
-}
-
-function {{Name}}({ className, variant = '{{defaultVariant}}', theme = 'gray', ...props }: {{Name}}Props) {
+function {{Name}}({ className, variant = '{{defaultVariant}}', ...props }: {{Name}}Props) {
   return (
     <ButtonPrimitive
       data-slot="{{name}}"
       data-variant={variant}
-      data-theme={theme !== 'gray' ? theme : undefined}
       className={cn({{camel}}Variants({ variant, className }))}
       {...props}
     />

@@ -23,7 +23,7 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": ["@base-ui/react", "@heroicons/react"],
+      "dependencies": ["@base-ui/react", "@heroicons/react", "class-variance-authority"],
       "registryDependencies": ["utils"]
     },
     {
@@ -37,6 +37,18 @@
       ],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["input", "input-group", "utils"]
     },
     {
       "name": "avatar-group",
@@ -74,6 +86,17 @@
       "registryDependencies": ["utils"]
     },
     {
+      "name": "box",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/box.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
       "name": "button-group",
       "type": "registry:ui",
       "files": [
@@ -95,6 +118,18 @@
         }
       ],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "center",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/center.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["utils"]
     },
     {
@@ -120,6 +155,42 @@
       ],
       "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
       "registryDependencies": ["checkbox-group", "utils"]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@heroicons/react", "class-variance-authority"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["input", "input-group", "utils"]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
+      "registryDependencies": ["utils"]
     },
     {
       "name": "dialog",
@@ -158,11 +229,35 @@
       "registryDependencies": ["utils"]
     },
     {
+      "name": "flex",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/flex.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "files": [
         {
           "path": "registry/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/grid.tsx",
           "type": "registry:ui"
         }
       ],
@@ -229,6 +324,66 @@
       "registryDependencies": ["utils"]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@heroicons/react"],
+      "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
+      "registryDependencies": ["button", "input", "utils"]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
+      "registryDependencies": ["button", "utils"]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "files": [
@@ -238,6 +393,30 @@
         }
       ],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
       "registryDependencies": ["utils"]
     },
     {

@@ -34,7 +34,7 @@ export function ToggleGroupRender({ variants, behavior, inputs }: EntryState) {
     | 'ghost'
     | 'solid'
     | 'on-solid';
-  const theme = variants.theme as 'gray' | 'accent';
+  const theme = variants.theme as string;
   const orientation = (variants.orientation as 'horizontal' | 'vertical') ?? 'horizontal';
   const density = (variants.density as 'none' | 'compact' | 'comfortable') ?? 'comfortable';
   const attached = behavior.attached === 'true';
@@ -46,11 +46,11 @@ export function ToggleGroupRender({ variants, behavior, inputs }: EntryState) {
   const showLabel = layout !== 'icon';
 
   const [value, setValue] = useState<string[]>(['move']);
-  const themeFor = (v: string) => (theme !== 'gray' && value.includes(v) ? theme : undefined);
 
   return (
     <ToggleGroup
       variant={variant}
+      data-theme={theme}
       itemVariant={itemVariant}
       orientation={orientation}
       density={density}
@@ -60,12 +60,7 @@ export function ToggleGroupRender({ variants, behavior, inputs }: EntryState) {
       onValueChange={setValue}
     >
       {TOOLS.map(({ value: v, label, Icon }) => (
-        <ToggleGroupItem
-          key={v}
-          value={v}
-          aria-label={showLabel ? undefined : label}
-          data-theme={themeFor(v)}
-        >
+        <ToggleGroupItem key={v} value={v} aria-label={showLabel ? undefined : label}>
           {showIcon && <ToolIcon Icon={Icon} fillOnPressed={ghost} />}
           {showLabel && label}
         </ToggleGroupItem>

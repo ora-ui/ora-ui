@@ -34,7 +34,7 @@ export function SpecimenNav({ groups }: { groups: NavGroup[] }) {
         <div key={group.title} className="flex flex-col gap-px">
           <div
             id={`nav-${group.title}`}
-            className="px-2 py-1 text-[12px] leading-5 font-medium text-muted"
+            className="px-2 py-1 text-[12px] leading-5 font-medium text-gray-11"
           >
             {group.title}
           </div>
@@ -45,8 +45,8 @@ export function SpecimenNav({ groups }: { groups: NavGroup[] }) {
                   href={`#${name}`}
                   aria-current={active === name ? 'true' : undefined}
                   className={cn(
-                    'block rounded-md px-2 py-1 text-[14px] leading-5 font-medium text-secondary transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-                    active === name && 'bg-interactive text-primary'
+                    'block rounded-md px-2 py-1 text-[14px] leading-5 font-medium text-gray-11 transition-colors duration-150 ease-out hover:text-gray-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-8',
+                    active === name && 'bg-gray-a4 text-gray-12'
                   )}
                 >
                   {title}

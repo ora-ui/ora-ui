@@ -24,7 +24,7 @@ export default async ({ page, step, shot, aria, check, expect }) => {
   });
 
   await step('Controls > Theme: gray -> accent swatch', async () => {
-    await controls.getByRole('radio', { name: 'accent' }).first().click();
+    await controls.getByRole('radio', { name: 'accent' }).click();
     await expect(page).toHaveURL(/[?&]theme=accent/);
     await shot('outline-accent');
   });

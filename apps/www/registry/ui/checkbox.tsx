@@ -8,8 +8,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 import { CheckboxGroupContext } from './checkbox-group';
 
-type CheckboxTheme = 'gray' | 'accent';
-
 /**
  * Slots: checkbox, checkbox-indicator
  */
@@ -19,18 +17,12 @@ const checkboxVariants = cva(
     variants: {
       variant: {
         solid:
-          'border-gray-a500 bg-gray-a100 text-ui-label data-checked:border-none data-checked:bg-fill data-checked:text-on-fill',
-        surface:
-          'border-gray-a500 bg-gray-a100 text-ui-label data-checked:text-secondary data-checked:data-[theme=gray]:text-primary data-indeterminate:text-secondary data-indeterminate:data-[theme="gray]:text-primary',
-      },
-      theme: {
-        gray: '',
-        accent: '',
+          'border-gray-a7 bg-gray-a3 text-theme-11 data-checked:border-none data-checked:bg-theme-9 data-checked:text-theme-contrast',
+        surface: 'border-gray-a7 bg-gray-a3 text-theme-11',
       },
     },
     defaultVariants: {
       variant: 'solid',
-      theme: 'gray',
     },
   }
 );
@@ -38,7 +30,6 @@ const checkboxVariants = cva(
 function Checkbox({
   className,
   variant,
-  theme,
   indeterminate,
   ...props
 }: Omit<CheckboxPrimitive.Root.Props, 'color'> &
@@ -47,20 +38,18 @@ function Checkbox({
   }) {
   const ctx = React.useContext(CheckboxGroupContext);
   const resolvedVariant = variant ?? ctx.variant ?? 'solid';
-  const resolvedTheme = (theme ?? ctx.theme ?? 'gray') as CheckboxTheme;
 
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       data-variant={resolvedVariant}
-      data-theme={resolvedTheme !== 'gray' ? resolvedTheme : undefined}
       indeterminate={indeterminate}
       className={cn(
-        checkboxVariants({ variant: resolvedVariant, theme: resolvedTheme }),
+        checkboxVariants({ variant: resolvedVariant }),
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
-        'focus-visible:outline-2 data-[variant=solid]:focus-visible:outline-offset-2 focus-visible:outline-focus',
+        'focus-visible:outline-2 data-[variant=solid]:focus-visible:outline-offset-2 focus-visible:outline-gray-8',
         resolvedVariant === 'solid' &&
-          'data-checked:focus-visible:outline-focus-fill data-indeterminate:focus-visible:outline-focus-fill',
+          'data-checked:focus-visible:outline-theme-8 data-indeterminate:focus-visible:outline-theme-8',
         className
       )}
       {...props}
@@ -76,4 +65,3 @@ function Checkbox({
 }
 
 export { Checkbox, checkboxVariants };
-export type { CheckboxTheme };

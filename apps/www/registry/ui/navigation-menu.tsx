@@ -45,7 +45,7 @@ function NavigationMenuIcon({ className, children, ...props }: NavigationMenuPri
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-icon"
       className={cn(
-        'flex shrink-0 text-secondary motion-safe:transition-transform motion-safe:duration-200 group-data-popup-open/navigation-menu-trigger:rotate-180',
+        'flex shrink-0 text-gray-11 motion-safe:transition-transform motion-safe:duration-200 group-data-popup-open/navigation-menu-trigger:rotate-180',
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ function NavigationMenuTrigger({
       className={cn(
         'group/navigation-menu-trigger',
         buttonVariants({ variant: 'ghost' }),
-        'data-popup-open:bg-interactive',
+        'data-popup-open:bg-gray-a4',
         className
       )}
       {...props}
@@ -105,8 +105,8 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        'flex flex-col gap-0.5 rounded-sm px-3 py-1.5 text-sm text-primary outline-hidden hover:bg-interactive focus-visible:outline-2 focus-visible:outline-ring data-active:bg-interactive-subtle data-active:font-medium',
-        'in-data-[slot=navigation-menu-list]:h-7.5 in-data-[slot=navigation-menu-list]:justify-center in-data-[slot=navigation-menu-list]:rounded-dynamic in-data-[slot=navigation-menu-list]:py-0 in-data-[slot=navigation-menu-list]:text-ui-label in-data-[slot=navigation-menu-list]:font-medium',
+        'flex flex-col gap-0.5 rounded-sm px-3 py-1.5 text-sm text-gray-12 outline-hidden hover:bg-gray-a4 focus-visible:outline-2 focus-visible:outline-gray-8 data-active:bg-gray-a3 data-active:font-medium',
+        'in-data-[slot=navigation-menu-list]:h-7.5 in-data-[slot=navigation-menu-list]:justify-center in-data-[slot=navigation-menu-list]:rounded-dynamic in-data-[slot=navigation-menu-list]:py-0 in-data-[slot=navigation-menu-list]:text-gray-12 in-data-[slot=navigation-menu-list]:font-medium',
         className
       )}
       {...props}
@@ -135,7 +135,7 @@ function NavigationMenuViewport({
         <NavigationMenuPrimitive.Popup
           data-slot="navigation-menu-viewport"
           className={cn(
-            'relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-md bg-overlay text-sm text-primary shadow-md ring-1 ring-line outline-none',
+            'relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-md bg-panel text-sm text-gray-12 shadow-md ring-1 ring-gray-a6 outline-none',
             'motion-safe:transition-[opacity,scale,width,height] motion-safe:duration-300 motion-safe:ease-out',
             'data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
             className

@@ -4,11 +4,13 @@ import ts from 'typescript';
 
 type RuleId =
   | 'data-slot'
-  | 'theme-formula'
-  | 'theme-open'
   | 'docs-page'
   | 'playground-entry'
-  | 'install-file';
+  | 'install-file'
+  | 'old-colour'
+  | 'hue-name'
+  | 'renamable-role'
+  | 'faint-text';
 
 interface Violation {
   component: string;
@@ -22,13 +24,14 @@ interface Component {
 }
 
 interface Rule {
-  section: string;
+  see: string;
   find: (component: Component, wwwRoot: string) => Violation[];
   problem: (v: Violation) => string;
   fix: (v: Violation) => string;
 }
 
 const ARCHETYPES = 'docs/patterns/archetypes.md';
+const STEP_JOBS = 'docs/adr/0014-twelve-step-scales.md#each-step-has-a-job';
 const BASELINE_FILE = 'scripts/conventions-baseline.json';
 
 export const violationKey = (v: Violation) =>
@@ -44,33 +47,10 @@ function nameText(name: ts.Node): string | undefined {
   if (ts.isJsxNamespacedName(name)) return `${name.namespace.text}:${name.name.text}`;
 }
 
-function topLevelName(node: ts.Node): string | undefined {
-  let n = node;
-  while (n.parent && !ts.isSourceFile(n.parent)) n = n.parent;
-  if (ts.isFunctionDeclaration(n) && n.name) return n.name.text;
-  if (ts.isVariableStatement(n)) {
-    const [d] = n.declarationList.declarations;
-    if (ts.isIdentifier(d.name)) return d.name.text;
-  }
-}
-
 function countKeys(keys: string[]): Map<string, number> {
   const counts = new Map<string, number>();
   for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
   return counts;
-}
-
-/* An attribute set either as JSX (`data-theme={x}`) or as a props object key (`'data-theme': x`). */
-function attributeValues(source: ts.SourceFile, attr: string): ts.Node[] {
-  const values: ts.Node[] = [];
-  walk(source, (n) => {
-    if (ts.isJsxAttribute(n) && nameText(n.name) === attr && n.initializer) {
-      values.push(ts.isJsxExpression(n.initializer) ? n.initializer.expression! : n.initializer);
-    } else if (ts.isPropertyAssignment(n) && nameText(n.name) === attr) {
-      values.push(n.initializer);
-    }
-  });
-  return values;
 }
 
 function exportedComponents(source: ts.SourceFile): Map<string, ts.Node> {
@@ -107,73 +87,6 @@ function exportedComponents(source: ts.SourceFile): Map<string, ts.Node> {
   return components;
 }
 
-function isNotGray(node: ts.Expression, theme: string): boolean {
-  return (
-    ts.isBinaryExpression(node) &&
-    node.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsEqualsToken &&
-    ts.isIdentifier(node.left) &&
-    node.left.text === theme &&
-    ts.isStringLiteral(node.right) &&
-    node.right.text === 'gray'
-  );
-}
-
-/* `theme !== 'gray' ? theme : undefined`, or the active-state form `theme !== 'gray' && active ? theme : undefined`. */
-function isThemeFormula(node: ts.Node): boolean {
-  while (ts.isParenthesizedExpression(node)) node = node.expression;
-  if (!ts.isConditionalExpression(node)) return false;
-  const { condition, whenTrue, whenFalse } = node;
-  if (!ts.isIdentifier(whenTrue) || !ts.isIdentifier(whenFalse) || whenFalse.text !== 'undefined')
-    return false;
-  const theme = whenTrue.text;
-  if (isNotGray(condition, theme)) return true;
-  return (
-    ts.isBinaryExpression(condition) &&
-    condition.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
-    isNotGray(condition.left, theme)
-  );
-}
-
-function isOpenStringType(
-  type: ts.TypeNode,
-  aliases: Map<string, ts.TypeNode>,
-  seen = new Set<string>()
-): boolean {
-  if (ts.isParenthesizedTypeNode(type)) return isOpenStringType(type.type, aliases, seen);
-  if (ts.isTypeReferenceNode(type) && ts.isIdentifier(type.typeName)) {
-    const name = type.typeName.text;
-    const alias = aliases.get(name);
-    if (!alias || seen.has(name)) return false;
-    return isOpenStringType(alias, aliases, new Set(seen).add(name));
-  }
-  if (ts.isUnionTypeNode(type)) return type.types.some((t) => isOpenStringType(t, aliases, seen));
-  return (
-    ts.isIntersectionTypeNode(type) &&
-    type.types.some((t) => t.kind === ts.SyntaxKind.StringKeyword) &&
-    type.types.some((t) => ts.isTypeLiteralNode(t) && t.members.length === 0)
-  );
-}
-
-function themeIsClosed(source: ts.SourceFile): boolean {
-  const aliases = new Map<string, ts.TypeNode>();
-  const themeProps: ts.PropertySignature[] = [];
-  let cvaTheme = false;
-  walk(source, (n) => {
-    if (ts.isTypeAliasDeclaration(n)) aliases.set(n.name.text, n.type);
-    if (ts.isPropertySignature(n) && nameText(n.name) === 'theme') themeProps.push(n);
-    if (
-      ts.isPropertyAssignment(n) &&
-      nameText(n.name) === 'variants' &&
-      ts.isObjectLiteralExpression(n.initializer) &&
-      n.initializer.properties.some((p) => p.name && nameText(p.name) === 'theme')
-    ) {
-      cvaTheme = true;
-    }
-  });
-  if (themeProps.length === 0) return cvaTheme;
-  return themeProps.some((p) => !p.type || !isOpenStringType(p.type, aliases));
-}
-
 function fileRule(
   relPath: (slug: string) => string,
   what: string,
@@ -181,7 +94,7 @@ function fileRule(
   rule: RuleId
 ): Rule {
   return {
-    section: 'docs-page-playground-entry-and-install-file',
+    see: `${ARCHETYPES}#docs-page-playground-entry-and-install-file`,
     find: ({ slug }, wwwRoot) =>
       fs.existsSync(path.join(wwwRoot, relPath(slug))) ? [] : [{ component: slug, rule }],
     problem: () => `no ${what}`,
@@ -189,9 +102,97 @@ function fileRule(
   };
 }
 
+const ROLE_SCALES = 'gray|accent|success|warning|destructive|theme';
+
+const OLD_ROLES = new Set([
+  'active',
+  'border',
+  'border-strong',
+  'border-subtle',
+  'disabled',
+  'fill',
+  'focus',
+  'focus-fill',
+  'hover',
+  'interactive',
+  'interactive-strong',
+  'interactive-subtle',
+  'line',
+  'line-subtle',
+  'line-ui',
+  'muted',
+  'on-fill',
+  'on-solid',
+  'overlay',
+  'primary',
+  'ring',
+  'secondary',
+  'separator',
+  'solid',
+  'solid-interactive',
+  'subtle',
+  'surface-1',
+  'surface-2',
+  'ui',
+  'ui-label',
+  'ui-subtle',
+]);
+
+const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
+const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
+const HUE =
+  /^(scale-)?(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
+const RENAMABLE_ROLE = /^(accent|success|warning)-/;
+const COLOUR_UTILITY =
+  /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;
+const LINE_STYLE_UTILITIES = new Set(['border', 'outline', 'decoration', 'divide']);
+
+interface ColourClass {
+  utility: string;
+  colour: string;
+  token: string;
+}
+
+function colourClasses(source: ts.SourceFile): ColourClass[] {
+  const classes: ColourClass[] = [];
+  walk(source, (n) => {
+    if (!ts.isStringLiteralLike(n) && !ts.isTemplateLiteralToken(n)) return;
+    for (const raw of n.text.split(/\s+/)) {
+      const token = raw
+        .split(':')
+        .pop()!
+        .replace(/^[!-]+|!$/g, '')
+        .replace(/\/[\w.[\]]+$/, '');
+      const match = COLOUR_UTILITY.exec(token);
+      if (!match) continue;
+      const [, utility, value] = match;
+      const colour = value.replace(/^\(--(?:color-)?(.+)\)$/, '$1');
+      classes.push({ utility: utility.replace(/-[xytrblse]$/, ''), colour, token });
+    }
+  });
+  return classes;
+}
+
+function colourRule(
+  rule: RuleId,
+  matches: (c: ColourClass) => boolean,
+  problem: (part: string) => string,
+  fix: string
+): Rule {
+  return {
+    see: STEP_JOBS,
+    find: ({ slug, source }) =>
+      colourClasses(source)
+        .filter(matches)
+        .map((c) => ({ component: slug, rule, part: c.token })),
+    problem: (v) => problem(v.part!),
+    fix: () => fix,
+  };
+}
+
 const RULES: Record<RuleId, Rule> = {
   'data-slot': {
-    section: 'data-attributes',
+    see: `${ARCHETYPES}#data-attributes`,
     find: ({ slug, source }) =>
       [...exportedComponents(source)]
         .filter(([, fn]) => {
@@ -217,28 +218,6 @@ const RULES: Record<RuleId, Rule> = {
     fix: (v) =>
       `set data-slot="${v.component}" (root) or "${v.component}-<part>" on the element ${v.part} renders`,
   },
-  'theme-formula': {
-    section: 'theme',
-    find: ({ slug, source }) =>
-      attributeValues(source, 'data-theme')
-        .filter((value) => !isThemeFormula(value))
-        .map((value) => ({
-          component: slug,
-          rule: 'theme-formula',
-          part: topLevelName(value),
-        })),
-    problem: (v) => `${v.part} sets data-theme without the documented formula`,
-    fix: () =>
-      "use data-theme={theme !== 'gray' ? theme : undefined}, or {theme !== 'gray' && <active> ? theme : undefined} for the active-state variant",
-  },
-  'theme-open': {
-    section: 'theme',
-    find: ({ slug, source }) =>
-      themeIsClosed(source) ? [{ component: slug, rule: 'theme-open' }] : [],
-    problem: () => 'the theme prop rejects custom strings',
-    fix: () =>
-      "type it as a local alias such as `type Theme = 'gray' | 'accent' | (string & {})` and use it for every theme prop and context field",
-  },
   'docs-page': fileRule(
     (slug) => `docs/content/components/${slug}.mdx`,
     'docs page',
@@ -258,6 +237,32 @@ const RULES: Record<RuleId, Rule> = {
     'published install file',
     () => '`pnpm --filter www build:registry` writes it',
     'install-file'
+  ),
+  'old-colour': colourRule(
+    'old-colour',
+    ({ utility, colour }) =>
+      OLD_STEP.test(colour) ||
+      (OLD_ROLES.has(colour) && !(colour === 'solid' && LINE_STYLE_UTILITIES.has(utility))),
+    (part) => `${part} uses a colour name from before the twelve-step scales`,
+    'use a role scale step, such as bg-theme-9, text-gray-11 or border-gray-a7'
+  ),
+  'hue-name': colourRule(
+    'hue-name',
+    ({ colour }) => HUE.test(colour),
+    (part) => `${part} names a hue`,
+    'use theme, which data-theme points at a role, or gray or destructive'
+  ),
+  'renamable-role': colourRule(
+    'renamable-role',
+    ({ colour }) => RENAMABLE_ROLE.test(colour),
+    (part) => `${part} reads a role that a project can rename`,
+    'use theme and let data-theme choose the role. Components read only theme, gray and destructive by name'
+  ),
+  'faint-text': colourRule(
+    'faint-text',
+    ({ utility, colour }) => utility === 'text' && FAINT_STEP.test(colour),
+    (part) => `${part} sets text in steps 2 to 5, which are backgrounds`,
+    'use step 11 or 12 for text'
   ),
 };
 
@@ -311,7 +316,7 @@ export function formatViolation(v: Violation): string {
   return [
     `${v.component}: ${rule.problem(v)} [${violationKey(v)}]`,
     `  fix: ${rule.fix(v)}`,
-    `  see: ${ARCHETYPES}#${rule.section}`,
+    `  see: ${rule.see}`,
   ].join('\n');
 }
 

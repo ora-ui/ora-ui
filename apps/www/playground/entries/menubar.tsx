@@ -70,7 +70,7 @@ export const menubarEntry: EntrySchema = {
       <Menubar
         key={`${behavior.modal}-${behavior.loopFocus}-${variants.orientation}`}
         variant={variants.variant as 'soft' | 'solid'}
-        theme={variants.theme as string}
+        data-theme={variants.theme as string}
         orientation={vertical ? 'vertical' : 'horizontal'}
         modal={behavior.modal === 'true'}
         loopFocus={behavior.loopFocus === 'true'}

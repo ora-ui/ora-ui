@@ -27,7 +27,7 @@ export default function CheckboxIndeterminate() {
         />
         <span className="text-sm text-foreground">All notifications</span>
       </label>
-      <div className="ml-6 flex flex-col gap-2 border-l border-line-subtle pl-4">
+      <div className="ml-6 flex flex-col gap-2 border-l border-gray-a6 pl-4">
         {OPTIONS.map((option) => (
           <label key={option.value} className="flex items-center gap-2">
             <Checkbox value={option.value} />

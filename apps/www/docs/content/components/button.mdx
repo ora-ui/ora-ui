@@ -68,7 +68,7 @@ The `variant` prop controls the visual style of the button.
 
 ### Theme
 
-The `theme` prop applies a color scheme across all variants.
+Set `data-theme` to a role, such as `accent` or `destructive`, to recolor every variant. The default is `gray`. An ancestor's `data-theme` works too.
 
 <ComponentPreview name="button-theme" select={['gray', 'accent', 'destructive']} />
 
@@ -100,7 +100,6 @@ Use `size="icon"` for icon-only buttons.
 | Prop        | Type                                                     | Default   |
 | ----------- | -------------------------------------------------------- | --------- |
 | `variant`   | `"solid" \| "outline" \| "surface" \| "soft" \| "ghost"` | `"solid"` |
-| `theme`     | `"gray" \| "accent" \| "destructive"`                    | `"gray"`  |
 | `className` | `string`                                                 | —         |
 
 All other props are forwarded to the underlying [Base UI Button](https://base-ui.com/components/button) primitive.

@@ -4,9 +4,9 @@ export default function CenterRender() {
   return (
     <Center
       render={<section aria-label="Empty state" />}
-      className="size-40 rounded-md border border-separator"
+      className="size-40 rounded-md border border-gray-a6"
     >
-      <p className="rounded-sm bg-ui px-4 py-3 text-sm">Nothing here yet</p>
+      <p className="rounded-sm bg-gray-a3 px-4 py-3 text-sm">Nothing here yet</p>
     </Center>
   );
 }

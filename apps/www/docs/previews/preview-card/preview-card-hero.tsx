@@ -14,7 +14,7 @@ export default function PreviewCardHero() {
         <img src="/ora-ui_logo.png" alt="" className="h-24 w-full rounded-sm object-contain" />
         <div className="flex flex-col gap-1">
           <p className="font-medium">Ora UI</p>
-          <p className="text-secondary">
+          <p className="text-gray-11">
             Styled primitives and composable patterns for building accessible interfaces.
           </p>
         </div>

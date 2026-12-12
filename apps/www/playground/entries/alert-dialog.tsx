@@ -77,9 +77,7 @@ export const alertDialogEntry: EntrySchema = {
             {media && (
               <AlertDialogMedia
                 className={
-                  mediaTheme === 'destructive'
-                    ? 'bg-destructive-a100 text-destructive-700'
-                    : undefined
+                  mediaTheme === 'destructive' ? 'bg-destructive-a3 text-destructive-9' : undefined
                 }
               >
                 <ExclamationMarkIcon />
@@ -90,7 +88,7 @@ export const alertDialogEntry: EntrySchema = {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
-            <AlertDialogAction variant="solid" theme="destructive">
+            <AlertDialogAction variant="solid" data-theme="destructive">
               {actionLabel}
             </AlertDialogAction>
           </AlertDialogFooter>

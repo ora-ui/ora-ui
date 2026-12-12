@@ -32,7 +32,7 @@ export default function AlertDialogWithIcon() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="solid" theme="destructive">
+          <AlertDialogAction variant="solid" data-theme="destructive">
             Delete Account
           </AlertDialogAction>
         </AlertDialogFooter>

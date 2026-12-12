@@ -51,7 +51,7 @@ export const buttonEntry: EntrySchema = {
     return (
       <Button
         variant={variants.variant as 'solid' | 'outline' | 'surface' | 'soft' | 'ghost'}
-        theme={variants.theme as 'gray' | 'accent' | 'destructive'}
+        data-theme={variants.theme as string}
       >
         {icon && iconPosition === 'leading' && <LogoMark />}
         {label}

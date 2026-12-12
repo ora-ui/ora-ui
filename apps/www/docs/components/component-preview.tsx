@@ -50,7 +50,7 @@ export async function ComponentPreview({ name, select }: ComponentPreviewProps) 
   );
 
   return (
-    <div className="mt-3 mb-7 rounded-lg border border-line">
+    <div className="mt-3 mb-7 rounded-lg border border-gray-a6">
       <ComponentPreviewClient name={name} variants={variants} />
     </div>
   );

@@ -15,7 +15,7 @@ export default function PreviewCardDelay() {
       </PreviewCardTrigger>
       <PreviewCardContent className="flex flex-col gap-1">
         <p className="font-medium">Ora UI</p>
-        <p className="text-secondary">Opens after 200ms and stays for a second after you leave.</p>
+        <p className="text-gray-11">Opens after 200ms and stays for a second after you leave.</p>
       </PreviewCardContent>
     </PreviewCard>
   );

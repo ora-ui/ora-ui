@@ -25,26 +25,22 @@ const {{camel}}Variants = cva(
 );
 
 type Variant = {{variantUnion}};
-type Theme = 'gray' | 'accent' | (string & {});
 
 interface {{Name}}ContextValue {
   variant: Variant;
-  theme: Theme;
 }
 
 const {{Name}}Context = React.createContext<{{Name}}ContextValue>({
   variant: '{{defaultVariant}}',
-  theme: 'gray',
 });
 
 function {{Name}}({
   className,
   variant = '{{defaultVariant}}',
-  theme = 'gray',
   children,
   ...props
-}: ToggleGroupPrimitive.Props & VariantProps<typeof {{camel}}Variants> & { theme?: Theme }) {
-  const context = { variant: variant ?? '{{defaultVariant}}', theme };
+}: ToggleGroupPrimitive.Props & VariantProps<typeof {{camel}}Variants>) {
+  const context = { variant: variant ?? '{{defaultVariant}}' };
   return (
     <ToggleGroupPrimitive
       data-slot="{{name}}"
@@ -60,22 +56,19 @@ function {{Name}}({
 function {{Name}}Item({
   className,
   variant,
-  theme,
   ...props
-}: TogglePrimitive.Props & { variant?: Variant; theme?: Theme }) {
+}: TogglePrimitive.Props & { variant?: Variant }) {
   const context = React.useContext({{Name}}Context);
   const resolvedVariant = variant ?? context.variant;
-  const resolvedTheme = theme ?? context.theme;
 
   return (
     <TogglePrimitive
       data-slot="{{name}}-item"
       data-variant={resolvedVariant}
-      data-theme={resolvedTheme !== 'gray' ? resolvedTheme : undefined}
       className={cn(
         'inline-flex h-7 shrink-0 items-center justify-center gap-1.5 rounded-(--item-radius) px-2 text-sm font-medium select-none',
         'disabled:pointer-events-none disabled:opacity-50',
-        'focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ring',
+        'focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-theme-8',
         className
       )}
       {...props}

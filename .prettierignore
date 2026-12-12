@@ -12,3 +12,5 @@ build
 apps/www/docs/previews/registry.generated.ts
 apps/www/registry/lib/sources.generated.ts
 apps/www/registry.json
+apps/www/registry/theme/scales.css
+apps/www/scripts/scales/radix-scales.mjs

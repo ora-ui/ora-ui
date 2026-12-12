@@ -5,7 +5,7 @@ export function SwitchGray() {
 }
 
 export function SwitchAccent() {
-  return <Switch theme="accent" defaultChecked />;
+  return <Switch data-theme="accent" defaultChecked />;
 }
 
 export default SwitchGray;

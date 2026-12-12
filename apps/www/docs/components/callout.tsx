@@ -23,21 +23,19 @@ function Callout({
   children,
   ...props
 }: CalloutProps) {
-  const theme = themeMap[variant];
-
   return (
     <div
-      data-theme={theme}
-      className={cn('my-6 rounded-lg border border-line-ui bg-ui px-4 py-3.5', className)}
+      data-theme={themeMap[variant]}
+      className={cn('my-6 rounded-lg border border-theme-a7 bg-theme-a3 px-4 py-3.5', className)}
       {...props}
     >
       {(icon || title) && (
-        <div className="mb-2 flex items-center gap-2 font-medium text-primary">
+        <div className="mb-2 flex items-center gap-2 font-medium text-theme-12">
           {icon}
           {title && <span>{title}</span>}
         </div>
       )}
-      <div className="text-sm leading-relaxed text-secondary">{children}</div>
+      <div className="text-sm leading-relaxed text-theme-11">{children}</div>
     </div>
   );
 }

@@ -48,7 +48,7 @@ export default function FormProduct() {
         {NOTIFICATION_OPTIONS.map(({ value, label }) => (
           <label
             key={value}
-            className="flex cursor-pointer items-center gap-2 text-sm text-primary"
+            className="flex cursor-pointer items-center gap-2 text-sm text-gray-12"
           >
             <Checkbox name={value} />
             {label}
@@ -61,7 +61,7 @@ export default function FormProduct() {
           {FREQUENCY_OPTIONS.map(({ value, label }) => (
             <label
               key={value}
-              className="flex cursor-pointer items-center gap-2 text-sm text-primary"
+              className="flex cursor-pointer items-center gap-2 text-sm text-gray-12"
             >
               <RadioGroupItem value={value} />
               {label}

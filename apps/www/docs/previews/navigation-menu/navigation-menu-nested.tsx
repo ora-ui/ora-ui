@@ -27,13 +27,13 @@ export default function NavigationMenuNested() {
             <div className="grid w-80 gap-3">
               {SECTIONS.map((section) => (
                 <div key={section.heading} className="grid gap-1">
-                  <p className="px-3 text-xs text-secondary">{section.heading}</p>
+                  <p className="px-3 text-xs text-gray-11">{section.heading}</p>
                   <ul className="grid gap-0.5">
                     {section.links.map((link) => (
                       <li key={link}>
                         <NavigationMenuLink href="#">{link}</NavigationMenuLink>
                         {link === 'Theming' && (
-                          <ul className="mt-0.5 ml-3 grid gap-0.5 border-l border-line pl-1">
+                          <ul className="mt-0.5 ml-3 grid gap-0.5 border-l border-gray-a6 pl-1">
                             {THEMING_LINKS.map((child) => (
                               <li key={child}>
                                 <NavigationMenuLink href="#">{child}</NavigationMenuLink>

@@ -4,13 +4,13 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 
 const textareaVariants = cva(
-  'w-full min-h-16 rounded-md px-3 py-3 text-base text-primary transition-colors outline-none placeholder:text-muted focus-visible:ring-[3px] focus-visible:ring-focus/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-700 aria-invalid:ring-[3px] aria-invalid:ring-destructive-a300 md:text-sm',
+  'w-full min-h-16 rounded-md px-3 py-3 text-base text-gray-12 transition-colors outline-none placeholder:text-gray-11 focus-visible:ring-[3px] focus-visible:ring-gray-8/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive-9 aria-invalid:ring-[3px] aria-invalid:ring-destructive-a5 md:text-sm',
   {
     variants: {
       variant: {
-        surface: 'border border-line-ui bg-ui/50 focus-visible:border-focus',
-        outline: 'border border-line-ui shadow-2xs focus-visible:border-focus',
-        soft: 'bg-ui focus-visible:ring-focus',
+        surface: 'border border-gray-a7 bg-gray-a3/50 focus-visible:border-gray-8',
+        outline: 'border border-gray-a7 shadow-2xs focus-visible:border-gray-8',
+        soft: 'bg-gray-a3 focus-visible:ring-gray-8',
       },
       autoResize: {
         true: 'field-sizing-content resize-none',

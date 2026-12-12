@@ -12,7 +12,7 @@ export default function RadioGroupHero() {
   return (
     <RadioGroup defaultValue="daily" className="w-64">
       {OPTIONS.map(({ value, label }) => (
-        <label key={value} className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+        <label key={value} className="flex cursor-pointer items-center gap-2 text-sm text-gray-12">
           <RadioGroupItem value={value} />
           {label}
         </label>

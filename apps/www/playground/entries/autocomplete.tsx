@@ -96,7 +96,7 @@ export const autocompleteEntry: EntrySchema = {
           {showClear && <AutocompleteClear />}
           {showTrigger && <AutocompleteTrigger />}
         </AutocompleteInputGroup>
-        <AutocompleteContent variant={variant} theme={theme} density={density}>
+        <AutocompleteContent variant={variant} data-theme={theme} density={density}>
           <AutocompleteEmpty>No suggestions found.</AutocompleteEmpty>
           <AutocompleteList>
             {(item: string) => (

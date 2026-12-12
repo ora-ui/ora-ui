@@ -126,7 +126,7 @@ export const comboboxEntry: EntrySchema = {
           )}
           {controls}
         </ComboboxInputGroup>
-        <ComboboxContent variant={variant} theme={theme} density={density}>
+        <ComboboxContent variant={variant} data-theme={theme} density={density}>
           <ComboboxEmpty>No fruits found.</ComboboxEmpty>
           <ComboboxList>
             {(item: string) => (

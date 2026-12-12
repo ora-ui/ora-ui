@@ -12,6 +12,7 @@ export interface Section {
   title: string;
   source: string;
   specimens: Specimen[];
+  contrast: boolean;
 }
 
 export interface ComponentSheet {
@@ -53,6 +54,7 @@ export function toSheets(registry: Record<string, PreviewEntry>): ComponentSheet
         slug: entry.slug,
         title: sentenceCase(suffixOf(entry)),
         source: entry.source,
+        contrast: suffixOf(entry) === 'theme',
         specimens: entry.exports.map((e) => ({
           name: e.name,
           label: e.label,

@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 
 // TODO: wrap the Base UI primitive for {{name}} if it is not Accordion, and fill in the variant classes
-const {{camel}}Variants = cva('group/{{name}}-item border-b border-border-subtle', {
+const {{camel}}Variants = cva('group/{{name}}-item border-b border-gray-a6', {
   variants: {
     variant: {
 {{#each variants}}
@@ -51,13 +51,13 @@ function {{Name}}Trigger({ className, children, ...props }: AccordionPrimitive.T
       <AccordionPrimitive.Trigger
         data-slot="{{name}}-trigger"
         className={cn(
-          'group relative flex w-full items-center justify-between gap-2 px-3 py-2 text-left font-normal focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-ring',
+          'group relative flex w-full items-center justify-between gap-2 px-3 py-2 text-left font-normal focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-gray-8',
           className
         )}
         {...props}
       >
         {children}
-        <ChevronDownIcon className="size-4 shrink-0 text-secondary motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:rotate-180" />
+        <ChevronDownIcon className="size-4 shrink-0 text-gray-11 motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:rotate-180" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -67,7 +67,7 @@ function {{Name}}Content({ className, children, ...props }: AccordionPrimitive.P
   return (
     <AccordionPrimitive.Panel
       data-slot="{{name}}-content"
-      className="h-(--accordion-panel-height) overflow-hidden text-secondary motion-safe:transition-[height] motion-safe:ease-out data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden text-gray-11 motion-safe:transition-[height] motion-safe:ease-out data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
       <div className={cn('p-3', className)}>{children}</div>

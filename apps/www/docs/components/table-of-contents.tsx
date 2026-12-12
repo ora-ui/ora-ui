@@ -24,8 +24,8 @@ function TOCItems({ toc }: { toc: TOCItemType[] }) {
           <Link
             href={item.url}
             className={cn(
-              'text-sm text-secondary transition-colors hover:text-primary',
-              activeAnchor === item.url.slice(1) && 'font-medium text-primary'
+              'text-sm text-gray-11 transition-colors hover:text-gray-12',
+              activeAnchor === item.url.slice(1) && 'font-medium text-gray-12'
             )}
           >
             {item.title}
@@ -43,7 +43,7 @@ export function TableOfContents({ toc }: TableOfContentsProps) {
   return (
     <AnchorProvider toc={toc}>
       <div className="sticky top-(--header-height) flex w-56 shrink-0 flex-col gap-3 py-8 pl-8">
-        <p className="text-xs font-medium uppercase tracking-wider text-secondary">On this page</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-gray-11">On this page</p>
         <div ref={viewRef} className="overflow-auto">
           <ScrollProvider containerRef={viewRef}>
             <TOCItems toc={toc} />

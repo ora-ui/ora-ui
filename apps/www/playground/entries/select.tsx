@@ -91,7 +91,7 @@ export const selectEntry: EntrySchema = {
       | 'surface'
       | 'ghost'
       | 'solid';
-    const theme = variants.theme as 'gray' | 'accent';
+    const theme = variants.theme as string;
     const iconPosition = variants.iconPosition as 'start' | 'end';
     const density = variants.density as 'none' | 'compact' | 'comfortable';
     const alignItemWithTrigger = behavior.alignItemWithTrigger === 'true';
@@ -131,7 +131,7 @@ export const selectEntry: EntrySchema = {
     const content = (
       <SelectContent
         variant={variant}
-        theme={theme}
+        data-theme={theme}
         side={side}
         alignItemWithTrigger={alignItemWithTrigger}
         iconPosition={iconPosition}

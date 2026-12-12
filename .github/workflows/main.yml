@@ -20,5 +20,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter www gen:registry:check
       - run: pnpm --filter www gen:manifest:check
+      - run: pnpm --filter www gen:scales:check
       - run: pnpm --filter www check:conventions
       - run: pnpm run lint && pnpm run build

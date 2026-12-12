@@ -29,17 +29,13 @@ function component(slug: string, source: string) {
 }
 
 const conforming = `
-type Theme = 'gray' | 'accent' | (string & {});
-function Chip({ theme = 'gray', ...props }: { theme?: Theme }) {
-  return <span data-slot="chip" data-theme={theme !== 'gray' ? theme : undefined} {...props} />;
-}
-function ChipToggle({ theme = 'gray', pressed }: { theme?: Theme; pressed?: boolean }) {
-  return <button data-slot="chip-toggle" data-theme={theme !== 'gray' && pressed ? theme : undefined} />;
+function Chip(props: React.ComponentProps<'span'>) {
+  return <span data-slot="chip" {...props} />;
 }
 function ChipProvider({ children }: { children: React.ReactNode }) {
   return <ChipContext.Provider value={{}}>{children}</ChipContext.Provider>;
 }
-export { Chip, ChipToggle, ChipProvider };
+export { Chip, ChipProvider };
 `;
 
 const keys = (baseline: string[] = []) => checkConventions(root, baseline).added.map(violationKey);
@@ -53,32 +49,6 @@ describe('check-conventions', () => {
   it('flags an exported part that renders without a data-slot', () => {
     component('chip', `export function ChipText() { return <span />; }`);
     expect(keys()).toEqual(['chip:data-slot:ChipText']);
-  });
-
-  it('flags data-theme set without the documented formula', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) { return <span data-slot="chip" data-theme={v === 'x' ? 'x' : undefined} />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-formula:Chip']);
-  });
-
-  it('flags a theme prop typed as a closed union', () => {
-    component(
-      'chip',
-      `type Theme = 'gray' | 'accent';
-       export function Chip({ theme }: { theme?: Theme }) { return <span data-slot="chip" />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-open']);
-  });
-
-  it('flags a theme that only comes from a cva variant', () => {
-    component(
-      'chip',
-      `const chipVariants = cva('', { variants: { theme: { gray: '', accent: '' } } });
-       export function Chip() { return <span data-slot="chip" />; }`
-    );
-    expect(keys()).toEqual(['chip:theme-open']);
   });
 
   it('flags a missing docs page, playground entry and install file', () => {
@@ -102,33 +72,67 @@ describe('check-conventions', () => {
     );
   });
 
+  const chip = (classes: string) =>
+    `export function Chip() { return <span data-slot="chip" className={cn('${classes}')} />; }`;
+
+  it('flags old role names, old 50 to 950 steps and old step variables', () => {
+    component(
+      'chip',
+      chip('bg-solid hover:text-primary border-border-subtle bg-gray-a200 bg-(--destructive-500)')
+    );
+    expect(keys()).toEqual([
+      'chip:old-colour:bg-solid',
+      'chip:old-colour:text-primary',
+      'chip:old-colour:border-border-subtle',
+      'chip:old-colour:bg-gray-a200',
+      'chip:old-colour:bg-(--destructive-500)',
+    ]);
+  });
+
+  it('flags hue names, from Tailwind or from the scales', () => {
+    component('chip', chip('bg-blue-500 text-red-11/80 bg-(--scale-green-9)'));
+    expect(keys()).toEqual([
+      'chip:hue-name:bg-blue-500',
+      'chip:hue-name:text-red-11',
+      'chip:hue-name:bg-(--scale-green-9)',
+    ]);
+  });
+
+  it('flags roles that the scales config can rename', () => {
+    component('chip', chip('bg-accent-9 text-success-11 border-warning-a7'));
+    expect(keys()).toEqual([
+      'chip:renamable-role:bg-accent-9',
+      'chip:renamable-role:text-success-11',
+      'chip:renamable-role:border-warning-a7',
+    ]);
+  });
+
+  it('flags text in steps 2 to 5 and alpha step 1', () => {
+    component('chip', chip('text-gray-3 text-destructive-a5 text-theme-4 text-gray-a1'));
+    expect(keys()).toEqual([
+      'chip:faint-text:text-gray-3',
+      'chip:faint-text:text-destructive-a5',
+      'chip:faint-text:text-theme-4',
+      'chip:faint-text:text-gray-a1',
+    ]);
+  });
+
+  it('allows role scale steps, step 1 text on a fill, and non-colour utilities', () => {
+    component(
+      'chip',
+      chip(
+        'bg-gray-12 text-gray-1 bg-destructive-9 text-destructive-contrast bg-theme-9 text-theme-contrast border-gray-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
+      )
+    );
+    expect(keys()).toEqual([]);
+  });
+
   it('lets a baselined violation through', () => {
     component('chip', `export function ChipText() { return <span />; }`);
     expect(checkConventions(root, ['chip:data-slot:ChipText'])).toMatchObject({
       added: [],
       fixed: [],
     });
-  });
-
-  it('flags a second break under a key the baseline already holds once', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) {
-         return <span data-slot="chip" data-theme={v ? 'a' : undefined}><i data-theme={v ? 'b' : undefined} /></span>;
-       }`
-    );
-    expect(keys(['chip:theme-formula:Chip'])).toEqual(['chip:theme-formula:Chip']);
-  });
-
-  it('keys a break by its top-level component, not a nested const', () => {
-    component(
-      'chip',
-      `export function Chip({ v }) {
-         const props = { 'data-theme': v ? 'a' : undefined };
-         return <span data-slot="chip" {...props} />;
-       }`
-    );
-    expect(keys()).toEqual(['chip:theme-formula:Chip']);
   });
 
   it('reports a baselined violation that has been fixed, so the baseline only shrinks', () => {
