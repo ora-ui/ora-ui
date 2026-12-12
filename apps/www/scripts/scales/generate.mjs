@@ -19,7 +19,6 @@ const HUES = {
   yellow: hex(0.867, 0.176, 90.669),
 };
 
-/* Components read these roles by name, so a config can't rename or drop them. */
 const FIXED_ROLES = ['gray', 'destructive'];
 
 const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);

@@ -139,11 +139,9 @@ const OLD_ROLES = new Set([
 ]);
 
 const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
-/* Step 1 stays allowed because it is the text on a step 12 fill. */
 const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
 const HUE =
   /^(scale-)?(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
-/* registry/theme/scales.config.json can rename these, so only data-theme may choose them. */
 const RENAMABLE_ROLE = /^(accent|success|warning)-/;
 const COLOUR_UTILITY =
   /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;

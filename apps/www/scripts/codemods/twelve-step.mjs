@@ -1,8 +1,3 @@
-/*
- * One-shot codemod for ADR-0014: rewrites the old semantic colour roles and
- * the old 50 to 950 steps into twelve-step role scales. Rerunning it changes
- * nothing. Usage: node scripts/codemods/twelve-step.mjs [--dry]
- */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,10 +55,6 @@ const STEPS = {
   950: 12,
 };
 
-/*
- * Old data-theme sat on these components' roots, or on their popups. Parts
- * outside the themed element stayed gray, so they read gray scales now.
- */
 const THEMED = {
   avatar: [],
   badge: [],

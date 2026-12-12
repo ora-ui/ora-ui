@@ -8,7 +8,6 @@ import { GRAY_SCALES, SCALES } from './radix-scales.mjs';
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const mul = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
 
-// Matrices as colorjs.io 0.5 has them, so the port lands on the same hex as the Radix generator.
 const SRGB_XYZ = [
   [0.41239079926595934, 0.357584339383878, 0.1804807884018343],
   [0.21263900587151027, 0.715168678767756, 0.07219231536073371],
@@ -97,7 +96,6 @@ const labToRgb = (lab, space = 'srgb') => mul(RGB[space][1], oklabToXyz(lab)).ma
 const srgbToP3 = (rgb) => mul(XYZ_P3, mul(SRGB_XYZ, rgb.map(decode))).map(encode);
 const constrain = (h) => ((h % 360) + 360) % 360;
 
-// Colours inside the engine are [L, C, H] arrays. H is NaN for an achromatic colour, as in colorjs.
 const labToLch = ([l, a, b]) => [
   l,
   Math.sqrt(a ** 2 + b ** 2),
@@ -105,7 +103,6 @@ const labToLch = ([l, a, b]) => [
     ? NaN
     : constrain((Math.atan2(b, a) * 180) / Math.PI),
 ];
-// colorjs.io reads an undefined hue as 0 when it converts, so leftover chroma on a grey points at hue 0.
 const lchToLab = ([l, c, h]) => {
   const r = Number.isNaN(h) ? 0 : (h * Math.PI) / 180;
   return [l, c * Math.cos(r), c * Math.sin(r)];
@@ -135,7 +132,6 @@ export function hexToOklch(hex) {
 
 const inRange = (rgb, e) => rgb.every((v) => v >= -e && v <= 1 + e);
 
-// The CSS Color 4 gamut mapping that colorjs applies when it writes a hex.
 function gamutMapSrgb([l, c, h]) {
   if (l >= 1) return labToRgb([1, 0, 0]);
   if (l <= 0) return labToRgb([0, 0, 0]);
@@ -248,7 +244,6 @@ function transposeProgressionStart(to, arr, curve) {
   return arr.map((n, i) => n - (arr[0] - to) * ease(1 - i / (arr.length - 1)));
 }
 
-// colorjs.io mixes in CIE Lab by default, so the two Radix scales blend there.
 function mixLab(x, y, p) {
   const [u, v] = [x, y].map((c) => xyzToCieLab(oklabToXyz(lchToLab(c))));
   return labToLch(xyzToOklab(cieLabToXyz(u.map((n, i) => n + (v[i] - n) * p))));
@@ -257,11 +252,6 @@ function mixLab(x, y, p) {
 const nearest = (target, colors) =>
   colors.reduce((best, c) => (deltaEOK(target, c) < deltaEOK(target, best) ? c : best));
 
-/*
- * Blend the two Radix scales nearest the source, where the triangle they form with it says a blend
- * lands closer than either alone, then take the source's hue and scaled chroma and ease the
- * lightness curve so step 1 meets the page background.
- */
 function scaleFromColor(source, scales, background) {
   const closest = Object.entries(scales)
     .map(([name, scale]) =>
@@ -346,7 +336,6 @@ const roundedWideGamut = ([l, c, h]) => [
 
 const clampOr0 = (n, hi) => (Number.isNaN(n) ? 0 : clamp(n, 0, hi));
 
-// The fewest-pixels alpha colour that composites over the background to the target, as Radix computes it.
 function alphaOver(target, background, rgbPrecision, alphaPrecision, targetAlpha) {
   const t = target.map((c) => Math.round(c * rgbPrecision));
   const b = background.map((c) => Math.round(c * rgbPrecision));
@@ -398,10 +387,6 @@ function describe(scale, bgHex) {
   });
 }
 
-/*
- * A ramp without seedHex is the neutral: Radix's gray scale for the gray seed. Every other ramp is
- * Radix's accent scale for its seed. Both are built once per appearance against that background.
- */
 export function buildRamp({
   name,
   seedHex,

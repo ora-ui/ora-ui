@@ -1,9 +1,3 @@
-/*
- * One-shot codemod for ADR-0014: data-accent picked a hue, data-theme picks a
- * role. Components read the swappable theme-* slot, and accent-* becomes the
- * fixed accent set. Rerunning it changes nothing.
- * Usage: node scripts/codemods/theme-slot.mjs [--dry]
- */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +9,6 @@ const dry = process.argv.includes('--dry');
 const ROLE_OF_HUE = { blue: 'accent', red: 'destructive', green: 'success', yellow: 'warning' };
 const EXPORT_OF_HUE = { Blue: 'Accent', Red: 'Destructive', Green: 'Success', Yellow: 'Warning' };
 
-/* The ThemingPanel's swatches pick the accent hue itself, not a role. */
 const HUE_PICKERS = new Set(['playground/components/controls-sidebar.tsx']);
 
 const tracked = execSync(

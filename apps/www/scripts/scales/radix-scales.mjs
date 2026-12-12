@@ -1,5 +1,5 @@
 /*
- * Display P3 steps 1 to 12 of the 29 Radix Colors scales, copied from @radix-ui/colors 3.0.0.
+ * Copied from @radix-ui/colors 3.0.0.
  * MIT License, Copyright (c) 2021 Radix. https://github.com/radix-ui/colors
  */
 export const GRAY_SCALES = ["gray", "mauve", "slate", "sage", "olive", "sand"]
