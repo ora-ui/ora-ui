@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { highlight } from 'fumadocs-core/highlight';
 import { registry } from '@/docs/previews/registry.generated';
-import { SectionCode } from '@/specimens/section-code';
+import { ExampleCard } from '@/docs/components/example-card';
 import { SpecimenNav } from '@/specimens/specimen-nav';
 import { toCatalogue, type Section } from '@/specimens/sheets';
 
@@ -10,36 +9,11 @@ export const metadata: Metadata = { title: 'Components · Ora UI' };
 const catalogue = toCatalogue(registry);
 const sheets = catalogue.flatMap((category) => category.sheets);
 
-async function SpecimenSection({ section }: { section: Section }) {
-  const highlighted = await highlight(section.source, {
-    lang: 'tsx',
-    themes: { light: 'github-light-default', dark: 'github-dark' },
-  });
-  const captioned = section.specimens.length > 1;
-  const row = (
-    <div className="flex min-h-40 flex-wrap items-center justify-center gap-x-10 gap-y-8 p-4 sm:p-8">
-      {section.specimens.map(({ name, label, Component }) => (
-        <figure key={name} className="flex min-w-0 grow flex-col items-center gap-3">
-          <Component />
-          {captioned && <figcaption className="text-xs text-gray-11">{label}</figcaption>}
-        </figure>
-      ))}
-    </div>
-  );
-
+function SpecimenSection({ section }: { section: Section }) {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-[15px] leading-6 font-medium text-gray-12">{section.title}</h3>
-      <div className="overflow-hidden rounded-2xl border border-gray-a7">
-        {row}
-        {section.contrast && (
-          <div data-contrast="high" className="border-t border-gray-a7">
-            <p className="px-4 pt-4 text-xs text-gray-11 sm:px-8">High contrast</p>
-            {row}
-          </div>
-        )}
-        <SectionCode highlighted={highlighted} source={section.source} />
-      </div>
+      <ExampleCard section={section} />
     </div>
   );
 }

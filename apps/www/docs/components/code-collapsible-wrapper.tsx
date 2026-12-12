@@ -5,17 +5,6 @@ import * as ReactDOM from 'react-dom';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { cn } from '@/registry/lib/utils';
 
-interface CodeCollapsibleContextValue {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}
-
-const CodeCollapsibleContext = React.createContext<CodeCollapsibleContextValue | null>(null);
-
-export function useCodeCollapsible() {
-  return React.useContext(CodeCollapsibleContext);
-}
-
 interface CodeCollapsibleWrapperProps {
   lineCount: number;
   threshold?: number;
@@ -68,7 +57,7 @@ export function CodeCollapsibleWrapper({
   }
 
   return (
-    <CodeCollapsibleContext.Provider value={{ open, onOpenChange: handleOpenChange }}>
+    <>
       <Collapsible.Root open={open} onOpenChange={handleOpenChange} className={cn(className)}>
         {commandBar}
         <div className="relative">
@@ -97,6 +86,6 @@ export function CodeCollapsibleWrapper({
           </Collapsible.Trigger>
         </div>
       </Collapsible.Root>
-    </CodeCollapsibleContext.Provider>
+    </>
   );
 }

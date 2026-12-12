@@ -4,7 +4,6 @@ import * as React from 'react';
 import { CopySimpleIcon, CheckIcon } from '@phosphor-icons/react';
 import { Button } from '@/registry/ui/button';
 import { cn } from '@/registry/lib/utils';
-import { useCodeCollapsible } from './code-collapsible-wrapper';
 
 export function CodeBlockCommandBar({
   children,
@@ -16,23 +15,12 @@ export function CodeBlockCommandBar({
   return (
     <div
       className={cn(
-        'flex items-center justify-end gap-1 border-b border-gray-a6 bg-background p-1',
+        'flex h-10 items-center justify-end gap-1 border-b border-gray-a7 bg-gray-a2 p-1',
         className
       )}
     >
       {children}
     </div>
-  );
-}
-
-export function CodeBlockExpandButton() {
-  const ctx = useCodeCollapsible();
-  if (!ctx) return null;
-  const { open, onOpenChange } = ctx;
-  return (
-    <Button variant="ghost" onClick={() => onOpenChange(!open)}>
-      {open ? 'Collapse' : 'Expand'}
-    </Button>
   );
 }
 
