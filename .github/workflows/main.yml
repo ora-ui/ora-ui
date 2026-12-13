@@ -23,3 +23,4 @@ jobs:
       - run: pnpm --filter www gen:scales:check
       - run: pnpm --filter www check:conventions
       - run: pnpm run lint && pnpm run build
+      - run: pnpm --filter www test:unit
