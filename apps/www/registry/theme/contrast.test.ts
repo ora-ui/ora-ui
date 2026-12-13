@@ -34,7 +34,18 @@ const contexts = {
 const PAIRS: { fg: string[]; bg: string[] }[] = [
   {
     fg: ['{r}-11', '{r}-12'],
-    bg: ['background', 'panel', '{r}-1', '{r}-2', '{r}-3', '{r}-4', '{r}-5'],
+    bg: [
+      'background',
+      'panel',
+      '{r}-1',
+      '{r}-2',
+      '{r}-3',
+      '{r}-4',
+      '{r}-5',
+      '{r}-a3',
+      '{r}-a4',
+      '{r}-a5',
+    ],
   },
   { fg: ['{r}-contrast'], bg: ['{r}-9', '{r}-10'] },
 ];
@@ -94,42 +105,70 @@ function splitArgs(s: string) {
   return parts;
 }
 
-function resolveHex(value: string, decls: Decls, trail: string[] = []): string {
+type Rgba = { rgb: number[]; alpha: number };
+
+function resolve(value: string, decls: Decls, trail: string[] = []): Rgba {
   const v = value.trim();
   const ref = v.match(/^var\((--[\w-]+)\)$/);
   if (ref) {
     const next = decls.get(ref[1]);
     if (next === undefined) throw new Error(`${ref[1]} is not declared (via ${trail.join(' > ')})`);
     if (trail.includes(ref[1])) throw new Error(`cycle: ${[...trail, ref[1]].join(' > ')}`);
-    return resolveHex(next, decls, [...trail, ref[1]]);
+    return resolve(next, decls, [...trail, ref[1]]);
   }
-  if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
-  const oklch = v.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?\s*\)$/i);
+  const hex = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i);
+  if (hex)
+    return {
+      rgb: hexToRgb(`#${hex[1]}`),
+      alpha: hex[2] ? parseInt(hex[2], 16) / 255 : 1,
+    };
+  const oklch = v.match(
+    /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/i
+  );
   if (oklch)
-    return oklchToHex({
-      l: Number(oklch[1]) / (oklch[2] ? 100 : 1),
-      c: Number(oklch[3]),
-      h: Number(oklch[4]),
-    });
+    return {
+      rgb: hexToRgb(
+        oklchToHex({
+          l: Number(oklch[1]) / (oklch[2] ? 100 : 1),
+          c: Number(oklch[3]),
+          h: Number(oklch[4]),
+        })
+      ),
+      alpha: oklch[5] === undefined ? 1 : Number(oklch[5]) / (oklch[6] ? 100 : 1),
+    };
   const mix = v.match(/^color-mix\(\s*in oklab\s*,([\s\S]+)\)$/i);
   if (mix) {
-    const [a, b] = splitArgs(mix[1]).map((c) => hexToOklab(resolveHex(c, decls, trail)));
+    const [a, b] = splitArgs(mix[1]).map((c) => hexToOklab(rgbHex(resolve(c, decls, trail))));
     const [l, x, y] = [(a.l + b.l) / 2, (a.a + b.a) / 2, (a.b + b.b) / 2];
     const h = (Math.atan2(y, x) * 180) / Math.PI;
-    return oklchToHex({ l, c: Math.hypot(x, y), h: (h + 360) % 360 });
+    return {
+      rgb: hexToRgb(oklchToHex({ l, c: Math.hypot(x, y), h: (h + 360) % 360 })),
+      alpha: 1,
+    };
   }
   throw new Error(`cannot resolve "${v}" (via ${trail.join(' > ')})`);
 }
 
-function luminance(hex: string) {
-  const [r, g, b] = hexToRgb(hex).map((c) => {
+const rgbHex = ({ rgb }: Rgba) =>
+  `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
+
+/* An alpha fill is checked where components put it, over the page background. */
+function opaque(token: string, decls: Decls) {
+  const { rgb, alpha } = resolve(`var(--${token})`, decls);
+  if (alpha === 1) return rgb;
+  const under = resolve('var(--background)', decls).rgb;
+  return rgb.map((c, i) => c * alpha + under[i] * (1 - alpha));
+}
+
+function luminance(rgb: number[]) {
+  const [r, g, b] = rgb.map((c) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function ratio(a: string, b: string) {
+function ratio(a: number[], b: number[]) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
@@ -143,7 +182,7 @@ const results = Object.entries(contexts).flatMap(([name, matchers]) => {
       expand(row.fg, role).flatMap((fg) =>
         expand(row.bg, role).map((bg) => ({
           id: `${name}/${fg} on ${bg}`,
-          ratio: ratio(resolveHex(`var(--${fg})`, decls), resolveHex(`var(--${bg})`, decls)),
+          ratio: ratio(opaque(fg, decls), opaque(bg, decls)),
         }))
       )
     )
