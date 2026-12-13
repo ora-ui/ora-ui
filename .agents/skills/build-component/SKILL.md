@@ -258,7 +258,7 @@ EntrySchema`, types in `apps/www/playground/lib/types.ts`). Put
    ```
 
    The last one renders the component's docs previews and runs axe on
-   them. It builds the site first, so it takes about a minute, and it
+   them. It builds the site first, so it takes about half a minute, and it
    picks a free port, so it runs beside other sessions. `<name>` is the
    component folder (`badge`) or one preview file (`badge-hero`). With
    no name it checks whatever changed since `origin/develop`.

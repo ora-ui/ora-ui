@@ -5,7 +5,7 @@ import { changedBaselineIds } from './affected-previews';
 
 const BASELINE = 'apps/www/tests/previews.a11y-baseline.json';
 
-export function git(repoRoot: string, ...args: string[]): string {
+function git(repoRoot: string, ...args: string[]): string {
   return execFileSync('git', args, { cwd: repoRoot, encoding: 'utf-8', maxBuffer: 64 << 20 });
 }
 
@@ -22,7 +22,7 @@ function baselineAt(repoRoot: string, rev: string): string {
 }
 
 /* `after` is a revision, or undefined for the working tree. */
-export function baselineIdsChanged(
+function baselineIdsChanged(
   repoRoot: string,
   changed: string[],
   mergeBase: string,
