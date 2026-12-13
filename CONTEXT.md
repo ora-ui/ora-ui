@@ -180,12 +180,12 @@ to allow incremental adoption without requiring consumers to adopt Ora's token s
 
 Twelve steps of one hue, in light and dark, plus alpha steps and a
 `contrast` text colour. Each step has a job: backgrounds, interactive
-fills, borders, solids, then text. A Scale exists only in the generator.
-The CSS carries no variable named after a hue. Components read a [[Role]]
-or the [[Theme]].
+fills, borders, solids, then text. Named after its hue (e.g.
+`--blue-9`). Pure values, no intent. Components never read a Scale
+directly. They read a [[Role]] or the [[Theme]].
 
 See `docs/adr/0014-twelve-step-scales.md` and
-`docs/adr/0015-roles-carry-their-own-values.md`.
+`docs/adr/0015-roles-are-named-for-their-job.md`.
 
 ### Role
 

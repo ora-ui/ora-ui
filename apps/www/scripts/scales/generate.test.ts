@@ -19,7 +19,8 @@ describe('buildCss', () => {
     const { accent, ...rest } = roles;
     const css = buildCss({ roles: { ...rest, brand: accent }, contrastByDefault: ['neutral'] });
 
-    expect(css).toMatch(/--brand-9: oklch\(/);
+    expect(css).toMatch(/--blue-9: oklch\(/);
+    expect(css).toContain('--brand-9: var(--blue-9);');
     expect(css).toContain('--color-brand-9: var(--brand-9);');
     expect(ruleBody(css, "[data-theme='brand']")).toContain('--theme-9: var(--brand-9);');
     expect(css).not.toMatch(/--accent-|data-theme='accent'/);

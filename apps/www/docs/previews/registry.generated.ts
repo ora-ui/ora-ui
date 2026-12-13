@@ -185,4351 +185,1535 @@ export interface PreviewEntry {
 }
 
 export const registry: Record<string, PreviewEntry> = {
-  'accordion-default': {
-    slug: 'accordion-default',
-    component: 'accordion',
-    defaultExport: {
-      name: 'AccordionDefault',
-      value: 'default',
-      label: 'Default',
-      component: AccordionDefaultModule.default,
-      snippet:
-        'export default function AccordionDefault() {\n  return (\n    <Accordion className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AccordionDefault',
-        value: 'default',
-        label: 'Default',
-        component: AccordionDefaultModule.default,
-        snippet:
-          'export default function AccordionDefault() {\n  return (\n    <Accordion className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \'@/registry/ui/accordion\';\n\nexport default function AccordionDefault() {\n  return (\n    <Accordion className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n',
-  },
-  'accordion-hero': {
-    slug: 'accordion-hero',
-    component: 'accordion',
-    defaultExport: {
-      name: 'AccordionHero',
-      value: 'hero',
-      label: 'Hero',
-      component: AccordionHeroModule.default,
-      snippet:
-        'export default function AccordionHero() {\n  return (\n    <Accordion defaultValue={[\'item-1\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AccordionHero',
-        value: 'hero',
-        label: 'Hero',
-        component: AccordionHeroModule.default,
-        snippet:
-          'export default function AccordionHero() {\n  return (\n    <Accordion defaultValue={[\'item-1\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \'@/registry/ui/accordion\';\n\nexport default function AccordionHero() {\n  return (\n    <Accordion defaultValue={[\'item-1\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n',
-  },
-  'accordion-multiple': {
-    slug: 'accordion-multiple',
-    component: 'accordion',
-    defaultExport: {
-      name: 'AccordionMultiple',
-      value: 'multiple',
-      label: 'Multiple',
-      component: AccordionMultipleModule.default,
-      snippet:
-        'export default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={[\'item-1\', \'item-2\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AccordionMultiple',
-        value: 'multiple',
-        label: 'Multiple',
-        component: AccordionMultipleModule.default,
-        snippet:
-          'export default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={[\'item-1\', \'item-2\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \'@/registry/ui/accordion\';\n\nexport default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={[\'item-1\', \'item-2\']} className="w-full max-w-sm">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-2">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value="item-3">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n',
-  },
-  'alert-dialog-default': {
-    slug: 'alert-dialog-default',
-    component: 'alert-dialog',
-    defaultExport: {
-      name: 'AlertDialogDefault',
-      value: 'default',
-      label: 'Default',
-      component: AlertDialogDefaultModule.default,
-      snippet:
-        'export default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AlertDialogDefault',
-        value: 'default',
-        label: 'Default',
-        component: AlertDialogDefaultModule.default,
-        snippet:
-          'export default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \'@/registry/ui/alert-dialog\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n',
-  },
-  'alert-dialog-hero': {
-    slug: 'alert-dialog-hero',
-    component: 'alert-dialog',
-    defaultExport: {
-      name: 'AlertDialogHero',
-      value: 'hero',
-      label: 'Hero',
-      component: AlertDialogHeroModule.default,
-      snippet:
-        'export default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AlertDialogHero',
-        value: 'hero',
-        label: 'Hero',
-        component: AlertDialogHeroModule.default,
-        snippet:
-          'export default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/ui/alert-dialog';\nimport { Button } from '@/registry/ui/button';\nimport { ExclamationMarkIcon } from '@phosphor-icons/react';\n\nexport default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
-  },
-  'alert-dialog-with-icon': {
-    slug: 'alert-dialog-with-icon',
-    component: 'alert-dialog',
-    defaultExport: {
-      name: 'AlertDialogWithIcon',
-      value: 'with-icon',
-      label: 'With Icon',
-      component: AlertDialogWithIconModule.default,
-      snippet:
-        'export default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AlertDialogWithIcon',
-        value: 'with-icon',
-        label: 'With Icon',
-        component: AlertDialogWithIconModule.default,
-        snippet:
-          'export default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant="outline">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant="solid" data-theme="destructive">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/ui/alert-dialog';\nimport { Button } from '@/registry/ui/button';\nimport { ExclamationMarkIcon } from '@phosphor-icons/react';\n\nexport default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
-  },
-  'autocomplete-async-search': {
-    slug: 'autocomplete-async-search',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteAsyncSearch',
-      value: 'async-search',
-      label: 'Async Search',
-      component: AutocompleteAsyncSearchModule.default,
-      snippet:
-        "export default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'AutocompleteAsyncSearch',
-        value: 'async-search',
-        label: 'Async Search',
-        component: AutocompleteAsyncSearchModule.default,
-        snippet:
-          "export default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}",
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n  AutocompleteStatus,\n} from '@/registry/ui/autocomplete';\n\nconst reviewers = [\n  'Ada Lovelace',\n  'Alan Turing',\n  'Grace Hopper',\n  'Katherine Johnson',\n  'Margaret Hamilton',\n  'Linus Torvalds',\n  'Dennis Ritchie',\n  'Barbara Liskov',\n];\n\nfunction searchReviewers(query: string) {\n  return new Promise<string[]>((resolve) => {\n    setTimeout(() => {\n      resolve(reviewers.filter((name) => name.toLowerCase().includes(query.toLowerCase())));\n    }, 600);\n  });\n}\n\nexport default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-fuzzy': {
-    slug: 'autocomplete-fuzzy',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteFuzzy',
-      value: 'fuzzy',
-      label: 'Fuzzy',
-      component: AutocompleteFuzzyModule.default,
-      snippet:
-        'export default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder=\'Try "prf" or "dsn"\' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteFuzzy',
-        value: 'fuzzy',
-        label: 'Fuzzy',
-        component: AutocompleteFuzzyModule.default,
-        snippet:
-          'export default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder=\'Try "prf" or "dsn"\' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction fuzzyMatch(tag: string, query: string) {\n  const text = tag.toLowerCase();\n  let position = 0;\n  for (const character of query.toLowerCase().replace(/\\s/g, '')) {\n    position = text.indexOf(character, position);\n    if (position === -1) return false;\n    position += 1;\n  }\n  return true;\n}\n\nexport default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder='Try \"prf\" or \"dsn\"' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-groups': {
-    slug: 'autocomplete-groups',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteGroups',
-      value: 'groups',
-      label: 'Groups',
-      component: AutocompleteGroupsModule.default,
-      snippet:
-        'export default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteGroups',
-        value: 'groups',
-        label: 'Groups',
-        component: AutocompleteGroupsModule.default,
-        snippet:
-          'export default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Autocomplete,\n  AutocompleteCollection,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteGroup,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteLabel,\n  AutocompleteList,\n  AutocompleteSeparator,\n} from '@/registry/ui/autocomplete';\n\ninterface TagGroup {\n  label: string;\n  items: string[];\n}\n\nconst tagGroups: TagGroup[] = [\n  { label: 'Quality', items: ['Accessibility', 'Performance', 'Security', 'Testing'] },\n  { label: 'Craft', items: ['Animation', 'Design system', 'Typography'] },\n  { label: 'Maintenance', items: ['Bug fix', 'Documentation', 'Refactor'] },\n];\n\nexport default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-hero': {
-    slug: 'autocomplete-hero',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteHero',
-      value: 'hero',
-      label: 'Hero',
-      component: AutocompleteHeroModule.default,
-      snippet:
-        'export default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteHero',
-        value: 'hero',
-        label: 'Hero',
-        component: AutocompleteHeroModule.default,
-        snippet:
-          'export default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-inline': {
-    slug: 'autocomplete-inline',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteInline',
-      value: 'inline',
-      label: 'Inline',
-      component: AutocompleteInlineModule.default,
-      snippet:
-        'export default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode="both">\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteInline',
-        value: 'inline',
-        label: 'Inline',
-        component: AutocompleteInlineModule.default,
-        snippet:
-          'export default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode="both">\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode=\"both\">\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-invalid': {
-    slug: 'autocomplete-invalid',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteInvalid',
-      value: 'invalid',
-      label: 'Invalid',
-      component: AutocompleteInvalidModule.default,
-      snippet:
-        'export default function AutocompleteInvalid() {\n  return (\n    <Field name="tag" invalid className="w-64">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder="Search tags" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteInvalid',
-        value: 'invalid',
-        label: 'Invalid',
-        component: AutocompleteInvalidModule.default,
-        snippet:
-          'export default function AutocompleteInvalid() {\n  return (\n    <Field name="tag" invalid className="w-64">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder="Search tags" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Field, FieldError, FieldLabel } from '@/registry/ui/form';\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteInvalid() {\n  return (\n    <Field name=\"tag\" invalid className=\"w-64\">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder=\"Search tags\" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}\n",
-  },
-  'autocomplete-limit-results': {
-    slug: 'autocomplete-limit-results',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteLimitResults',
-      value: 'limit-results',
-      label: 'Limit Results',
-      component: AutocompleteLimitResultsModule.default,
-      snippet:
-        'export default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteLimitResults',
-        value: 'limit-results',
-        label: 'Limit Results',
-        component: AutocompleteLimitResultsModule.default,
-        snippet:
-          'export default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className="w-64">\n        <AutocompleteInput aria-label="Tag" placeholder="Search tags" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
-  },
-  'autocomplete-theme': {
-    slug: 'autocomplete-theme',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: AutocompleteThemeModule.AutocompleteNeutral,
-      snippet: 'export function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: AutocompleteThemeModule.AutocompleteNeutral,
-        snippet: 'export function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}',
-      },
-      {
-        name: 'AutocompleteAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: AutocompleteThemeModule.AutocompleteAccent,
-        snippet:
-          'export function AutocompleteAccent() {\n  return <TagAutocomplete theme="accent" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction TagAutocomplete({ theme }: { theme?: string }) {\n  return (\n    <Autocomplete openOnInputClick items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent data-theme={theme}>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n\nexport function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}\n\nexport function AutocompleteAccent() {\n  return <TagAutocomplete theme=\"accent\" />;\n}\n\nexport default AutocompleteNeutral;\n",
-  },
-  'autocomplete-variants': {
-    slug: 'autocomplete-variants',
-    component: 'autocomplete',
-    defaultExport: {
-      name: 'AutocompleteSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: AutocompleteVariantsModule.AutocompleteSoft,
-      snippet:
-        'export function AutocompleteSoft() {\n  return <TagAutocomplete variant="soft" />;\n}',
-    },
-    exports: [
-      {
-        name: 'AutocompleteSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: AutocompleteVariantsModule.AutocompleteSoft,
-        snippet:
-          'export function AutocompleteSoft() {\n  return <TagAutocomplete variant="soft" />;\n}',
-      },
-      {
-        name: 'AutocompleteSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: AutocompleteVariantsModule.AutocompleteSolid,
-        snippet:
-          'export function AutocompleteSolid() {\n  return <TagAutocomplete variant="solid" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction TagAutocomplete({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Autocomplete openOnInputClick items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent variant={variant}>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n\nexport function AutocompleteSoft() {\n  return <TagAutocomplete variant=\"soft\" />;\n}\n\nexport function AutocompleteSolid() {\n  return <TagAutocomplete variant=\"solid\" />;\n}\n\nexport default AutocompleteSoft;\n",
-  },
-  'avatar-default': {
-    slug: 'avatar-default',
-    component: 'avatar',
-    defaultExport: {
-      name: 'AvatarDefault',
-      value: 'default',
-      label: 'Default',
-      component: AvatarDefaultModule.default,
-      snippet:
-        'export default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AvatarDefault',
-        value: 'default',
-        label: 'Default',
-        component: AvatarDefaultModule.default,
-        snippet:
-          'export default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Avatar, AvatarImage, AvatarFallback } from \'@/registry/ui/avatar\';\n\nexport default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n',
-  },
-  'avatar-group': {
-    slug: 'avatar-group',
-    component: 'avatar',
-    defaultExport: {
-      name: 'AvatarGroupPreview',
-      value: 'group-preview',
-      label: 'Group Preview',
-      component: AvatarGroupModule.default,
-      snippet:
-        'export default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AvatarGroupPreview',
-        value: 'group-preview',
-        label: 'Group Preview',
-        component: AvatarGroupModule.default,
-        snippet:
-          'export default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  Avatar,\n  AvatarImage,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n} from \'@/registry/ui/avatar\';\n\nconst SRC = \'https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\';\n\nexport default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt="User avatar" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}\n',
-  },
-  'avatar-hero': {
-    slug: 'avatar-hero',
-    component: 'avatar',
-    defaultExport: {
-      name: 'AvatarHero',
-      value: 'hero',
-      label: 'Hero',
-      component: AvatarHeroModule.default,
-      snippet:
-        'export default function AvatarHero() {\n  return (\n    <div className="flex gap-3">\n      <Avatar>\n        <AvatarImage\n          src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n          alt="User avatar"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AvatarHero',
-        value: 'hero',
-        label: 'Hero',
-        component: AvatarHeroModule.default,
-        snippet:
-          'export default function AvatarHero() {\n  return (\n    <div className="flex gap-3">\n      <Avatar>\n        <AvatarImage\n          src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n          alt="User avatar"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Avatar, AvatarImage, AvatarFallback } from \'@/registry/ui/avatar\';\n\nexport default function AvatarHero() {\n  return (\n    <div className="flex gap-3">\n      <Avatar>\n        <AvatarImage\n          src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n          alt="User avatar"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}\n',
-  },
-  'avatar-size': {
-    slug: 'avatar-size',
-    component: 'avatar',
-    defaultExport: {
-      name: 'AvatarDefault',
-      value: 'default',
-      label: 'Default',
-      component: AvatarSizeModule.AvatarDefault,
-      snippet:
-        'export function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AvatarDefault',
-        value: 'default',
-        label: 'Default',
-        component: AvatarSizeModule.AvatarDefault,
-        snippet:
-          'export function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-      },
-      {
-        name: 'AvatarSm',
-        value: 'sm',
-        label: 'Sm',
-        component: AvatarSizeModule.AvatarSm,
-        snippet:
-          'export function AvatarSm() {\n  return (\n    <Avatar size="sm">\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-      },
-      {
-        name: 'AvatarLg',
-        value: 'lg',
-        label: 'Lg',
-        component: AvatarSizeModule.AvatarLg,
-        snippet:
-          'export function AvatarLg() {\n  return (\n    <Avatar size="lg">\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Avatar, AvatarImage, AvatarFallback } from \'@/registry/ui/avatar\';\n\nexport function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n\nexport default AvatarDefault;\n\nexport function AvatarSm() {\n  return (\n    <Avatar size="sm">\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n\nexport function AvatarLg() {\n  return (\n    <Avatar size="lg">\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n',
-  },
-  'avatar-with-badge': {
-    slug: 'avatar-with-badge',
-    component: 'avatar',
-    defaultExport: {
-      name: 'AvatarWithBadge',
-      value: 'with-badge',
-      label: 'With Badge',
-      component: AvatarWithBadgeModule.default,
-      snippet:
-        'export default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className="bg-success-9" />\n    </Avatar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'AvatarWithBadge',
-        value: 'with-badge',
-        label: 'With Badge',
-        component: AvatarWithBadgeModule.default,
-        snippet:
-          'export default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className="bg-success-9" />\n    </Avatar>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Avatar, AvatarImage, AvatarFallback, AvatarBadge } from \'@/registry/ui/avatar\';\n\nexport default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src="https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80"\n        alt="User avatar"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className="bg-success-9" />\n    </Avatar>\n  );\n}\n',
-  },
-  'badge-as-link': {
-    slug: 'badge-as-link',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeAsLink',
-      value: 'as-link',
-      label: 'As Link',
-      component: BadgeAsLinkModule.default,
-      snippet:
-        'export default function BadgeAsLink() {\n  return (\n    <Badge render={<a href="#as-a-link" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeAsLink',
-        value: 'as-link',
-        label: 'As Link',
-        component: BadgeAsLinkModule.default,
-        snippet:
-          'export default function BadgeAsLink() {\n  return (\n    <Badge render={<a href="#as-a-link" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}',
-      },
-    ],
-    source:
-      "import { ArrowTopRightOnSquareIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport default function BadgeAsLink() {\n  return (\n    <Badge render={<a href=\"#as-a-link\" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}\n",
-  },
-  'badge-hero': {
-    slug: 'badge-hero',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeHero',
-      value: 'hero',
-      label: 'Hero',
-      component: BadgeHeroModule.default,
-      snippet:
-        'export default function BadgeHero() {\n  return (\n    <div className="flex flex-wrap items-center gap-2">\n      <Badge variant="solid" data-theme="accent">\n        New\n      </Badge>\n      <Badge variant="soft" data-theme="destructive">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant="outline" data-theme="success">\n        POST\n      </Badge>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeHero',
-        value: 'hero',
-        label: 'Hero',
-        component: BadgeHeroModule.default,
-        snippet:
-          'export default function BadgeHero() {\n  return (\n    <div className="flex flex-wrap items-center gap-2">\n      <Badge variant="solid" data-theme="accent">\n        New\n      </Badge>\n      <Badge variant="soft" data-theme="destructive">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant="outline" data-theme="success">\n        POST\n      </Badge>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { SignalIcon } from \'@heroicons/react/16/solid\';\nimport { Badge } from \'@/registry/ui/badge\';\n\nexport default function BadgeHero() {\n  return (\n    <div className="flex flex-wrap items-center gap-2">\n      <Badge variant="solid" data-theme="accent">\n        New\n      </Badge>\n      <Badge variant="soft" data-theme="destructive">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant="outline" data-theme="success">\n        POST\n      </Badge>\n    </div>\n  );\n}\n',
-  },
-  'badge-icon-only': {
-    slug: 'badge-icon-only',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeIconOnly',
-      value: 'icon-only',
-      label: 'Icon Only',
-      component: BadgeIconOnlyModule.default,
-      snippet:
-        'export default function BadgeIconOnly() {\n  return (\n    <Badge size="icon">\n      <StarIcon />\n    </Badge>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeIconOnly',
-        value: 'icon-only',
-        label: 'Icon Only',
-        component: BadgeIconOnlyModule.default,
-        snippet:
-          'export default function BadgeIconOnly() {\n  return (\n    <Badge size="icon">\n      <StarIcon />\n    </Badge>\n  );\n}',
-      },
-    ],
-    source:
-      "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport default function BadgeIconOnly() {\n  return (\n    <Badge size=\"icon\">\n      <StarIcon />\n    </Badge>\n  );\n}\n",
-  },
-  'badge-theme': {
-    slug: 'badge-theme',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: BadgeThemeModule.BadgeNeutral,
-      snippet: 'export function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: BadgeThemeModule.BadgeNeutral,
-        snippet: 'export function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}',
-      },
-      {
-        name: 'BadgeAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: BadgeThemeModule.BadgeAccent,
-        snippet:
-          'export function BadgeAccent() {\n  return <Badge data-theme="accent">Accent</Badge>;\n}',
-      },
-      {
-        name: 'BadgeDestructive',
-        value: 'destructive',
-        label: 'Destructive',
-        component: BadgeThemeModule.BadgeDestructive,
-        snippet:
-          'export function BadgeDestructive() {\n  return <Badge data-theme="destructive">Destructive</Badge>;\n}',
-      },
-      {
-        name: 'BadgeWarning',
-        value: 'warning',
-        label: 'Warning',
-        component: BadgeThemeModule.BadgeWarning,
-        snippet:
-          'export function BadgeWarning() {\n  return <Badge data-theme="warning">Warning</Badge>;\n}',
-      },
-      {
-        name: 'BadgeSuccess',
-        value: 'success',
-        label: 'Success',
-        component: BadgeThemeModule.BadgeSuccess,
-        snippet:
-          'export function BadgeSuccess() {\n  return <Badge data-theme="success">Success</Badge>;\n}',
-      },
-    ],
-    source:
-      'import { Badge } from \'@/registry/ui/badge\';\n\nexport function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}\n\nexport function BadgeAccent() {\n  return <Badge data-theme="accent">Accent</Badge>;\n}\n\nexport function BadgeDestructive() {\n  return <Badge data-theme="destructive">Destructive</Badge>;\n}\n\nexport function BadgeWarning() {\n  return <Badge data-theme="warning">Warning</Badge>;\n}\n\nexport function BadgeSuccess() {\n  return <Badge data-theme="success">Success</Badge>;\n}\n\nexport default BadgeNeutral;\n',
-  },
-  'badge-variants': {
-    slug: 'badge-variants',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeSolid',
-      value: 'solid',
-      label: 'Solid',
-      component: BadgeVariantsModule.BadgeSolid,
-      snippet: 'export function BadgeSolid() {\n  return <Badge variant="solid">Solid</Badge>;\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: BadgeVariantsModule.BadgeSolid,
-        snippet:
-          'export function BadgeSolid() {\n  return <Badge variant="solid">Solid</Badge>;\n}',
-      },
-      {
-        name: 'BadgeOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: BadgeVariantsModule.BadgeOutline,
-        snippet:
-          'export function BadgeOutline() {\n  return <Badge variant="outline">Outline</Badge>;\n}',
-      },
-      {
-        name: 'BadgeSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: BadgeVariantsModule.BadgeSurface,
-        snippet:
-          'export function BadgeSurface() {\n  return <Badge variant="surface">Surface</Badge>;\n}',
-      },
-      {
-        name: 'BadgeSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: BadgeVariantsModule.BadgeSoft,
-        snippet: 'export function BadgeSoft() {\n  return <Badge variant="soft">Soft</Badge>;\n}',
-      },
-    ],
-    source:
-      'import { Badge } from \'@/registry/ui/badge\';\n\nexport function BadgeSolid() {\n  return <Badge variant="solid">Solid</Badge>;\n}\n\nexport function BadgeOutline() {\n  return <Badge variant="outline">Outline</Badge>;\n}\n\nexport function BadgeSurface() {\n  return <Badge variant="surface">Surface</Badge>;\n}\n\nexport function BadgeSoft() {\n  return <Badge variant="soft">Soft</Badge>;\n}\n\nexport default BadgeSolid;\n',
-  },
-  'badge-with-icon': {
-    slug: 'badge-with-icon',
-    component: 'badge',
-    defaultExport: {
-      name: 'BadgeLeading',
-      value: 'leading',
-      label: 'Leading',
-      component: BadgeWithIconModule.BadgeLeading,
-      snippet:
-        'export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BadgeLeading',
-        value: 'leading',
-        label: 'Leading',
-        component: BadgeWithIconModule.BadgeLeading,
-        snippet:
-          'export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}',
-      },
-      {
-        name: 'BadgeTrailing',
-        value: 'trailing',
-        label: 'Trailing',
-        component: BadgeWithIconModule.BadgeTrailing,
-        snippet:
-          'export function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}',
-      },
-    ],
-    source:
-      "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}\n\nexport function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}\n\nexport default BadgeLeading;\n",
-  },
-  'box-default': {
-    slug: 'box-default',
-    component: 'box',
-    defaultExport: {
-      name: 'BoxDefault',
-      value: 'default',
-      label: 'Default',
-      component: BoxDefaultModule.default,
-      snippet:
-        'export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label="Release notes"\n      className="w-64 rounded-md border border-neutral-a6 p-4 text-sm"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BoxDefault',
-        value: 'default',
-        label: 'Default',
-        component: BoxDefaultModule.default,
-        snippet:
-          'export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label="Release notes"\n      className="w-64 rounded-md border border-neutral-a6 p-4 text-sm"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Box } from \'@/registry/ui/box\';\n\nexport default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label="Release notes"\n      className="w-64 rounded-md border border-neutral-a6 p-4 text-sm"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}\n',
-  },
-  'box-hero': {
-    slug: 'box-hero',
-    component: 'box',
-    defaultExport: {
-      name: 'BoxHero',
-      value: 'hero',
-      label: 'Hero',
-      component: BoxHeroModule.default,
-      snippet:
-        'export default function BoxHero() {\n  return (\n    <Box className="w-64 rounded-md border border-neutral-a6 p-4 text-sm">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'BoxHero',
-        value: 'hero',
-        label: 'Hero',
-        component: BoxHeroModule.default,
-        snippet:
-          'export default function BoxHero() {\n  return (\n    <Box className="w-64 rounded-md border border-neutral-a6 p-4 text-sm">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Box } from \'@/registry/ui/box\';\n\nexport default function BoxHero() {\n  return (\n    <Box className="w-64 rounded-md border border-neutral-a6 p-4 text-sm">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}\n',
-  },
-  'button-hero': {
-    slug: 'button-hero',
-    component: 'button',
-    defaultExport: {
-      name: 'ButtonHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ButtonHeroModule.default,
-      snippet: 'export default function ButtonHero() {\n  return <Button>Get started</Button>;\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ButtonHeroModule.default,
-        snippet:
-          'export default function ButtonHero() {\n  return <Button>Get started</Button>;\n}',
-      },
-    ],
-    source:
-      "import { Button } from '@/registry/ui/button';\n\nexport default function ButtonHero() {\n  return <Button>Get started</Button>;\n}\n",
-  },
-  'button-icon-button': {
-    slug: 'button-icon-button',
-    component: 'button',
-    defaultExport: {
-      name: 'ButtonIconButton',
-      value: 'icon-button',
-      label: 'Icon Button',
-      component: ButtonIconButtonModule.default,
-      snippet:
-        'export default function ButtonIconButton() {\n  return (\n    <Button size="icon" aria-label="Add">\n      <PlusCircleIcon />\n    </Button>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonIconButton',
-        value: 'icon-button',
-        label: 'Icon Button',
-        component: ButtonIconButtonModule.default,
-        snippet:
-          'export default function ButtonIconButton() {\n  return (\n    <Button size="icon" aria-label="Add">\n      <PlusCircleIcon />\n    </Button>\n  );\n}',
-      },
-    ],
-    source:
-      'import { PlusCircleIcon } from \'@heroicons/react/16/solid\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonIconButton() {\n  return (\n    <Button size="icon" aria-label="Add">\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n',
-  },
-  'button-theme': {
-    slug: 'button-theme',
-    component: 'button',
-    defaultExport: {
-      name: 'ButtonNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: ButtonThemeModule.ButtonNeutral,
-      snippet: 'export function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: ButtonThemeModule.ButtonNeutral,
-        snippet: 'export function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}',
-      },
-      {
-        name: 'ButtonAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: ButtonThemeModule.ButtonAccent,
-        snippet:
-          'export function ButtonAccent() {\n  return <Button data-theme="accent">Accent</Button>;\n}',
-      },
-      {
-        name: 'ButtonDestructive',
-        value: 'destructive',
-        label: 'Destructive',
-        component: ButtonThemeModule.ButtonDestructive,
-        snippet:
-          'export function ButtonDestructive() {\n  return <Button data-theme="destructive">Destructive</Button>;\n}',
-      },
-    ],
-    source:
-      'import { Button } from \'@/registry/ui/button\';\n\nexport function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}\n\nexport function ButtonAccent() {\n  return <Button data-theme="accent">Accent</Button>;\n}\n\nexport function ButtonDestructive() {\n  return <Button data-theme="destructive">Destructive</Button>;\n}\n\nexport default ButtonNeutral;\n',
-  },
-  'button-variants': {
-    slug: 'button-variants',
-    component: 'button',
-    defaultExport: {
-      name: 'ButtonSolid',
-      value: 'solid',
-      label: 'Solid',
-      component: ButtonVariantsModule.ButtonSolid,
-      snippet:
-        'export function ButtonSolid() {\n  return <Button variant="solid">Solid</Button>;\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: ButtonVariantsModule.ButtonSolid,
-        snippet:
-          'export function ButtonSolid() {\n  return <Button variant="solid">Solid</Button>;\n}',
-      },
-      {
-        name: 'ButtonOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: ButtonVariantsModule.ButtonOutline,
-        snippet:
-          'export function ButtonOutline() {\n  return <Button variant="outline">Outline</Button>;\n}',
-      },
-      {
-        name: 'ButtonSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: ButtonVariantsModule.ButtonSurface,
-        snippet:
-          'export function ButtonSurface() {\n  return <Button variant="surface">Surface</Button>;\n}',
-      },
-      {
-        name: 'ButtonSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: ButtonVariantsModule.ButtonSoft,
-        snippet:
-          'export function ButtonSoft() {\n  return <Button variant="soft">Soft</Button>;\n}',
-      },
-      {
-        name: 'ButtonGhost',
-        value: 'ghost',
-        label: 'Ghost',
-        component: ButtonVariantsModule.ButtonGhost,
-        snippet:
-          'export function ButtonGhost() {\n  return <Button variant="ghost">Ghost</Button>;\n}',
-      },
-    ],
-    source:
-      'import { Button } from \'@/registry/ui/button\';\n\nexport function ButtonSolid() {\n  return <Button variant="solid">Solid</Button>;\n}\n\nexport function ButtonOutline() {\n  return <Button variant="outline">Outline</Button>;\n}\n\nexport function ButtonSurface() {\n  return <Button variant="surface">Surface</Button>;\n}\n\nexport function ButtonSoft() {\n  return <Button variant="soft">Soft</Button>;\n}\n\nexport function ButtonGhost() {\n  return <Button variant="ghost">Ghost</Button>;\n}\n\nexport default ButtonSolid;\n',
-  },
-  'button-with-icon': {
-    slug: 'button-with-icon',
-    component: 'button',
-    defaultExport: {
-      name: 'ButtonLeading',
-      value: 'leading',
-      label: 'Leading',
-      component: ButtonWithIconModule.ButtonLeading,
-      snippet:
-        'export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonLeading',
-        value: 'leading',
-        label: 'Leading',
-        component: ButtonWithIconModule.ButtonLeading,
-        snippet:
-          'export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}',
-      },
-      {
-        name: 'ButtonTrailing',
-        value: 'trailing',
-        label: 'Trailing',
-        component: ButtonWithIconModule.ButtonTrailing,
-        snippet:
-          'export function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}',
-      },
-    ],
-    source:
-      "import { PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { Button } from '@/registry/ui/button';\n\nexport function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}\n\nexport function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n\nexport default ButtonLeading;\n",
-  },
-  'button-group-default': {
-    slug: 'button-group-default',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupDefault',
-      value: 'default',
-      label: 'Default',
-      component: ButtonGroupDefaultModule.default,
-      snippet:
-        'export default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface" size="icon">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface">One</Button>\n        <Button variant="surface">Two</Button>\n        <Button variant="surface">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupDefault',
-        value: 'default',
-        label: 'Default',
-        component: ButtonGroupDefaultModule.default,
-        snippet:
-          'export default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface" size="icon">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface">One</Button>\n        <Button variant="surface">Two</Button>\n        <Button variant="surface">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { ChevronLeftIcon } from \'@heroicons/react/16/solid\';\nimport { ButtonGroup } from \'@/registry/ui/button-group\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface" size="icon">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant="surface">One</Button>\n        <Button variant="surface">Two</Button>\n        <Button variant="surface">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}\n',
-  },
-  'button-group-hero': {
-    slug: 'button-group-hero',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ButtonGroupHeroModule.default,
-      snippet:
-        'export default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface">Day</Button>\n      <Button variant="surface">Week</Button>\n      <Button variant="surface">Month</Button>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ButtonGroupHeroModule.default,
-        snippet:
-          'export default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface">Day</Button>\n      <Button variant="surface">Week</Button>\n      <Button variant="surface">Month</Button>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { ButtonGroup } from \'@/registry/ui/button-group\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface">Day</Button>\n      <Button variant="surface">Week</Button>\n      <Button variant="surface">Month</Button>\n    </ButtonGroup>\n  );\n}\n',
-  },
-  'button-group-icon-buttons': {
-    slug: 'button-group-icon-buttons',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupIconButtons',
-      value: 'icon-buttons',
-      label: 'Icon Buttons',
-      component: ButtonGroupIconButtonsModule.default,
-      snippet:
-        'export default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface" size="icon">\n        <PencilSquareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <ShareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <BookmarkIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <TrashIcon className="size-3.5" />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupIconButtons',
-        value: 'icon-buttons',
-        label: 'Icon Buttons',
-        component: ButtonGroupIconButtonsModule.default,
-        snippet:
-          'export default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface" size="icon">\n        <PencilSquareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <ShareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <BookmarkIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <TrashIcon className="size-3.5" />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { BookmarkIcon, PencilSquareIcon, ShareIcon, TrashIcon } from \'@heroicons/react/16/solid\';\nimport { ButtonGroup } from \'@/registry/ui/button-group\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface" size="icon">\n        <PencilSquareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <ShareIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <BookmarkIcon className="size-3.5" />\n      </Button>\n      <Button variant="surface" size="icon">\n        <TrashIcon className="size-3.5" />\n      </Button>\n    </ButtonGroup>\n  );\n}\n',
-  },
-  'button-group-vertical': {
-    slug: 'button-group-vertical',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupVertical',
-      value: 'vertical',
-      label: 'Vertical',
-      component: ButtonGroupVerticalModule.default,
-      snippet:
-        'export default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation="vertical">\n      <Button variant="surface" size="icon">\n        <PlusIcon />\n      </Button>\n      <Button variant="surface" size="icon">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupVertical',
-        value: 'vertical',
-        label: 'Vertical',
-        component: ButtonGroupVerticalModule.default,
-        snippet:
-          'export default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation="vertical">\n      <Button variant="surface" size="icon">\n        <PlusIcon />\n      </Button>\n      <Button variant="surface" size="icon">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { MinusIcon, PlusIcon } from \'@heroicons/react/16/solid\';\nimport { ButtonGroup } from \'@/registry/ui/button-group\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation="vertical">\n      <Button variant="surface" size="icon">\n        <PlusIcon />\n      </Button>\n      <Button variant="surface" size="icon">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}\n',
-  },
-  'button-group-with-icons': {
-    slug: 'button-group-with-icons',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupWithIcons',
-      value: 'with-icons',
-      label: 'With Icons',
-      component: ButtonGroupWithIconsModule.default,
-      snippet:
-        'export default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant="surface">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupWithIcons',
-        value: 'with-icons',
-        label: 'With Icons',
-        component: ButtonGroupWithIconsModule.default,
-        snippet:
-          'export default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant="surface">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant="surface">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant=\"surface\">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
-  },
-  'button-group-with-separator': {
-    slug: 'button-group-with-separator',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupWithSeparator',
-      value: 'with-separator',
-      label: 'With Separator',
-      component: ButtonGroupWithSeparatorModule.default,
-      snippet:
-        'export default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant="soft">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant="soft">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupWithSeparator',
-        value: 'with-separator',
-        label: 'With Separator',
-        component: ButtonGroupWithSeparatorModule.default,
-        snippet:
-          'export default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant="soft">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant="soft">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "import { MagnifyingGlassIcon, PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup, ButtonGroupSeparator } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"soft\">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant=\"soft\">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}\n",
-  },
-  'button-group-with-text': {
-    slug: 'button-group-with-text',
-    component: 'button-group',
-    defaultExport: {
-      name: 'ButtonGroupWithText',
-      value: 'with-text',
-      label: 'With Text',
-      component: ButtonGroupWithTextModule.default,
-      snippet:
-        'export default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant="surface">Name</Button>\n      <Button variant="surface">Date</Button>\n      <Button variant="surface">Size</Button>\n    </ButtonGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ButtonGroupWithText',
-        value: 'with-text',
-        label: 'With Text',
-        component: ButtonGroupWithTextModule.default,
-        snippet:
-          'export default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant="surface">Name</Button>\n      <Button variant="surface">Date</Button>\n      <Button variant="surface">Size</Button>\n    </ButtonGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { ButtonGroup, ButtonGroupText } from \'@/registry/ui/button-group\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant="surface">Name</Button>\n      <Button variant="surface">Date</Button>\n      <Button variant="surface">Size</Button>\n    </ButtonGroup>\n  );\n}\n',
-  },
-  'center-default': {
-    slug: 'center-default',
-    component: 'center',
-    defaultExport: {
-      name: 'CenterDefault',
-      value: 'default',
-      label: 'Default',
-      component: CenterDefaultModule.default,
-      snippet:
-        'export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label="Empty state" />}\n      className="size-40 rounded-md border border-neutral-a6"\n    >\n      <p className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Nothing here yet</p>\n    </Center>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CenterDefault',
-        value: 'default',
-        label: 'Default',
-        component: CenterDefaultModule.default,
-        snippet:
-          'export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label="Empty state" />}\n      className="size-40 rounded-md border border-neutral-a6"\n    >\n      <p className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Nothing here yet</p>\n    </Center>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Center } from \'@/registry/ui/center\';\n\nexport default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label="Empty state" />}\n      className="size-40 rounded-md border border-neutral-a6"\n    >\n      <p className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Nothing here yet</p>\n    </Center>\n  );\n}\n',
-  },
-  'center-hero': {
-    slug: 'center-hero',
-    component: 'center',
-    defaultExport: {
-      name: 'CenterHero',
-      value: 'hero',
-      label: 'Hero',
-      component: CenterHeroModule.default,
-      snippet:
-        'export default function CenterHero() {\n  return (\n    <Center className="size-40 rounded-md border border-neutral-a6">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Centred</div>\n    </Center>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CenterHero',
-        value: 'hero',
-        label: 'Hero',
-        component: CenterHeroModule.default,
-        snippet:
-          'export default function CenterHero() {\n  return (\n    <Center className="size-40 rounded-md border border-neutral-a6">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Centred</div>\n    </Center>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Center } from \'@/registry/ui/center\';\n\nexport default function CenterHero() {\n  return (\n    <Center className="size-40 rounded-md border border-neutral-a6">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Centred</div>\n    </Center>\n  );\n}\n',
-  },
-  'checkbox-default': {
-    slug: 'checkbox-default',
-    component: 'checkbox',
-    defaultExport: {
-      name: 'CheckboxDefault',
-      value: 'default',
-      label: 'Default',
-      component: CheckboxDefaultModule.default,
-      snippet:
-        'export default function CheckboxDefault() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxDefault',
-        value: 'default',
-        label: 'Default',
-        component: CheckboxDefaultModule.default,
-        snippet:
-          'export default function CheckboxDefault() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Checkbox } from \'@/registry/ui/checkbox\';\n\nexport default function CheckboxDefault() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}\n',
-  },
-  'checkbox-hero': {
-    slug: 'checkbox-hero',
-    component: 'checkbox',
-    defaultExport: {
-      name: 'CheckboxHero',
-      value: 'hero',
-      label: 'Hero',
-      component: CheckboxHeroModule.default,
-      snippet:
-        'export default function CheckboxHero() {\n  return (\n    <div className="flex flex-col gap-2">\n      <label className="flex items-center gap-2">\n        <Checkbox defaultChecked />\n        <span className="text-sm text-foreground">Checked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox />\n        <span className="text-sm text-foreground">Unchecked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox indeterminate />\n        <span className="text-sm text-foreground">Indeterminate</span>\n      </label>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxHero',
-        value: 'hero',
-        label: 'Hero',
-        component: CheckboxHeroModule.default,
-        snippet:
-          'export default function CheckboxHero() {\n  return (\n    <div className="flex flex-col gap-2">\n      <label className="flex items-center gap-2">\n        <Checkbox defaultChecked />\n        <span className="text-sm text-foreground">Checked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox />\n        <span className="text-sm text-foreground">Unchecked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox indeterminate />\n        <span className="text-sm text-foreground">Indeterminate</span>\n      </label>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Checkbox } from \'@/registry/ui/checkbox\';\n\nexport default function CheckboxHero() {\n  return (\n    <div className="flex flex-col gap-2">\n      <label className="flex items-center gap-2">\n        <Checkbox defaultChecked />\n        <span className="text-sm text-foreground">Checked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox />\n        <span className="text-sm text-foreground">Unchecked</span>\n      </label>\n      <label className="flex items-center gap-2">\n        <Checkbox indeterminate />\n        <span className="text-sm text-foreground">Indeterminate</span>\n      </label>\n    </div>\n  );\n}\n',
-  },
-  'checkbox-indeterminate': {
-    slug: 'checkbox-indeterminate',
-    component: 'checkbox',
-    defaultExport: {
-      name: 'CheckboxIndeterminate',
-      value: 'indeterminate',
-      label: 'Indeterminate',
-      component: CheckboxIndeterminateModule.default,
-      snippet:
-        'export default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState([\'email\']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className="text-sm text-foreground">All notifications</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className="flex items-center gap-2">\n            <Checkbox value={option.value} />\n            <span className="text-sm text-foreground">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxIndeterminate',
-        value: 'indeterminate',
-        label: 'Indeterminate',
-        component: CheckboxIndeterminateModule.default,
-        snippet:
-          'export default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState([\'email\']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className="text-sm text-foreground">All notifications</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className="flex items-center gap-2">\n            <Checkbox value={option.value} />\n            <span className="text-sm text-foreground">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst OPTIONS = [\n  { value: 'email', label: 'Email updates' },\n  { value: 'push', label: 'Push notifications' },\n  { value: 'sms', label: 'SMS alerts' },\n];\n\nexport default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState(['email']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className=\"text-sm text-foreground\">All notifications</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className=\"flex items-center gap-2\">\n            <Checkbox value={option.value} />\n            <span className=\"text-sm text-foreground\">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}\n",
-  },
-  'checkbox-theme': {
-    slug: 'checkbox-theme',
-    component: 'checkbox',
-    defaultExport: {
-      name: 'CheckboxNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: CheckboxThemeModule.CheckboxNeutral,
-      snippet:
-        'export function CheckboxNeutral() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: CheckboxThemeModule.CheckboxNeutral,
-        snippet:
-          'export function CheckboxNeutral() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-      },
-      {
-        name: 'CheckboxAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: CheckboxThemeModule.CheckboxAccent,
-        snippet:
-          'export function CheckboxAccent() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox data-theme="accent" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Checkbox } from \'@/registry/ui/checkbox\';\n\nexport function CheckboxNeutral() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport function CheckboxAccent() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox data-theme="accent" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport default CheckboxNeutral;\n',
-  },
-  'checkbox-variant': {
-    slug: 'checkbox-variant',
-    component: 'checkbox',
-    defaultExport: {
-      name: 'CheckboxSolid',
-      value: 'solid',
-      label: 'Solid',
-      component: CheckboxVariantModule.CheckboxSolid,
-      snippet:
-        'export function CheckboxSolid() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox variant="solid" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: CheckboxVariantModule.CheckboxSolid,
-        snippet:
-          'export function CheckboxSolid() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox variant="solid" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-      },
-      {
-        name: 'CheckboxSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: CheckboxVariantModule.CheckboxSurface,
-        snippet:
-          'export function CheckboxSurface() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox variant="surface" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Checkbox } from \'@/registry/ui/checkbox\';\n\nexport function CheckboxSolid() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox variant="solid" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport function CheckboxSurface() {\n  return (\n    <label className="flex items-center gap-2">\n      <Checkbox variant="surface" defaultChecked />\n      <span className="text-sm text-foreground">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport default CheckboxSolid;\n',
-  },
-  'checkbox-group-default': {
-    slug: 'checkbox-group-default',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupDefault',
-      value: 'default',
-      label: 'Default',
-      component: CheckboxGroupDefaultModule.default,
-      snippet:
-        'export default function CheckboxGroupDefault() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Sound preferences</p>\n      <CheckboxGroup defaultValue={[\'acoustic\']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className="flex items-center gap-2">\n            <Checkbox value={pref.value} />\n            <span className="text-sm text-foreground">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupDefault',
-        value: 'default',
-        label: 'Default',
-        component: CheckboxGroupDefaultModule.default,
-        snippet:
-          'export default function CheckboxGroupDefault() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Sound preferences</p>\n      <CheckboxGroup defaultValue={[\'acoustic\']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className="flex items-center gap-2">\n            <Checkbox value={pref.value} />\n            <span className="text-sm text-foreground">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      "import { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst PREFERENCES = [\n  { value: 'acoustic', label: 'Acoustic' },\n  { value: 'instrumental', label: 'Instrumental' },\n  { value: 'live', label: 'Live recordings' },\n];\n\nexport default function CheckboxGroupDefault() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Sound preferences</p>\n      <CheckboxGroup defaultValue={['acoustic']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className=\"flex items-center gap-2\">\n            <Checkbox value={pref.value} />\n            <span className=\"text-sm text-foreground\">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n",
-  },
-  'checkbox-group-hero': {
-    slug: 'checkbox-group-hero',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupHero',
-      value: 'hero',
-      label: 'Hero',
-      component: CheckboxGroupHeroModule.default,
-      snippet:
-        'export default function CheckboxGroupHero() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupHero',
-        value: 'hero',
-        label: 'Hero',
-        component: CheckboxGroupHeroModule.default,
-        snippet:
-          'export default function CheckboxGroupHero() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'electronic', label: 'Electronic' },\n  { value: 'hip-hop', label: 'Hip-Hop' },\n];\n\nexport default function CheckboxGroupHero() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n",
-  },
-  'checkbox-group-nested': {
-    slug: 'checkbox-group-nested',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupNested',
-      value: 'nested',
-      label: 'Nested',
-      component: CheckboxGroupNestedModule.default,
-      snippet:
-        'export default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>([\'house\', \'pop\']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className="gap-3"\n    >\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className="text-sm font-medium text-foreground">All genres</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        <label className="flex items-center gap-2">\n          <Checkbox value="pop" />\n          <span className="text-sm text-foreground">Pop</span>\n        </label>\n        <label className="flex items-center gap-2">\n          <Checkbox value="jazz" />\n          <span className="text-sm text-foreground">Jazz</span>\n        </label>\n        <div className="flex flex-col gap-2">\n          <label className="flex items-center gap-2">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className="text-sm font-medium text-foreground">Electronic</span>\n          </label>\n          <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className="flex items-center gap-2">\n                <Checkbox value={item.value} />\n                <span className="text-sm text-foreground">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupNested',
-        value: 'nested',
-        label: 'Nested',
-        component: CheckboxGroupNestedModule.default,
-        snippet:
-          'export default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>([\'house\', \'pop\']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className="gap-3"\n    >\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className="text-sm font-medium text-foreground">All genres</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        <label className="flex items-center gap-2">\n          <Checkbox value="pop" />\n          <span className="text-sm text-foreground">Pop</span>\n        </label>\n        <label className="flex items-center gap-2">\n          <Checkbox value="jazz" />\n          <span className="text-sm text-foreground">Jazz</span>\n        </label>\n        <div className="flex flex-col gap-2">\n          <label className="flex items-center gap-2">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className="text-sm font-medium text-foreground">Electronic</span>\n          </label>\n          <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className="flex items-center gap-2">\n                <Checkbox value={item.value} />\n                <span className="text-sm text-foreground">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport * as React from \'react\';\nimport { Checkbox } from \'@/registry/ui/checkbox\';\nimport { CheckboxGroup } from \'@/registry/ui/checkbox-group\';\n\nconst ELECTRONIC = [\n  { value: \'house\', label: \'House\' },\n  { value: \'techno\', label: \'Techno\' },\n  { value: \'ambient\', label: \'Ambient\' },\n];\n\nconst ALL_VALUES = [...ELECTRONIC.map((i) => i.value), \'pop\', \'jazz\'];\n\nexport default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>([\'house\', \'pop\']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className="gap-3"\n    >\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className="text-sm font-medium text-foreground">All genres</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        <label className="flex items-center gap-2">\n          <Checkbox value="pop" />\n          <span className="text-sm text-foreground">Pop</span>\n        </label>\n        <label className="flex items-center gap-2">\n          <Checkbox value="jazz" />\n          <span className="text-sm text-foreground">Jazz</span>\n        </label>\n        <div className="flex flex-col gap-2">\n          <label className="flex items-center gap-2">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className="text-sm font-medium text-foreground">Electronic</span>\n          </label>\n          <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className="flex items-center gap-2">\n                <Checkbox value={item.value} />\n                <span className="text-sm text-foreground">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}\n',
-  },
-  'checkbox-group-parent': {
-    slug: 'checkbox-group-parent',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupParent',
-      value: 'parent',
-      label: 'Parent',
-      component: CheckboxGroupParentModule.default,
-      snippet:
-        'export default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>([\'jazz\']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className="gap-3"\n    >\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className="text-sm font-medium text-foreground">All genres</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupParent',
-        value: 'parent',
-        label: 'Parent',
-        component: CheckboxGroupParentModule.default,
-        snippet:
-          'export default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>([\'jazz\']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className="gap-3"\n    >\n      <label className="flex items-center gap-2">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className="text-sm font-medium text-foreground">All genres</span>\n      </label>\n      <div className="ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'classical', label: 'Classical' },\n  { value: 'blues', label: 'Blues' },\n];\n\nexport default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>(['jazz']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}\n",
-  },
-  'checkbox-group-theme': {
-    slug: 'checkbox-group-theme',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: CheckboxGroupThemeModule.CheckboxGroupNeutral,
-      snippet:
-        'export function CheckboxGroupNeutral() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: CheckboxGroupThemeModule.CheckboxGroupNeutral,
-        snippet:
-          'export function CheckboxGroupNeutral() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-      {
-        name: 'CheckboxGroupAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: CheckboxGroupThemeModule.CheckboxGroupAccent,
-        snippet:
-          'export function CheckboxGroupAccent() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup data-theme="accent" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      "import { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'electronic', label: 'Electronic' },\n  { value: 'hip-hop', label: 'Hip-Hop' },\n];\n\nexport function CheckboxGroupNeutral() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport function CheckboxGroupAccent() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup data-theme=\"accent\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport default CheckboxGroupNeutral;\n",
-  },
-  'checkbox-group-variant': {
-    slug: 'checkbox-group-variant',
-    component: 'checkbox-group',
-    defaultExport: {
-      name: 'CheckboxGroupSolid',
-      value: 'solid',
-      label: 'Solid',
-      component: CheckboxGroupVariantModule.CheckboxGroupSolid,
-      snippet:
-        'export function CheckboxGroupSolid() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup variant="solid" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CheckboxGroupSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: CheckboxGroupVariantModule.CheckboxGroupSolid,
-        snippet:
-          'export function CheckboxGroupSolid() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup variant="solid" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-      {
-        name: 'CheckboxGroupSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: CheckboxGroupVariantModule.CheckboxGroupSurface,
-        snippet:
-          'export function CheckboxGroupSurface() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup variant="surface" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Checkbox } from \'@/registry/ui/checkbox\';\nimport { CheckboxGroup } from \'@/registry/ui/checkbox-group\';\n\nconst GENRES = [\n  { value: \'jazz\', label: \'Jazz\' },\n  { value: \'electronic\', label: \'Electronic\' },\n  { value: \'hip-hop\', label: \'Hip-Hop\' },\n];\n\nexport function CheckboxGroupSolid() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup variant="solid" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport function CheckboxGroupSurface() {\n  return (\n    <div className="flex flex-col gap-3">\n      <p className="text-sm font-medium text-foreground">Pick a genre</p>\n      <CheckboxGroup variant="surface" defaultValue={[\'jazz\']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className="flex items-center gap-2">\n            <Checkbox value={genre.value} />\n            <span className="text-sm text-foreground">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport default CheckboxGroupSolid;\n',
-  },
-  'collapsible-button-trigger': {
-    slug: 'collapsible-button-trigger',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleButtonTrigger',
-      value: 'button-trigger',
-      label: 'Button Trigger',
-      component: CollapsibleButtonTriggerModule.default,
-      snippet:
-        'export default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger\n        render={<Button variant="outline" />}\n        className="w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleButtonTrigger',
-        value: 'button-trigger',
-        label: 'Button Trigger',
-        component: CollapsibleButtonTriggerModule.default,
-        snippet:
-          'export default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger\n        render={<Button variant="outline" />}\n        className="w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Button } from \'@/registry/ui/button\';\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger\n        render={<Button variant="outline" />}\n        className="w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n',
-  },
-  'collapsible-custom-icon': {
-    slug: 'collapsible-custom-icon',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleCustomIcon',
-      value: 'custom-icon',
-      label: 'Custom Icon',
-      component: CollapsibleCustomIconModule.default,
-      snippet:
-        'export default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="collapsed"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n        <MinusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="expanded"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleCustomIcon',
-        value: 'custom-icon',
-        label: 'Custom Icon',
-        component: CollapsibleCustomIconModule.default,
-        snippet:
-          'export default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="collapsed"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n        <MinusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="expanded"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { MinusIcon, PlusIcon } from \'@heroicons/react/16/solid\';\n\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="collapsed"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n        <MinusIcon\n          data-slot="collapsible-trigger-icon"\n          data-when="expanded"\n          className="size-4 shrink-0 text-neutral-11"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n',
-  },
-  'collapsible-hero': {
-    slug: 'collapsible-hero',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleHero',
-      value: 'hero',
-      label: 'Hero',
-      component: CollapsibleHeroModule.default,
-      snippet:
-        'export default function CollapsibleHero() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleHero',
-        value: 'hero',
-        label: 'Hero',
-        component: CollapsibleHeroModule.default,
-        snippet:
-          'export default function CollapsibleHero() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport default function CollapsibleHero() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n',
-  },
-  'collapsible-hidden-until-found': {
-    slug: 'collapsible-hidden-until-found',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleHiddenUntilFound',
-      value: 'hidden-until-found',
-      label: 'Hidden Until Found',
-      component: CollapsibleHiddenUntilFoundModule.default,
-      snippet:
-        'export default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleHiddenUntilFound',
-        value: 'hidden-until-found',
-        label: 'Hidden Until Found',
-        component: CollapsibleHiddenUntilFoundModule.default,
-        snippet:
-          'export default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n',
-  },
-  'collapsible-icon-position': {
-    slug: 'collapsible-icon-position',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleEnd',
-      value: 'end',
-      label: 'End',
-      component: CollapsibleIconPositionModule.CollapsibleEnd,
-      snippet:
-        'export function CollapsibleEnd() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger iconPosition="end">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleEnd',
-        value: 'end',
-        label: 'End',
-        component: CollapsibleIconPositionModule.CollapsibleEnd,
-        snippet:
-          'export function CollapsibleEnd() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger iconPosition="end">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-      {
-        name: 'CollapsibleStart',
-        value: 'start',
-        label: 'Start',
-        component: CollapsibleIconPositionModule.CollapsibleStart,
-        snippet:
-          'export function CollapsibleStart() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger iconPosition="start">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport function CollapsibleEnd() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger iconPosition="end">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleStart() {\n  return (\n    <Collapsible className="w-full max-w-sm">\n      <CollapsibleTrigger iconPosition="start">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleEnd;\n',
-  },
-  'collapsible-variants': {
-    slug: 'collapsible-variants',
-    component: 'collapsible',
-    defaultExport: {
-      name: 'CollapsibleUnderline',
-      value: 'underline',
-      label: 'Underline',
-      component: CollapsibleVariantsModule.CollapsibleUnderline,
-      snippet:
-        'export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant="underline" className="w-full max-w-sm">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'CollapsibleUnderline',
-        value: 'underline',
-        label: 'Underline',
-        component: CollapsibleVariantsModule.CollapsibleUnderline,
-        snippet:
-          'export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant="underline" className="w-full max-w-sm">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-      {
-        name: 'CollapsibleSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: CollapsibleVariantsModule.CollapsibleSoft,
-        snippet:
-          'export function CollapsibleSoft() {\n  return (\n    <Collapsible variant="soft" className="w-full max-w-sm">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Collapsible, CollapsibleContent, CollapsibleTrigger } from \'@/registry/ui/collapsible\';\n\nexport function CollapsibleUnderline() {\n  return (\n    <Collapsible variant="underline" className="w-full max-w-sm">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleSoft() {\n  return (\n    <Collapsible variant="soft" className="w-full max-w-sm">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleUnderline;\n',
-  },
-  'combobox-async-search': {
-    slug: 'combobox-async-search',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxAsyncSearch',
-      value: 'async-search',
-      label: 'Async Search',
-      component: ComboboxAsyncSearchModule.default,
-      snippet:
-        "export default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'ComboboxAsyncSearch',
-        value: 'async-search',
-        label: 'Async Search',
-        component: ComboboxAsyncSearchModule.default,
-        snippet:
-          "export default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}",
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxStatus,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst reviewers = [\n  'Ada Lovelace',\n  'Alan Turing',\n  'Grace Hopper',\n  'Katherine Johnson',\n  'Margaret Hamilton',\n  'Linus Torvalds',\n  'Dennis Ritchie',\n  'Barbara Liskov',\n];\n\nfunction searchReviewers(query: string) {\n  return new Promise<string[]>((resolve) => {\n    setTimeout(() => {\n      resolve(reviewers.filter((name) => name.toLowerCase().includes(query.toLowerCase())));\n    }, 600);\n  });\n}\n\nexport default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-clearable': {
-    slug: 'combobox-clearable',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxClearable',
-      value: 'clearable',
-      label: 'Clearable',
-      component: ComboboxClearableModule.default,
-      snippet:
-        'export default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue="Cherry">\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxClearable',
-        value: 'clearable',
-        label: 'Clearable',
-        component: ComboboxClearableModule.default,
-        snippet:
-          'export default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue="Cherry">\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxClear,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue=\"Cherry\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-empty': {
-    slug: 'combobox-empty',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxEmptyState',
-      value: 'empty-state',
-      label: 'Empty State',
-      component: ComboboxEmptyModule.default,
-      snippet:
-        'export default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue="zzz">\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxEmptyState',
-        value: 'empty-state',
-        label: 'Empty State',
-        component: ComboboxEmptyModule.default,
-        snippet:
-          'export default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue="zzz">\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue=\"zzz\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-groups': {
-    slug: 'combobox-groups',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxGroups',
-      value: 'groups',
-      label: 'Groups',
-      component: ComboboxGroupsModule.default,
-      snippet:
-        'export default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Produce" placeholder="Select produce" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxGroups',
-        value: 'groups',
-        label: 'Groups',
-        component: ComboboxGroupsModule.default,
-        snippet:
-          'export default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Produce" placeholder="Select produce" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Combobox,\n  ComboboxCollection,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n  ComboboxSeparator,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\ninterface ProduceGroup {\n  label: string;\n  items: string[];\n}\n\nconst produce: ProduceGroup[] = [\n  { label: 'Fruits', items: ['Apple', 'Banana', 'Cherry', 'Mango', 'Peach'] },\n  { label: 'Vegetables', items: ['Carrot', 'Celery', 'Kale', 'Spinach', 'Zucchini'] },\n];\n\nexport default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Produce\" placeholder=\"Select produce\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-hero': {
-    slug: 'combobox-hero',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ComboboxHeroModule.default,
-      snippet:
-        'export default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ComboboxHeroModule.default,
-        snippet:
-          'export default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className="w-64">\n        <ComboboxInput aria-label="Fruit" placeholder="Select a fruit" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-input-in-popup': {
-    slug: 'combobox-input-in-popup',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxInputInPopup',
-      value: 'input-in-popup',
-      label: 'Input In Popup',
-      component: ComboboxInputInPopupModule.default,
-      snippet:
-        'export default function ComboboxInputInPopup() {\n  return (\n    <div className="flex flex-col gap-1.5">\n      <Label id="country-label">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant="outline" className="w-56 justify-between font-normal" />}\n          aria-labelledby="country-label"\n        >\n          <ComboboxValue placeholder="Select a country" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label="Select a country" className="min-w-56">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label="Search countries" placeholder="Search countries" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxInputInPopup',
-        value: 'input-in-popup',
-        label: 'Input In Popup',
-        component: ComboboxInputInPopupModule.default,
-        snippet:
-          'export default function ComboboxInputInPopup() {\n  return (\n    <div className="flex flex-col gap-1.5">\n      <Label id="country-label">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant="outline" className="w-56 justify-between font-normal" />}\n          aria-labelledby="country-label"\n        >\n          <ComboboxValue placeholder="Select a country" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label="Select a country" className="min-w-56">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label="Search countries" placeholder="Search countries" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Label } from '@/registry/ui/label';\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxIcon,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n  ComboboxValue,\n} from '@/registry/ui/combobox';\n\nconst countries = [\n  'Australia',\n  'Brazil',\n  'Canada',\n  'France',\n  'Germany',\n  'India',\n  'Japan',\n  'Mexico',\n  'Spain',\n  'United Kingdom',\n];\n\nexport default function ComboboxInputInPopup() {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <Label id=\"country-label\">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant=\"outline\" className=\"w-56 justify-between font-normal\" />}\n          aria-labelledby=\"country-label\"\n        >\n          <ComboboxValue placeholder=\"Select a country\" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label=\"Select a country\" className=\"min-w-56\">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label=\"Search countries\" placeholder=\"Search countries\" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}\n",
-  },
-  'combobox-invalid': {
-    slug: 'combobox-invalid',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxInvalid',
-      value: 'invalid',
-      label: 'Invalid',
-      component: ComboboxInvalidModule.default,
-      snippet:
-        'export default function ComboboxInvalid() {\n  return (\n    <Field name="fruit" invalid className="w-64">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder="Select a fruit" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxInvalid',
-        value: 'invalid',
-        label: 'Invalid',
-        component: ComboboxInvalidModule.default,
-        snippet:
-          'export default function ComboboxInvalid() {\n  return (\n    <Field name="fruit" invalid className="w-64">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder="Select a fruit" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Field, FieldError, FieldLabel } from '@/registry/ui/form';\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxInvalid() {\n  return (\n    <Field name=\"fruit\" invalid className=\"w-64\">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder=\"Select a fruit\" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}\n",
-  },
-  'combobox-multiple': {
-    slug: 'combobox-multiple',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxMultiple',
-      value: 'multiple',
-      label: 'Multiple',
-      component: ComboboxMultipleModule.default,
-      snippet:
-        "export default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'ComboboxMultiple',
-        value: 'multiple',
-        label: 'Multiple',
-        component: ComboboxMultipleModule.default,
-        snippet:
-          "export default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}",
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChipRemove,\n  ComboboxChips,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n  ComboboxValue,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
-  },
-  'combobox-theme': {
-    slug: 'combobox-theme',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: ComboboxThemeModule.ComboboxNeutral,
-      snippet: 'export function ComboboxNeutral() {\n  return <FruitCombobox />;\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: ComboboxThemeModule.ComboboxNeutral,
-        snippet: 'export function ComboboxNeutral() {\n  return <FruitCombobox />;\n}',
-      },
-      {
-        name: 'ComboboxAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: ComboboxThemeModule.ComboboxAccent,
-        snippet:
-          'export function ComboboxAccent() {\n  return <FruitCombobox theme="accent" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nfunction FruitCombobox({ theme }: { theme?: string }) {\n  return (\n    <Combobox items={fruits} defaultValue=\"Apple\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent data-theme={theme}>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n\nexport function ComboboxNeutral() {\n  return <FruitCombobox />;\n}\n\nexport function ComboboxAccent() {\n  return <FruitCombobox theme=\"accent\" />;\n}\n\nexport default ComboboxNeutral;\n",
-  },
-  'combobox-variants': {
-    slug: 'combobox-variants',
-    component: 'combobox',
-    defaultExport: {
-      name: 'ComboboxSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: ComboboxVariantsModule.ComboboxSoft,
-      snippet: 'export function ComboboxSoft() {\n  return <FruitCombobox variant="soft" />;\n}',
-    },
-    exports: [
-      {
-        name: 'ComboboxSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: ComboboxVariantsModule.ComboboxSoft,
-        snippet: 'export function ComboboxSoft() {\n  return <FruitCombobox variant="soft" />;\n}',
-      },
-      {
-        name: 'ComboboxSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: ComboboxVariantsModule.ComboboxSolid,
-        snippet:
-          'export function ComboboxSolid() {\n  return <FruitCombobox variant="solid" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nfunction FruitCombobox({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Combobox items={fruits} defaultValue=\"Apple\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent variant={variant}>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n\nexport function ComboboxSoft() {\n  return <FruitCombobox variant=\"soft\" />;\n}\n\nexport function ComboboxSolid() {\n  return <FruitCombobox variant=\"solid\" />;\n}\n\nexport default ComboboxSoft;\n",
-  },
-  'context-menu-checkbox-items': {
-    slug: 'context-menu-checkbox-items',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuCheckboxItems',
-      value: 'checkbox-items',
-      label: 'Checkbox Items',
-      component: ContextMenuCheckboxItemsModule.default,
-      snippet:
-        'export default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuCheckboxItems',
-        value: 'checkbox-items',
-        label: 'Checkbox Items',
-        component: ContextMenuCheckboxItemsModule.default,
-        snippet:
-          'export default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuContent,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
-  },
-  'context-menu-destructive': {
-    slug: 'context-menu-destructive',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuDestructive',
-      value: 'destructive',
-      label: 'Destructive',
-      component: ContextMenuDestructiveModule.default,
-      snippet:
-        'export default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuDestructive',
-        value: 'destructive',
-        label: 'Destructive',
-        component: ContextMenuDestructiveModule.default,
-        snippet:
-          'export default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from \'@/registry/ui/context-menu\';\n\nexport default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n',
-  },
-  'context-menu-disabled-items': {
-    slug: 'context-menu-disabled-items',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuDisabledItems',
-      value: 'disabled-items',
-      label: 'Disabled Items',
-      component: ContextMenuDisabledItemsModule.default,
-      snippet:
-        'export default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuDisabledItems',
-        value: 'disabled-items',
-        label: 'Disabled Items',
-        component: ContextMenuDisabledItemsModule.default,
-        snippet:
-          'export default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
-  },
-  'context-menu-hero': {
-    slug: 'context-menu-hero',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ContextMenuHeroModule.default,
-      snippet:
-        'export default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ContextMenuHeroModule.default,
-        snippet:
-          'export default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from \'@/registry/ui/context-menu\';\n\nexport default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n',
-  },
-  'context-menu-radio-items': {
-    slug: 'context-menu-radio-items',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuRadioItems',
-      value: 'radio-items',
-      label: 'Radio Items',
-      component: ContextMenuRadioItemsModule.default,
-      snippet:
-        'export default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue="name">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="date">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="size">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuRadioItems',
-        value: 'radio-items',
-        label: 'Radio Items',
-        component: ContextMenuRadioItemsModule.default,
-        snippet:
-          'export default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue="name">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="date">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="size">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuLabel,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuTrigger,\n} from \'@/registry/ui/context-menu\';\n\nexport default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue="name">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="date">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value="size">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n',
-  },
-  'context-menu-shortcuts': {
-    slug: 'context-menu-shortcuts',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuShortcuts',
-      value: 'shortcuts',
-      label: 'Shortcuts',
-      component: ContextMenuShortcutsModule.default,
-      snippet:
-        'export default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuShortcuts',
-        value: 'shortcuts',
-        label: 'Shortcuts',
-        component: ContextMenuShortcutsModule.default,
-        snippet:
-          'export default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
-  },
-  'context-menu-submenu': {
-    slug: 'context-menu-submenu',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuSubmenu',
-      value: 'submenu',
-      label: 'Submenu',
-      component: ContextMenuSubmenuModule.default,
-      snippet:
-        'export default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuSubmenu',
-        value: 'submenu',
-        label: 'Submenu',
-        component: ContextMenuSubmenuModule.default,
-        snippet:
-          'export default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuSub,\n  ContextMenuSubContent,\n  ContextMenuSubTrigger,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
-  },
-  'context-menu-theme': {
-    slug: 'context-menu-theme',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: ContextMenuThemeModule.ContextMenuNeutral,
-      snippet:
-        'export function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: ContextMenuThemeModule.ContextMenuNeutral,
-        snippet:
-          'export function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-      {
-        name: 'ContextMenuAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: ContextMenuThemeModule.ContextMenuAccent,
-        snippet:
-          'export function ContextMenuAccent() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent data-theme="accent">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from \'@/registry/ui/context-menu\';\n\nexport function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport function ContextMenuAccent() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent data-theme="accent">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport default ContextMenuNeutral;\n',
-  },
-  'context-menu-variants': {
-    slug: 'context-menu-variants',
-    component: 'context-menu',
-    defaultExport: {
-      name: 'ContextMenuSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: ContextMenuVariantsModule.ContextMenuSoft,
-      snippet:
-        'export function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant="soft">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ContextMenuSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: ContextMenuVariantsModule.ContextMenuSoft,
-        snippet:
-          'export function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant="soft">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-      {
-        name: 'ContextMenuSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: ContextMenuVariantsModule.ContextMenuSolid,
-        snippet:
-          'export function ContextMenuSolid() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant="solid">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from \'@/registry/ui/context-menu\';\n\nexport function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant="soft">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport function ContextMenuSolid() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className="flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant="solid">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant="destructive">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport default ContextMenuSoft;\n',
-  },
-  'dialog-default': {
-    slug: 'dialog-default',
-    component: 'dialog',
-    defaultExport: {
-      name: 'DialogDefault',
-      value: 'default',
-      label: 'Default',
-      component: DialogDefaultModule.default,
-      snippet:
-        "export default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'DialogDefault',
-        value: 'default',
-        label: 'Default',
-        component: DialogDefaultModule.default,
-        snippet:
-          "export default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}",
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/registry/ui/dialog';\nimport { Button } from '@/registry/ui/button';\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
-  },
-  'dialog-hero': {
-    slug: 'dialog-hero',
-    component: 'dialog',
-    defaultExport: {
-      name: 'DialogHero',
-      value: 'hero',
-      label: 'Hero',
-      component: DialogHeroModule.default,
-      snippet:
-        'export default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="outline">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className="flex flex-col gap-1.5 px-6">\n          <label htmlFor="playlist-name" className="text-sm font-medium text-neutral-12">\n            Name\n          </label>\n          <input\n            id="playlist-name"\n            placeholder="My playlist"\n            className="h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant="outline">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'DialogHero',
-        value: 'hero',
-        label: 'Hero',
-        component: DialogHeroModule.default,
-        snippet:
-          'export default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="outline">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className="flex flex-col gap-1.5 px-6">\n          <label htmlFor="playlist-name" className="text-sm font-medium text-neutral-12">\n            Name\n          </label>\n          <input\n            id="playlist-name"\n            placeholder="My playlist"\n            className="h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant="outline">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \'@/registry/ui/dialog\';\nimport { Button } from \'@/registry/ui/button\';\n\nexport default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="outline">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className="flex flex-col gap-1.5 px-6">\n          <label htmlFor="playlist-name" className="text-sm font-medium text-neutral-12">\n            Name\n          </label>\n          <input\n            id="playlist-name"\n            placeholder="My playlist"\n            className="h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant="outline">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}\n',
-  },
-  'dialog-scrollable': {
-    slug: 'dialog-scrollable',
-    component: 'dialog',
-    defaultExport: {
-      name: 'DialogScrollable',
-      value: 'scrollable',
-      label: 'Scrollable',
-      component: DialogScrollableModule.default,
-      snippet:
-        'export default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="outline">Release notes</Button>} />\n      <DialogContent className="flex max-h-[80vh] flex-col gap-0">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{"What\'s new in the latest versions of the app."}</DialogDescription>\n        </DialogHeader>\n        <div className="flex-1 overflow-y-auto px-6 py-6">\n          <div className="flex flex-col gap-6">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className="flex flex-col gap-2">\n                <div className="flex items-baseline gap-2">\n                  <span className="text-sm font-medium text-neutral-12">v{version}</span>\n                  <span className="text-xs text-neutral-11">{date}</span>\n                </div>\n                <ul className="flex flex-col gap-1">\n                  {changes.map((change) => (\n                    <li key={change} className="flex gap-2 text-sm text-neutral-11">\n                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'DialogScrollable',
-        value: 'scrollable',
-        label: 'Scrollable',
-        component: DialogScrollableModule.default,
-        snippet:
-          'export default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="outline">Release notes</Button>} />\n      <DialogContent className="flex max-h-[80vh] flex-col gap-0">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{"What\'s new in the latest versions of the app."}</DialogDescription>\n        </DialogHeader>\n        <div className="flex-1 overflow-y-auto px-6 py-6">\n          <div className="flex flex-col gap-6">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className="flex flex-col gap-2">\n                <div className="flex items-baseline gap-2">\n                  <span className="text-sm font-medium text-neutral-12">v{version}</span>\n                  <span className="text-xs text-neutral-11">{date}</span>\n                </div>\n                <ul className="flex flex-col gap-1">\n                  {changes.map((change) => (\n                    <li key={change} className="flex gap-2 text-sm text-neutral-11">\n                      <span className="mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/registry/ui/dialog';\nimport { Button } from '@/registry/ui/button';\n\nconst RELEASE_NOTES = [\n  {\n    version: '3.2.0',\n    date: 'May 2025',\n    changes: [\n      'Added collaborative playlist editing with real-time sync',\n      'New crossfade controls in playback settings',\n      'Improved search with genre and mood filters',\n    ],\n  },\n  {\n    version: '3.1.0',\n    date: 'March 2025',\n    changes: [\n      'Introduced the Queue sidebar for drag-and-drop reordering',\n      'Sleep timer now supports custom durations',\n      'Library now shows recently played artists',\n    ],\n  },\n  {\n    version: '3.0.0',\n    date: 'January 2025',\n    changes: [\n      'Redesigned player with full lyrics support',\n      'Offline mode for downloaded tracks',\n      'New equalizer presets: Bass Boost, Vocal Clarity, Studio Flat',\n    ],\n  },\n  {\n    version: '2.9.0',\n    date: 'November 2024',\n    changes: [\n      'Radio stations now generated from any track or artist',\n      'Social sharing for playlists',\n      'Performance improvements across the board',\n    ],\n  },\n  {\n    version: '2.8.0',\n    date: 'September 2024',\n    changes: [\n      'Canvas view for building playlists visually',\n      'Smart recommendations based on listening history',\n      'Improved dark mode contrast throughout',\n    ],\n  },\n  {\n    version: '2.7.0',\n    date: 'July 2024',\n    changes: [\n      'Mini player now persists across all pages',\n      'Added support for lossless audio formats',\n      'Playlist covers can now use a track artwork collage',\n    ],\n  },\n];\n\nexport default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Release notes</Button>} />\n      <DialogContent className=\"flex max-h-[80vh] flex-col gap-0\">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{\"What's new in the latest versions of the app.\"}</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex-1 overflow-y-auto px-6 py-6\">\n          <div className=\"flex flex-col gap-6\">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className=\"flex flex-col gap-2\">\n                <div className=\"flex items-baseline gap-2\">\n                  <span className=\"text-sm font-medium text-neutral-12\">v{version}</span>\n                  <span className=\"text-xs text-neutral-11\">{date}</span>\n                </div>\n                <ul className=\"flex flex-col gap-1\">\n                  {changes.map((change) => (\n                    <li key={change} className=\"flex gap-2 text-sm text-neutral-11\">\n                      <span className=\"mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11\" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
-  },
-  'dropdown-menu-basic': {
-    slug: 'dropdown-menu-basic',
-    component: 'dropdown-menu',
-    defaultExport: {
-      name: 'DropdownMenuBasic',
-      value: 'basic',
-      label: 'Basic',
-      component: DropdownMenuBasicModule.default,
-      snippet:
-        'export default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />\n      <DropdownMenuContent className="w-40" align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'DropdownMenuBasic',
-        value: 'basic',
-        label: 'Basic',
-        component: DropdownMenuBasicModule.default,
-        snippet:
-          'export default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />\n      <DropdownMenuContent className="w-40" align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Button } from \'@/registry/ui/button\';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuPortal,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from \'@/registry/ui/dropdown-menu\';\n\nexport default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Open</Button>} />\n      <DropdownMenuContent className="w-40" align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n',
-  },
-  'dropdown-menu-hero': {
-    slug: 'dropdown-menu-hero',
-    component: 'dropdown-menu',
-    defaultExport: {
-      name: 'DropdownMenuHero',
-      value: 'hero',
-      label: 'Hero',
-      component: DropdownMenuHeroModule.default,
-      snippet:
-        'export default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Workspace</Button>} />\n      <DropdownMenuContent align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant="destructive">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'DropdownMenuHero',
-        value: 'hero',
-        label: 'Hero',
-        component: DropdownMenuHeroModule.default,
-        snippet:
-          'export default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Workspace</Button>} />\n      <DropdownMenuContent align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant="destructive">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Button } from \'@/registry/ui/button\';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuPortal,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from \'@/registry/ui/dropdown-menu\';\n\nexport default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">Workspace</Button>} />\n      <DropdownMenuContent align="start">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant="destructive">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n',
-  },
-  'dropdown-menu-theme': {
-    slug: 'dropdown-menu-theme',
-    component: 'dropdown-menu',
-    defaultExport: {
-      name: 'DropdownMenuNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: DropdownMenuThemeModule.DropdownMenuNeutral,
-      snippet: 'export function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}',
-    },
-    exports: [
-      {
-        name: 'DropdownMenuNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: DropdownMenuThemeModule.DropdownMenuNeutral,
-        snippet:
-          'export function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}',
-      },
-      {
-        name: 'DropdownMenuAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: DropdownMenuThemeModule.DropdownMenuAccent,
-        snippet:
-          'export function DropdownMenuAccent() {\n  return <EditMenu theme="accent">Accent</EditMenu>;\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Button } from \'@/registry/ui/button\';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \'@/registry/ui/dropdown-menu\';\n\nfunction EditMenu({ theme, children }: { theme?: string; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant="outline">{children}</Button>} />\n      <DropdownMenuContent align="start" data-theme={theme}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}\n\nexport function DropdownMenuAccent() {\n  return <EditMenu theme="accent">Accent</EditMenu>;\n}\n\nexport default DropdownMenuNeutral;\n',
-  },
-  'dropdown-menu-variant': {
-    slug: 'dropdown-menu-variant',
-    component: 'dropdown-menu',
-    defaultExport: {
-      name: 'DropdownMenuSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: DropdownMenuVariantModule.DropdownMenuSoft,
-      snippet:
-        'export function DropdownMenuSoft() {\n  return <EditMenu variant="soft">Soft</EditMenu>;\n}',
-    },
-    exports: [
-      {
-        name: 'DropdownMenuSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: DropdownMenuVariantModule.DropdownMenuSoft,
-        snippet:
-          'export function DropdownMenuSoft() {\n  return <EditMenu variant="soft">Soft</EditMenu>;\n}',
-      },
-      {
-        name: 'DropdownMenuSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: DropdownMenuVariantModule.DropdownMenuSolid,
-        snippet:
-          'export function DropdownMenuSolid() {\n  return <EditMenu variant="solid">Solid</EditMenu>;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ variant, children }: { variant: 'soft' | 'solid'; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <DropdownMenuContent align=\"start\" variant={variant}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}\n\nexport function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\">Solid</EditMenu>;\n}\n\nexport default DropdownMenuSoft;\n",
-  },
-  'flex-default': {
-    slug: 'flex-default',
-    component: 'flex',
-    defaultExport: {
-      name: 'FlexDefault',
-      value: 'default',
-      label: 'Default',
-      component: FlexDefaultModule.default,
-      snippet:
-        'export default function FlexDefault() {\n  return (\n    <Flex render={<ul role="list" />} className="flex-col gap-2">\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</li>\n    </Flex>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'FlexDefault',
-        value: 'default',
-        label: 'Default',
-        component: FlexDefaultModule.default,
-        snippet:
-          'export default function FlexDefault() {\n  return (\n    <Flex render={<ul role="list" />} className="flex-col gap-2">\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</li>\n    </Flex>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Flex } from \'@/registry/ui/flex\';\n\nexport default function FlexDefault() {\n  return (\n    <Flex render={<ul role="list" />} className="flex-col gap-2">\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</li>\n      <li className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</li>\n    </Flex>\n  );\n}\n',
-  },
-  'flex-hero': {
-    slug: 'flex-hero',
-    component: 'flex',
-    defaultExport: {
-      name: 'FlexHero',
-      value: 'hero',
-      label: 'Hero',
-      component: FlexHeroModule.default,
-      snippet:
-        'export default function FlexHero() {\n  return (\n    <Flex className="items-center gap-3">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</div>\n    </Flex>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'FlexHero',
-        value: 'hero',
-        label: 'Hero',
-        component: FlexHeroModule.default,
-        snippet:
-          'export default function FlexHero() {\n  return (\n    <Flex className="items-center gap-3">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</div>\n    </Flex>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Flex } from \'@/registry/ui/flex\';\n\nexport default function FlexHero() {\n  return (\n    <Flex className="items-center gap-3">\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">One</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Two</div>\n      <div className="rounded-sm bg-neutral-a3 px-4 py-3 text-sm">Three</div>\n    </Flex>\n  );\n}\n',
-  },
-  'form-hero': {
-    slug: 'form-hero',
-    component: 'form',
-    defaultExport: {
-      name: 'FormHero',
-      value: 'hero',
-      label: 'Hero',
-      component: FormHeroModule.default,
-      snippet:
-        'export default function FormHero() {\n  return (\n    <Form className="flex w-80 flex-col gap-5">\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" placeholder="you@company.com" />\n        <FieldError />\n      </Field>\n      <Field name="password">\n        <FieldLabel>Password</FieldLabel>\n        <Input type="password" placeholder="••••••••" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <Checkbox name="remember" />\n        Remember me for 30 days\n      </label>\n      <Button type="submit" className="w-full">\n        Sign in\n      </Button>\n    </Form>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'FormHero',
-        value: 'hero',
-        label: 'Hero',
-        component: FormHeroModule.default,
-        snippet:
-          'export default function FormHero() {\n  return (\n    <Form className="flex w-80 flex-col gap-5">\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" placeholder="you@company.com" />\n        <FieldError />\n      </Field>\n      <Field name="password">\n        <FieldLabel>Password</FieldLabel>\n        <Input type="password" placeholder="••••••••" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <Checkbox name="remember" />\n        Remember me for 30 days\n      </label>\n      <Button type="submit" className="w-full">\n        Sign in\n      </Button>\n    </Form>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Button } from \'@/registry/ui/button\';\nimport { Checkbox } from \'@/registry/ui/checkbox\';\nimport { Field, FieldDescription, FieldError, FieldLabel, Form } from \'@/registry/ui/form\';\nimport { Input } from \'@/registry/ui/input\';\n\nexport default function FormHero() {\n  return (\n    <Form className="flex w-80 flex-col gap-5">\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" placeholder="you@company.com" />\n        <FieldError />\n      </Field>\n      <Field name="password">\n        <FieldLabel>Password</FieldLabel>\n        <Input type="password" placeholder="••••••••" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <Checkbox name="remember" />\n        Remember me for 30 days\n      </label>\n      <Button type="submit" className="w-full">\n        Sign in\n      </Button>\n    </Form>\n  );\n}\n',
-  },
-  'form-product': {
-    slug: 'form-product',
-    component: 'form',
-    defaultExport: {
-      name: 'FormProduct',
-      value: 'product',
-      label: 'Product',
-      component: FormProductModule.default,
-      snippet:
-        'export default function FormProduct() {\n  return (\n    <Form className="flex w-96 flex-col gap-8">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name="name">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder="Jane Smith" />\n          <FieldError />\n        </Field>\n        <Field name="email">\n          <FieldLabel>Email</FieldLabel>\n          <Input type="email" placeholder="jane@company.com" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue="daily" className="gap-2">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type="submit">Save changes</Button>\n    </Form>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'FormProduct',
-        value: 'product',
-        label: 'Product',
-        component: FormProductModule.default,
-        snippet:
-          'export default function FormProduct() {\n  return (\n    <Form className="flex w-96 flex-col gap-8">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name="name">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder="Jane Smith" />\n          <FieldError />\n        </Field>\n        <Field name="email">\n          <FieldLabel>Email</FieldLabel>\n          <Input type="email" placeholder="jane@company.com" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue="daily" className="gap-2">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type="submit">Save changes</Button>\n    </Form>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport {\n  Field,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n  Fieldset,\n  FieldsetLegend,\n  Form,\n} from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst NOTIFICATION_OPTIONS = [\n  { value: 'comments', label: 'New comments' },\n  { value: 'mentions', label: 'Mentions & replies' },\n  { value: 'updates', label: 'Product updates' },\n];\n\nconst FREQUENCY_OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function FormProduct() {\n  return (\n    <Form className=\"flex w-96 flex-col gap-8\">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name=\"name\">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder=\"Jane Smith\" />\n          <FieldError />\n        </Field>\n        <Field name=\"email\">\n          <FieldLabel>Email</FieldLabel>\n          <Input type=\"email\" placeholder=\"jane@company.com\" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue=\"daily\" className=\"gap-2\">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type=\"submit\">Save changes</Button>\n    </Form>\n  );\n}\n",
-  },
-  'grid-default': {
-    slug: 'grid-default',
-    component: 'grid',
-    defaultExport: {
-      name: 'GridDefault',
-      value: 'default',
-      label: 'Default',
-      component: GridDefaultModule.default,
-      snippet:
-        "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'GridDefault',
-        value: 'default',
-        label: 'Default',
-        component: GridDefaultModule.default,
-        snippet:
-          "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}",
-      },
-    ],
-    source:
-      "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}\n",
-  },
-  'grid-hero': {
-    slug: 'grid-hero',
-    component: 'grid',
-    defaultExport: {
-      name: 'GridHero',
-      value: 'hero',
-      label: 'Hero',
-      component: GridHeroModule.default,
-      snippet:
-        "export default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}",
-    },
-    exports: [
-      {
-        name: 'GridHero',
-        value: 'hero',
-        label: 'Hero',
-        component: GridHeroModule.default,
-        snippet:
-          "export default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}",
-      },
-    ],
-    source:
-      "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}\n",
-  },
-  'input-hero': {
-    slug: 'input-hero',
-    component: 'input',
-    defaultExport: {
-      name: 'InputHero',
-      value: 'hero',
-      label: 'Hero',
-      component: InputHeroModule.default,
-      snippet:
-        'export default function InputHero() {\n  return (\n    <Field name="email" className="w-64">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type="email" placeholder="you@example.com" />\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'InputHero',
-        value: 'hero',
-        label: 'Hero',
-        component: InputHeroModule.default,
-        snippet:
-          'export default function InputHero() {\n  return (\n    <Field name="email" className="w-64">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type="email" placeholder="you@example.com" />\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldLabel } from \'@/registry/ui/form\';\nimport { Input } from \'@/registry/ui/input\';\n\nexport default function InputHero() {\n  return (\n    <Field name="email" className="w-64">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type="email" placeholder="you@example.com" />\n    </Field>\n  );\n}\n',
-  },
-  'input-variant': {
-    slug: 'input-variant',
-    component: 'input',
-    defaultExport: {
-      name: 'InputSurface',
-      value: 'surface',
-      label: 'Surface',
-      component: InputVariantModule.InputSurface,
-      snippet:
-        'export function InputSurface() {\n  return <Input placeholder="Email address" />;\n}',
-    },
-    exports: [
-      {
-        name: 'InputSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: InputVariantModule.InputSurface,
-        snippet:
-          'export function InputSurface() {\n  return <Input placeholder="Email address" />;\n}',
-      },
-      {
-        name: 'InputOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: InputVariantModule.InputOutline,
-        snippet:
-          'export function InputOutline() {\n  return <Input variant="outline" placeholder="Email address" />;\n}',
-      },
-      {
-        name: 'InputSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: InputVariantModule.InputSoft,
-        snippet:
-          'export function InputSoft() {\n  return <Input variant="soft" placeholder="Email address" />;\n}',
-      },
-    ],
-    source:
-      'import { Input } from \'@/registry/ui/input\';\n\nexport function InputSurface() {\n  return <Input placeholder="Email address" />;\n}\n\nexport function InputOutline() {\n  return <Input variant="outline" placeholder="Email address" />;\n}\n\nexport function InputSoft() {\n  return <Input variant="soft" placeholder="Email address" />;\n}\n\nexport default InputSurface;\n',
-  },
-  'kbd-combination': {
-    slug: 'kbd-combination',
-    component: 'kbd',
-    defaultExport: {
-      name: 'KbdCombination',
-      value: 'combination',
-      label: 'Combination',
-      component: KbdCombinationModule.default,
-      snippet:
-        'export default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'KbdCombination',
-        value: 'combination',
-        label: 'Combination',
-        component: KbdCombinationModule.default,
-        snippet:
-          'export default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}\n",
-  },
-  'kbd-hero': {
-    slug: 'kbd-hero',
-    component: 'kbd',
-    defaultExport: {
-      name: 'KbdHero',
-      value: 'hero',
-      label: 'Hero',
-      component: KbdHeroModule.default,
-      snippet:
-        'export default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'KbdHero',
-        value: 'hero',
-        label: 'Hero',
-        component: KbdHeroModule.default,
-        snippet:
-          'export default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}\n",
-  },
-  'kbd-variant': {
-    slug: 'kbd-variant',
-    component: 'kbd',
-    defaultExport: {
-      name: 'KbdSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: KbdVariantModule.KbdSoft,
-      snippet: 'export function KbdSoft() {\n  return <Kbd variant="soft">K</Kbd>;\n}',
-    },
-    exports: [
-      {
-        name: 'KbdSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: KbdVariantModule.KbdSoft,
-        snippet: 'export function KbdSoft() {\n  return <Kbd variant="soft">K</Kbd>;\n}',
-      },
-      {
-        name: 'KbdSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: KbdVariantModule.KbdSurface,
-        snippet: 'export function KbdSurface() {\n  return <Kbd variant="surface">K</Kbd>;\n}',
-      },
-      {
-        name: 'KbdGhost',
-        value: 'ghost',
-        label: 'Ghost',
-        component: KbdVariantModule.KbdGhost,
-        snippet: 'export function KbdGhost() {\n  return <Kbd variant="ghost">K</Kbd>;\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Kbd } from \'@/registry/ui/kbd\';\n\nexport function KbdSoft() {\n  return <Kbd variant="soft">K</Kbd>;\n}\n\nexport function KbdSurface() {\n  return <Kbd variant="surface">K</Kbd>;\n}\n\nexport function KbdGhost() {\n  return <Kbd variant="ghost">K</Kbd>;\n}\n\nexport default KbdSoft;\n',
-  },
-  'menubar-checkbox-items': {
-    slug: 'menubar-checkbox-items',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarCheckboxItems',
-      value: 'checkbox-items',
-      label: 'Checkbox Items',
-      component: MenubarCheckboxItemsModule.default,
-      snippet:
-        'export default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarCheckboxItems',
-        value: 'checkbox-items',
-        label: 'Checkbox Items',
-        component: MenubarCheckboxItemsModule.default,
-        snippet:
-          'export default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarCheckboxItem,\n  MenubarContent,\n  MenubarGroup,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
-  },
-  'menubar-hero': {
-    slug: 'menubar-hero',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarHero',
-      value: 'hero',
-      label: 'Hero',
-      component: MenubarHeroModule.default,
-      snippet:
-        'export default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarHero',
-        value: 'hero',
-        label: 'Hero',
-        component: MenubarHeroModule.default,
-        snippet:
-          'export default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
-  },
-  'menubar-radio-items': {
-    slug: 'menubar-radio-items',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarRadioItems',
-      value: 'radio-items',
-      label: 'Radio Items',
-      component: MenubarRadioItemsModule.default,
-      snippet:
-        'export default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue="100">\n              <MenubarRadioItem value="75">75%</MenubarRadioItem>\n              <MenubarRadioItem value="100">100%</MenubarRadioItem>\n              <MenubarRadioItem value="125">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarRadioItems',
-        value: 'radio-items',
-        label: 'Radio Items',
-        component: MenubarRadioItemsModule.default,
-        snippet:
-          'export default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue="100">\n              <MenubarRadioItem value="75">75%</MenubarRadioItem>\n              <MenubarRadioItem value="100">100%</MenubarRadioItem>\n              <MenubarRadioItem value="125">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarGroup,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarRadioGroup,\n  MenubarRadioItem,\n  MenubarTrigger,\n} from \'@/registry/ui/menubar\';\n\nexport default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue="100">\n              <MenubarRadioItem value="75">75%</MenubarRadioItem>\n              <MenubarRadioItem value="100">100%</MenubarRadioItem>\n              <MenubarRadioItem value="125">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n',
-  },
-  'menubar-shortcuts': {
-    slug: 'menubar-shortcuts',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarShortcuts',
-      value: 'shortcuts',
-      label: 'Shortcuts',
-      component: MenubarShortcutsModule.default,
-      snippet:
-        'export default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarShortcuts',
-        value: 'shortcuts',
-        label: 'Shortcuts',
-        component: MenubarShortcutsModule.default,
-        snippet:
-          'export default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
-  },
-  'menubar-submenu': {
-    slug: 'menubar-submenu',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarSubmenu',
-      value: 'submenu',
-      label: 'Submenu',
-      component: MenubarSubmenuModule.default,
-      snippet:
-        'export default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarSubmenu',
-        value: 'submenu',
-        label: 'Submenu',
-        component: MenubarSubmenuModule.default,
-        snippet:
-          'export default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarSub,\n  MenubarSubContent,\n  MenubarSubTrigger,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
-  },
-  'menubar-theme': {
-    slug: 'menubar-theme',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: MenubarThemeModule.MenubarNeutral,
-      snippet: 'export function MenubarNeutral() {\n  return <EditMenubar />;\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: MenubarThemeModule.MenubarNeutral,
-        snippet: 'export function MenubarNeutral() {\n  return <EditMenubar />;\n}',
-      },
-      {
-        name: 'MenubarAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: MenubarThemeModule.MenubarAccent,
-        snippet: 'export function MenubarAccent() {\n  return <EditMenubar theme="accent" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nfunction EditMenubar({ theme }: { theme?: string }) {\n  return (\n    <Menubar data-theme={theme}>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n\nexport function MenubarNeutral() {\n  return <EditMenubar />;\n}\n\nexport function MenubarAccent() {\n  return <EditMenubar theme=\"accent\" />;\n}\n\nexport default MenubarNeutral;\n",
-  },
-  'menubar-variants': {
-    slug: 'menubar-variants',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: MenubarVariantsModule.MenubarSoft,
-      snippet: 'export function MenubarSoft() {\n  return <EditMenubar variant="soft" />;\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: MenubarVariantsModule.MenubarSoft,
-        snippet: 'export function MenubarSoft() {\n  return <EditMenubar variant="soft" />;\n}',
-      },
-      {
-        name: 'MenubarSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: MenubarVariantsModule.MenubarSolid,
-        snippet: 'export function MenubarSolid() {\n  return <EditMenubar variant="solid" />;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nfunction EditMenubar({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Menubar variant={variant}>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n\nexport function MenubarSoft() {\n  return <EditMenubar variant=\"soft\" />;\n}\n\nexport function MenubarSolid() {\n  return <EditMenubar variant=\"solid\" />;\n}\n\nexport default MenubarSoft;\n",
-  },
-  'menubar-vertical': {
-    slug: 'menubar-vertical',
-    component: 'menubar',
-    defaultExport: {
-      name: 'MenubarVertical',
-      value: 'vertical',
-      label: 'Vertical',
-      component: MenubarVerticalModule.default,
-      snippet:
-        'export default function MenubarVertical() {\n  return (\n    <Menubar orientation="vertical">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'MenubarVertical',
-        value: 'vertical',
-        label: 'Vertical',
-        component: MenubarVerticalModule.default,
-        snippet:
-          'export default function MenubarVertical() {\n  return (\n    <Menubar orientation="vertical">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarVertical() {\n  return (\n    <Menubar orientation=\"vertical\">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
-  },
-  'navigation-menu-hero': {
-    slug: 'navigation-menu-hero',
-    component: 'navigation-menu',
-    defaultExport: {
-      name: 'NavigationMenuHero',
-      value: 'hero',
-      label: 'Hero',
-      component: NavigationMenuHeroModule.default,
-      snippet:
-        'export default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-80 gap-1">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-80 gap-1">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NavigationMenuHero',
-        value: 'hero',
-        label: 'Hero',
-        component: NavigationMenuHeroModule.default,
-        snippet:
-          'export default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-80 gap-1">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-80 gap-1">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst PRODUCT_LINKS = [\n  { title: 'Analytics', description: 'Track traffic and conversions across every page.' },\n  { title: 'Automations', description: 'Send follow-ups when a visitor takes an action.' },\n  { title: 'Integrations', description: 'Connect the tools your team already uses.' },\n];\n\nconst RESOURCE_LINKS = [\n  { title: 'Guides', description: 'Step-by-step walkthroughs for common setups.' },\n  { title: 'API reference', description: 'Every endpoint, with request and response examples.' },\n  { title: 'Changelog', description: 'What shipped this month.' },\n];\n\nfunction LinkCard({ title, description }: { title: string; description: string }) {\n  return (\n    <li>\n      <NavigationMenuLink href=\"#\">\n        <span className=\"font-medium\">{title}</span>\n        <span className=\"text-neutral-11\">{description}</span>\n      </NavigationMenuLink>\n    </li>\n  );\n}\n\nexport default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
-  },
-  'navigation-menu-large-menu': {
-    slug: 'navigation-menu-large-menu',
-    component: 'navigation-menu',
-    defaultExport: {
-      name: 'NavigationMenuLargeMenu',
-      value: 'large-menu',
-      label: 'Large Menu',
-      component: NavigationMenuLargeMenuModule.default,
-      snippet:
-        'export default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-64 gap-0.5">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href="#">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NavigationMenuLargeMenu',
-        value: 'large-menu',
-        label: 'Large Menu',
-        component: NavigationMenuLargeMenuModule.default,
-        snippet:
-          'export default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-64 gap-0.5">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href="#">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst REGIONS = [\n  'Amsterdam',\n  'Auckland',\n  'Berlin',\n  'Buenos Aires',\n  'Cairo',\n  'Cape Town',\n  'Copenhagen',\n  'Dubai',\n  'Dublin',\n  'Helsinki',\n  'Hong Kong',\n  'Istanbul',\n  'Lagos',\n  'Lisbon',\n  'London',\n  'Madrid',\n  'Mexico City',\n  'Mumbai',\n  'Nairobi',\n  'New York',\n  'Oslo',\n  'Paris',\n  'Reykjavik',\n  'Rio de Janeiro',\n  'Seoul',\n  'Singapore',\n  'Stockholm',\n  'Sydney',\n  'Tokyo',\n  'Toronto',\n];\n\nexport default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-64 gap-0.5\">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href=\"#\">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
-  },
-  'navigation-menu-links-only': {
-    slug: 'navigation-menu-links-only',
-    component: 'navigation-menu',
-    defaultExport: {
-      name: 'NavigationMenuLinksOnly',
-      value: 'links-only',
-      label: 'Links Only',
-      component: NavigationMenuLinksOnlyModule.default,
-      snippet:
-        'export default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NavigationMenuLinksOnly',
-        value: 'links-only',
-        label: 'Links Only',
-        component: NavigationMenuLinksOnlyModule.default,
-        snippet:
-          'export default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  NavigationMenu,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n} from \'@/registry/ui/navigation-menu\';\n\nexport default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}\n',
-  },
-  'navigation-menu-nested': {
-    slug: 'navigation-menu-nested',
-    component: 'navigation-menu',
-    defaultExport: {
-      name: 'NavigationMenuNested',
-      value: 'nested',
-      label: 'Nested',
-      component: NavigationMenuNestedModule.default,
-      snippet:
-        'export default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className="grid w-80 gap-3">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className="grid gap-1">\n                  <p className="px-3 text-xs text-neutral-11">{section.heading}</p>\n                  <ul className="grid gap-0.5">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href="#">{link}</NavigationMenuLink>\n                        {link === \'Theming\' && (\n                          <ul className="mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href="#">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NavigationMenuNested',
-        value: 'nested',
-        label: 'Nested',
-        component: NavigationMenuNestedModule.default,
-        snippet:
-          'export default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className="grid w-80 gap-3">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className="grid gap-1">\n                  <p className="px-3 text-xs text-neutral-11">{section.heading}</p>\n                  <ul className="grid gap-0.5">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href="#">{link}</NavigationMenuLink>\n                        {link === \'Theming\' && (\n                          <ul className="mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href="#">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst SECTIONS = [\n  { heading: 'Getting started', links: ['Installation', 'Quick start', 'Theming'] },\n  { heading: 'Components', links: ['Button', 'Dialog', 'Tabs'] },\n];\n\nconst THEMING_LINKS = ['Colors', 'Radius'];\n\nexport default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className=\"grid w-80 gap-3\">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className=\"grid gap-1\">\n                  <p className=\"px-3 text-xs text-neutral-11\">{section.heading}</p>\n                  <ul className=\"grid gap-0.5\">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href=\"#\">{link}</NavigationMenuLink>\n                        {link === 'Theming' && (\n                          <ul className=\"mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1\">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href=\"#\">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
-  },
-  'navigation-menu-vertical': {
-    slug: 'navigation-menu-vertical',
-    component: 'navigation-menu',
-    defaultExport: {
-      name: 'NavigationMenuVertical',
-      value: 'vertical',
-      label: 'Vertical',
-      component: NavigationMenuVerticalModule.default,
-      snippet:
-        'export default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation="vertical">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className="w-full justify-between">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-56 gap-0.5">\n              <li>\n                <NavigationMenuLink href="#">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side="right" />\n    </NavigationMenu>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NavigationMenuVertical',
-        value: 'vertical',
-        label: 'Vertical',
-        component: NavigationMenuVerticalModule.default,
-        snippet:
-          'export default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation="vertical">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className="w-full justify-between">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-56 gap-0.5">\n              <li>\n                <NavigationMenuLink href="#">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side="right" />\n    </NavigationMenu>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from \'@/registry/ui/navigation-menu\';\n\nexport default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation="vertical">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className="w-full justify-between">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className="grid w-56 gap-0.5">\n              <li>\n                <NavigationMenuLink href="#">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href="#">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href="#">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side="right" />\n    </NavigationMenu>\n  );\n}\n',
-  },
-  'number-field-disabled': {
-    slug: 'number-field-disabled',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldDisabled',
-      value: 'disabled',
-      label: 'Disabled',
-      component: NumberFieldDisabledModule.default,
-      snippet:
-        'export default function NumberFieldDisabled() {\n  return (\n    <div className="w-48">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldDisabled',
-        value: 'disabled',
-        label: 'Disabled',
-        component: NumberFieldDisabledModule.default,
-        snippet:
-          'export default function NumberFieldDisabled() {\n  return (\n    <div className="w-48">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldDisabled() {\n  return (\n    <div className="w-48">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n',
-  },
-  'number-field-field': {
-    slug: 'number-field-field',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldField',
-      value: 'field',
-      label: 'Field',
-      component: NumberFieldFieldModule.default,
-      snippet:
-        'export default function NumberFieldField() {\n  return (\n    <Field name="seats" invalid className="w-64">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldField',
-        value: 'field',
-        label: 'Field',
-        component: NumberFieldFieldModule.default,
-        snippet:
-          'export default function NumberFieldField() {\n  return (\n    <Field name="seats" invalid className="w-64">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldDescription, FieldError, FieldLabel } from \'@/registry/ui/form\';\nimport {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldField() {\n  return (\n    <Field name="seats" invalid className="w-64">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}\n',
-  },
-  'number-field-format': {
-    slug: 'number-field-format',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldFormat',
-      value: 'format',
-      label: 'Format',
-      component: NumberFieldFormatModule.default,
-      snippet:
-        'export default function NumberFieldFormat() {\n  return (\n    <div className="w-48">\n      <NumberField\n        defaultValue={1200}\n        locale="en-US"\n        format={{ style: \'currency\', currency: \'USD\' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Price" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldFormat',
-        value: 'format',
-        label: 'Format',
-        component: NumberFieldFormatModule.default,
-        snippet:
-          'export default function NumberFieldFormat() {\n  return (\n    <div className="w-48">\n      <NumberField\n        defaultValue={1200}\n        locale="en-US"\n        format={{ style: \'currency\', currency: \'USD\' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Price" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldFormat() {\n  return (\n    <div className="w-48">\n      <NumberField\n        defaultValue={1200}\n        locale="en-US"\n        format={{ style: \'currency\', currency: \'USD\' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Price" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n',
-  },
-  'number-field-hero': {
-    slug: 'number-field-hero',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldHero',
-      value: 'hero',
-      label: 'Hero',
-      component: NumberFieldHeroModule.default,
-      snippet:
-        'export default function NumberFieldHero() {\n  return (\n    <Field name="quantity" className="w-48">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldHero',
-        value: 'hero',
-        label: 'Hero',
-        component: NumberFieldHeroModule.default,
-        snippet:
-          'export default function NumberFieldHero() {\n  return (\n    <Field name="quantity" className="w-48">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldLabel } from \'@/registry/ui/form\';\nimport {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldHero() {\n  return (\n    <Field name="quantity" className="w-48">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}\n',
-  },
-  'number-field-range': {
-    slug: 'number-field-range',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldRange',
-      value: 'range',
-      label: 'Range',
-      component: NumberFieldRangeModule.default,
-      snippet:
-        'export default function NumberFieldRange() {\n  return (\n    <div className="w-48">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldRange',
-        value: 'range',
-        label: 'Range',
-        component: NumberFieldRangeModule.default,
-        snippet:
-          'export default function NumberFieldRange() {\n  return (\n    <div className="w-48">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldRange() {\n  return (\n    <div className="w-48">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n',
-  },
-  'number-field-scrub': {
-    slug: 'number-field-scrub',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldScrub',
-      value: 'scrub',
-      label: 'Scrub',
-      component: NumberFieldScrubModule.default,
-      snippet:
-        'export default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className="flex w-48 flex-col gap-1.5">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldScrub',
-        value: 'scrub',
-        label: 'Scrub',
-        component: NumberFieldScrubModule.default,
-        snippet:
-          'export default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className="flex w-48 flex-col gap-1.5">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}',
-      },
-    ],
-    source:
-      "import * as React from 'react';\n\nimport {\n  NumberField,\n  NumberFieldGroup,\n  NumberFieldInput,\n  NumberFieldScrubArea,\n  NumberFieldScrubAreaCursor,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className=\"flex w-48 flex-col gap-1.5\">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}\n",
-  },
-  'number-field-step': {
-    slug: 'number-field-step',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldStep',
-      value: 'step',
-      label: 'Step',
-      component: NumberFieldStepModule.default,
-      snippet:
-        'export default function NumberFieldStep() {\n  return (\n    <div className="w-48">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldStep',
-        value: 'step',
-        label: 'Step',
-        component: NumberFieldStepModule.default,
-        snippet:
-          'export default function NumberFieldStep() {\n  return (\n    <div className="w-48">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport default function NumberFieldStep() {\n  return (\n    <div className="w-48">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n',
-  },
-  'number-field-variants': {
-    slug: 'number-field-variants',
-    component: 'number-field',
-    defaultExport: {
-      name: 'NumberFieldSurface',
-      value: 'surface',
-      label: 'Surface',
-      component: NumberFieldVariantsModule.NumberFieldSurface,
-      snippet:
-        'export function NumberFieldSurface() {\n  return (\n    <div className="w-48">\n      <NumberField variant="surface" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'NumberFieldSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: NumberFieldVariantsModule.NumberFieldSurface,
-        snippet:
-          'export function NumberFieldSurface() {\n  return (\n    <div className="w-48">\n      <NumberField variant="surface" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-      {
-        name: 'NumberFieldOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: NumberFieldVariantsModule.NumberFieldOutline,
-        snippet:
-          'export function NumberFieldOutline() {\n  return (\n    <div className="w-48">\n      <NumberField variant="outline" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-      {
-        name: 'NumberFieldSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: NumberFieldVariantsModule.NumberFieldSoft,
-        snippet:
-          'export function NumberFieldSoft() {\n  return (\n    <div className="w-48">\n      <NumberField variant="soft" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from \'@/registry/ui/number-field\';\n\nexport function NumberFieldSurface() {\n  return (\n    <div className="w-48">\n      <NumberField variant="surface" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport function NumberFieldOutline() {\n  return (\n    <div className="w-48">\n      <NumberField variant="outline" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport function NumberFieldSoft() {\n  return (\n    <div className="w-48">\n      <NumberField variant="soft" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label="Quantity" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport default NumberFieldSurface;\n',
-  },
-  'popover-form': {
-    slug: 'popover-form',
-    component: 'popover',
-    defaultExport: {
-      name: 'PopoverForm',
-      value: 'form',
-      label: 'Form',
-      component: PopoverFormModule.default,
-      snippet:
-        'export default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>\n          <Field name="name">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue="Website redesign" />\n          </Field>\n          <Button type="submit">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PopoverForm',
-        value: 'form',
-        label: 'Form',
-        component: PopoverFormModule.default,
-        snippet:
-          'export default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>\n          <Field name="name">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue="Website redesign" />\n          </Field>\n          <Button type="submit">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Button } from \'@/registry/ui/button\';\nimport { Field, FieldLabel, Form } from \'@/registry/ui/form\';\nimport { Input } from \'@/registry/ui/input\';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \'@/registry/ui/popover\';\n\nexport default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>\n          <Field name="name">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue="Website redesign" />\n          </Field>\n          <Button type="submit">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}\n',
-  },
-  'popover-hero': {
-    slug: 'popover-hero',
-    component: 'popover',
-    defaultExport: {
-      name: 'PopoverHero',
-      value: 'hero',
-      label: 'Hero',
-      component: PopoverHeroModule.default,
-      snippet:
-        'export default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PopoverHero',
-        value: 'hero',
-        label: 'Hero',
-        component: PopoverHeroModule.default,
-        snippet:
-          'export default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
-  },
-  'popover-modal': {
-    slug: 'popover-modal',
-    component: 'popover',
-    defaultExport: {
-      name: 'PopoverModal',
-      value: 'modal',
-      label: 'Modal',
-      component: PopoverModalModule.default,
-      snippet:
-        'export default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant="outline">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant="outline">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PopoverModal',
-        value: 'modal',
-        label: 'Modal',
-        component: PopoverModalModule.default,
-        snippet:
-          'export default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant="outline">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant="outline">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant=\"outline\">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant=\"outline\">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
-  },
-  'popover-open-on-hover': {
-    slug: 'popover-open-on-hover',
-    component: 'popover',
-    defaultExport: {
-      name: 'PopoverOpenOnHover',
-      value: 'open-on-hover',
-      label: 'Open On Hover',
-      component: PopoverOpenOnHoverModule.default,
-      snippet:
-        'export default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant="outline">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PopoverOpenOnHover',
-        value: 'open-on-hover',
-        label: 'Open On Hover',
-        component: PopoverOpenOnHoverModule.default,
-        snippet:
-          'export default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant="outline">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
-  },
-  'popover-placement': {
-    slug: 'popover-placement',
-    component: 'popover',
-    defaultExport: {
-      name: 'PopoverBottom',
-      value: 'bottom',
-      label: 'Bottom',
-      component: PopoverPlacementModule.PopoverBottom,
-      snippet:
-        'export function PopoverBottom() {\n  return <PopoverOnSide side="bottom">Bottom</PopoverOnSide>;\n}',
-    },
-    exports: [
-      {
-        name: 'PopoverTop',
-        value: 'top',
-        label: 'Top',
-        component: PopoverPlacementModule.PopoverTop,
-        snippet:
-          'export function PopoverTop() {\n  return <PopoverOnSide side="top">Top</PopoverOnSide>;\n}',
-      },
-      {
-        name: 'PopoverRight',
-        value: 'right',
-        label: 'Right',
-        component: PopoverPlacementModule.PopoverRight,
-        snippet:
-          'export function PopoverRight() {\n  return <PopoverOnSide side="right">Right</PopoverOnSide>;\n}',
-      },
-      {
-        name: 'PopoverBottom',
-        value: 'bottom',
-        label: 'Bottom',
-        component: PopoverPlacementModule.PopoverBottom,
-        snippet:
-          'export function PopoverBottom() {\n  return <PopoverOnSide side="bottom">Bottom</PopoverOnSide>;\n}',
-      },
-      {
-        name: 'PopoverLeft',
-        value: 'left',
-        label: 'Left',
-        component: PopoverPlacementModule.PopoverLeft,
-        snippet:
-          'export function PopoverLeft() {\n  return <PopoverOnSide side="left">Left</PopoverOnSide>;\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PopoverOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <PopoverContent side={side}>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n\nexport function PopoverTop() {\n  return <PopoverOnSide side=\"top\">Top</PopoverOnSide>;\n}\n\nexport function PopoverRight() {\n  return <PopoverOnSide side=\"right\">Right</PopoverOnSide>;\n}\n\nexport function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}\n\nexport function PopoverLeft() {\n  return <PopoverOnSide side=\"left\">Left</PopoverOnSide>;\n}\n\nexport default PopoverBottom;\n",
-  },
-  'preview-card-delay': {
-    slug: 'preview-card-delay',
-    component: 'preview-card',
-    defaultExport: {
-      name: 'PreviewCardDelay',
-      value: 'delay',
-      label: 'Delay',
-      component: PreviewCardDelayModule.default,
-      snippet:
-        'export default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href="https://ora-ui.com" underline="always" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-1">\n        <p className="font-medium">Ora UI</p>\n        <p className="text-neutral-11">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PreviewCardDelay',
-        value: 'delay',
-        label: 'Delay',
-        component: PreviewCardDelayModule.default,
-        snippet:
-          'export default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href="https://ora-ui.com" underline="always" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-1">\n        <p className="font-medium">Ora UI</p>\n        <p className="text-neutral-11">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Link } from \'@/registry/ui/link\';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from \'@/registry/ui/preview-card\';\n\nexport default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href="https://ora-ui.com" underline="always" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-1">\n        <p className="font-medium">Ora UI</p>\n        <p className="text-neutral-11">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n',
-  },
-  'preview-card-hero': {
-    slug: 'preview-card-hero',
-    component: 'preview-card',
-    defaultExport: {
-      name: 'PreviewCardHero',
-      value: 'hero',
-      label: 'Hero',
-      component: PreviewCardHeroModule.default,
-      snippet:
-        'export default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href="https://ora-ui.com" underline="always" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-2">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src="/ora-ui_logo.png" alt="" className="h-24 w-full rounded-sm object-contain" />\n        <div className="flex flex-col gap-1">\n          <p className="font-medium">Ora UI</p>\n          <p className="text-neutral-11">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PreviewCardHero',
-        value: 'hero',
-        label: 'Hero',
-        component: PreviewCardHeroModule.default,
-        snippet:
-          'export default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href="https://ora-ui.com" underline="always" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-2">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src="/ora-ui_logo.png" alt="" className="h-24 w-full rounded-sm object-contain" />\n        <div className="flex flex-col gap-1">\n          <p className="font-medium">Ora UI</p>\n          <p className="text-neutral-11">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Link } from \'@/registry/ui/link\';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from \'@/registry/ui/preview-card\';\n\nexport default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href="https://ora-ui.com" underline="always" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className="flex flex-col gap-2">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src="/ora-ui_logo.png" alt="" className="h-24 w-full rounded-sm object-contain" />\n        <div className="flex flex-col gap-1">\n          <p className="font-medium">Ora UI</p>\n          <p className="text-neutral-11">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n',
-  },
-  'preview-card-inline': {
-    slug: 'preview-card-inline',
-    component: 'preview-card',
-    defaultExport: {
-      name: 'PreviewCardInline',
-      value: 'inline',
-      label: 'Inline',
-      component: PreviewCardInlineModule.default,
-      snippet:
-        'export default function PreviewCardInline() {\n  return (\n    <p className="max-w-sm text-sm text-neutral-12">\n      Every component in the registry is built on Base UI, so you can read how it works at{\' \'}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href="https://base-ui.com" underline="always" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className="flex flex-col gap-1">\n          <p className="font-medium">Base UI</p>\n          <p className="text-neutral-11">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{\' \'}\n      before you copy one into your project.\n    </p>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'PreviewCardInline',
-        value: 'inline',
-        label: 'Inline',
-        component: PreviewCardInlineModule.default,
-        snippet:
-          'export default function PreviewCardInline() {\n  return (\n    <p className="max-w-sm text-sm text-neutral-12">\n      Every component in the registry is built on Base UI, so you can read how it works at{\' \'}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href="https://base-ui.com" underline="always" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className="flex flex-col gap-1">\n          <p className="font-medium">Base UI</p>\n          <p className="text-neutral-11">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{\' \'}\n      before you copy one into your project.\n    </p>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Link } from \'@/registry/ui/link\';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from \'@/registry/ui/preview-card\';\n\nexport default function PreviewCardInline() {\n  return (\n    <p className="max-w-sm text-sm text-neutral-12">\n      Every component in the registry is built on Base UI, so you can read how it works at{\' \'}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href="https://base-ui.com" underline="always" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className="flex flex-col gap-1">\n          <p className="font-medium">Base UI</p>\n          <p className="text-neutral-11">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{\' \'}\n      before you copy one into your project.\n    </p>\n  );\n}\n',
-  },
-  'preview-card-placement': {
-    slug: 'preview-card-placement',
-    component: 'preview-card',
-    defaultExport: {
-      name: 'PreviewCardBottom',
-      value: 'bottom',
-      label: 'Bottom',
-      component: PreviewCardPlacementModule.PreviewCardBottom,
-      snippet:
-        'export function PreviewCardBottom() {\n  return <PreviewCardOnSide side="bottom">Bottom</PreviewCardOnSide>;\n}',
-    },
-    exports: [
-      {
-        name: 'PreviewCardTop',
-        value: 'top',
-        label: 'Top',
-        component: PreviewCardPlacementModule.PreviewCardTop,
-        snippet:
-          'export function PreviewCardTop() {\n  return <PreviewCardOnSide side="top">Top</PreviewCardOnSide>;\n}',
-      },
-      {
-        name: 'PreviewCardRight',
-        value: 'right',
-        label: 'Right',
-        component: PreviewCardPlacementModule.PreviewCardRight,
-        snippet:
-          'export function PreviewCardRight() {\n  return <PreviewCardOnSide side="right">Right</PreviewCardOnSide>;\n}',
-      },
-      {
-        name: 'PreviewCardBottom',
-        value: 'bottom',
-        label: 'Bottom',
-        component: PreviewCardPlacementModule.PreviewCardBottom,
-        snippet:
-          'export function PreviewCardBottom() {\n  return <PreviewCardOnSide side="bottom">Bottom</PreviewCardOnSide>;\n}',
-      },
-      {
-        name: 'PreviewCardLeft',
-        value: 'left',
-        label: 'Left',
-        component: PreviewCardPlacementModule.PreviewCardLeft,
-        snippet:
-          'export function PreviewCardLeft() {\n  return <PreviewCardOnSide side="left">Left</PreviewCardOnSide>;\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { Link } from \'@/registry/ui/link\';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from \'@/registry/ui/preview-card\';\n\ntype Side = \'top\' | \'right\' | \'bottom\' | \'left\';\n\nfunction PreviewCardOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href="https://ora-ui.com" underline="always" />}>\n        {children}\n      </PreviewCardTrigger>\n      <PreviewCardContent side={side} className="flex flex-col gap-1">\n        <p className="font-medium">Ora UI</p>\n        <p className="text-neutral-11">\n          Styled primitives and composable patterns for building accessible interfaces.\n        </p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n\nexport function PreviewCardTop() {\n  return <PreviewCardOnSide side="top">Top</PreviewCardOnSide>;\n}\n\nexport function PreviewCardRight() {\n  return <PreviewCardOnSide side="right">Right</PreviewCardOnSide>;\n}\n\nexport function PreviewCardBottom() {\n  return <PreviewCardOnSide side="bottom">Bottom</PreviewCardOnSide>;\n}\n\nexport function PreviewCardLeft() {\n  return <PreviewCardOnSide side="left">Left</PreviewCardOnSide>;\n}\n\nexport default PreviewCardBottom;\n',
-  },
-  'radio-group-hero': {
-    slug: 'radio-group-hero',
-    component: 'radio-group',
-    defaultExport: {
-      name: 'RadioGroupHero',
-      value: 'hero',
-      label: 'Hero',
-      component: RadioGroupHeroModule.default,
-      snippet:
-        'export default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue="daily" className="w-64">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'RadioGroupHero',
-        value: 'hero',
-        label: 'Hero',
-        component: RadioGroupHeroModule.default,
-        snippet:
-          'export default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue="daily" className="w-64">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}\n",
-  },
-  'radio-group-theme': {
-    slug: 'radio-group-theme',
-    component: 'radio-group',
-    defaultExport: {
-      name: 'RadioGroupNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: RadioGroupThemeModule.RadioGroupNeutral,
-      snippet: 'export function RadioGroupNeutral() {\n  return <Options />;\n}',
-    },
-    exports: [
-      {
-        name: 'RadioGroupNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: RadioGroupThemeModule.RadioGroupNeutral,
-        snippet: 'export function RadioGroupNeutral() {\n  return <Options />;\n}',
-      },
-      {
-        name: 'RadioGroupAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: RadioGroupThemeModule.RadioGroupAccent,
-        snippet: 'export function RadioGroupAccent() {\n  return <Options theme="accent" />;\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { RadioGroup, RadioGroupItem } from \'@/registry/ui/radio-group\';\n\nfunction Options({ theme }: { theme?: string }) {\n  return (\n    <RadioGroup defaultValue="a" className="w-48" data-theme={theme}>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport function RadioGroupNeutral() {\n  return <Options />;\n}\n\nexport function RadioGroupAccent() {\n  return <Options theme="accent" />;\n}\n\nexport default RadioGroupNeutral;\n',
-  },
-  'radio-group-variant': {
-    slug: 'radio-group-variant',
-    component: 'radio-group',
-    defaultExport: {
-      name: 'RadioGroupSolid',
-      value: 'solid',
-      label: 'Solid',
-      component: RadioGroupVariantModule.RadioGroupSolid,
-      snippet:
-        'export function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue="a" className="w-48">\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'RadioGroupSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: RadioGroupVariantModule.RadioGroupSolid,
-        snippet:
-          'export function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue="a" className="w-48">\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}',
-      },
-      {
-        name: 'RadioGroupSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: RadioGroupVariantModule.RadioGroupSurface,
-        snippet:
-          'export function RadioGroupSurface() {\n  return (\n    <RadioGroup defaultValue="a" className="w-48">\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" variant="surface" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" variant="surface" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { RadioGroup, RadioGroupItem } from \'@/registry/ui/radio-group\';\n\nexport function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue="a" className="w-48">\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport function RadioGroupSurface() {\n  return (\n    <RadioGroup defaultValue="a" className="w-48">\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="a" variant="surface" />\n        Option A\n      </label>\n      <label className="flex cursor-pointer items-center gap-2 text-sm text-neutral-12">\n        <RadioGroupItem value="b" variant="surface" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport default RadioGroupSolid;\n',
-  },
-  'separator-hero': {
-    slug: 'separator-hero',
-    component: 'separator',
-    defaultExport: {
-      name: 'SeparatorHero',
-      value: 'hero',
-      label: 'Hero',
-      component: SeparatorHeroModule.default,
-      snippet:
-        'export default function SeparatorHero() {\n  return (\n    <div className="space-y-1">\n      <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n      <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      <Separator className="my-4" />\n      <div className="flex h-5 items-center gap-4 text-sm">\n        <span>Components</span>\n        <Separator orientation="vertical" />\n        <span>Primitives</span>\n        <Separator orientation="vertical" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'SeparatorHero',
-        value: 'hero',
-        label: 'Hero',
-        component: SeparatorHeroModule.default,
-        snippet:
-          'export default function SeparatorHero() {\n  return (\n    <div className="space-y-1">\n      <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n      <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      <Separator className="my-4" />\n      <div className="flex h-5 items-center gap-4 text-sm">\n        <span>Components</span>\n        <Separator orientation="vertical" />\n        <span>Primitives</span>\n        <Separator orientation="vertical" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Separator } from \'@/registry/ui/separator\';\n\nexport default function SeparatorHero() {\n  return (\n    <div className="space-y-1">\n      <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n      <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      <Separator className="my-4" />\n      <div className="flex h-5 items-center gap-4 text-sm">\n        <span>Components</span>\n        <Separator orientation="vertical" />\n        <span>Primitives</span>\n        <Separator orientation="vertical" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}\n',
-  },
-  'separator-horizontal': {
-    slug: 'separator-horizontal',
-    component: 'separator',
-    defaultExport: {
-      name: 'SeparatorHorizontal',
-      value: 'horizontal',
-      label: 'Horizontal',
-      component: SeparatorHorizontalModule.default,
-      snippet:
-        'export default function SeparatorHorizontal() {\n  return (\n    <div className="space-y-4">\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n        <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Features</h4>\n        <p className="text-sm text-muted-foreground">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'SeparatorHorizontal',
-        value: 'horizontal',
-        label: 'Horizontal',
-        component: SeparatorHorizontalModule.default,
-        snippet:
-          'export default function SeparatorHorizontal() {\n  return (\n    <div className="space-y-4">\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n        <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Features</h4>\n        <p className="text-sm text-muted-foreground">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Separator } from \'@/registry/ui/separator\';\n\nexport default function SeparatorHorizontal() {\n  return (\n    <div className="space-y-4">\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Ora UI</h4>\n        <p className="text-sm text-muted-foreground">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className="space-y-1">\n        <h4 className="text-sm font-medium leading-none">Features</h4>\n        <p className="text-sm text-muted-foreground">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}\n',
-  },
-  'separator-vertical': {
-    slug: 'separator-vertical',
-    component: 'separator',
-    defaultExport: {
-      name: 'SeparatorVertical',
-      value: 'vertical',
-      label: 'Vertical',
-      component: SeparatorVerticalModule.default,
-      snippet:
-        'export default function SeparatorVertical() {\n  return (\n    <div className="flex h-5 items-center gap-4 text-sm">\n      <span>Blog</span>\n      <Separator orientation="vertical" />\n      <span>Docs</span>\n      <Separator orientation="vertical" />\n      <span>Source</span>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'SeparatorVertical',
-        value: 'vertical',
-        label: 'Vertical',
-        component: SeparatorVerticalModule.default,
-        snippet:
-          'export default function SeparatorVertical() {\n  return (\n    <div className="flex h-5 items-center gap-4 text-sm">\n      <span>Blog</span>\n      <Separator orientation="vertical" />\n      <span>Docs</span>\n      <Separator orientation="vertical" />\n      <span>Source</span>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Separator } from \'@/registry/ui/separator\';\n\nexport default function SeparatorVertical() {\n  return (\n    <div className="flex h-5 items-center gap-4 text-sm">\n      <span>Blog</span>\n      <Separator orientation="vertical" />\n      <span>Docs</span>\n      <Separator orientation="vertical" />\n      <span>Source</span>\n    </div>\n  );\n}\n',
-  },
-  'switch-hero': {
-    slug: 'switch-hero',
-    component: 'switch',
-    defaultExport: {
-      name: 'SwitchHero',
-      value: 'hero',
-      label: 'Hero',
-      component: SwitchHeroModule.default,
-      snippet:
-        'export default function SwitchHero() {\n  return (\n    <div className="w-72 space-y-4">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className="flex items-center justify-between">\n          <span className="text-sm text-foreground">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'SwitchHero',
-        value: 'hero',
-        label: 'Hero',
-        component: SwitchHeroModule.default,
-        snippet:
-          'export default function SwitchHero() {\n  return (\n    <div className="w-72 space-y-4">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className="flex items-center justify-between">\n          <span className="text-sm text-foreground">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { Switch } from '@/registry/ui/switch';\n\nconst SETTINGS = [\n  { id: 'email', label: 'Email notifications', defaultChecked: true },\n  { id: 'push', label: 'Push notifications', defaultChecked: true },\n  { id: 'marketing', label: 'Marketing emails', defaultChecked: false },\n];\n\nexport default function SwitchHero() {\n  return (\n    <div className=\"w-72 space-y-4\">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className=\"flex items-center justify-between\">\n          <span className=\"text-sm text-foreground\">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}\n",
-  },
-  'switch-theme': {
-    slug: 'switch-theme',
-    component: 'switch',
-    defaultExport: {
-      name: 'SwitchNeutral',
-      value: 'neutral',
-      label: 'Neutral',
-      component: SwitchThemeModule.SwitchNeutral,
-      snippet: 'export function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}',
-    },
-    exports: [
-      {
-        name: 'SwitchNeutral',
-        value: 'neutral',
-        label: 'Neutral',
-        component: SwitchThemeModule.SwitchNeutral,
-        snippet: 'export function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}',
-      },
-      {
-        name: 'SwitchAccent',
-        value: 'accent',
-        label: 'Accent',
-        component: SwitchThemeModule.SwitchAccent,
-        snippet:
-          'export function SwitchAccent() {\n  return <Switch data-theme="accent" defaultChecked />;\n}',
-      },
-    ],
-    source:
-      'import { Switch } from \'@/registry/ui/switch\';\n\nexport function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}\n\nexport function SwitchAccent() {\n  return <Switch data-theme="accent" defaultChecked />;\n}\n\nexport default SwitchNeutral;\n',
-  },
-  'switch-with-label': {
-    slug: 'switch-with-label',
-    component: 'switch',
-    defaultExport: {
-      name: 'SwitchWithLabel',
-      value: 'with-label',
-      label: 'With Label',
-      component: SwitchWithLabelModule.default,
-      snippet:
-        'export default function SwitchWithLabel() {\n  return (\n    <Field name="autosave" className="flex items-center justify-between gap-4 w-64">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'SwitchWithLabel',
-        value: 'with-label',
-        label: 'With Label',
-        component: SwitchWithLabelModule.default,
-        snippet:
-          'export default function SwitchWithLabel() {\n  return (\n    <Field name="autosave" className="flex items-center justify-between gap-4 w-64">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldLabel } from \'@/registry/ui/form\';\n\nimport { Switch } from \'@/registry/ui/switch\';\n\nexport default function SwitchWithLabel() {\n  return (\n    <Field name="autosave" className="flex items-center justify-between gap-4 w-64">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}\n',
-  },
-  'tabs-hero': {
-    slug: 'tabs-hero',
-    component: 'tabs',
-    defaultExport: {
-      name: 'TabsHero',
-      value: 'hero',
-      label: 'Hero',
-      component: TabsHeroModule.default,
-      snippet:
-        'export default function TabsHero() {\n  return (\n    <div className="w-72">\n      <Tabs defaultValue="account">\n        <TabsList>\n          <TabsTab value="account">Account</TabsTab>\n          <TabsTab value="security">Security</TabsTab>\n          <TabsTab value="billing">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value="account">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="security">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="billing">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TabsHero',
-        value: 'hero',
-        label: 'Hero',
-        component: TabsHeroModule.default,
-        snippet:
-          'export default function TabsHero() {\n  return (\n    <div className="w-72">\n      <Tabs defaultValue="account">\n        <TabsList>\n          <TabsTab value="account">Account</TabsTab>\n          <TabsTab value="security">Security</TabsTab>\n          <TabsTab value="billing">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value="account">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="security">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="billing">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Tabs, TabsList, TabsTab, TabsPanel } from \'@/registry/ui/tabs\';\n\nexport default function TabsHero() {\n  return (\n    <div className="w-72">\n      <Tabs defaultValue="account">\n        <TabsList>\n          <TabsTab value="account">Account</TabsTab>\n          <TabsTab value="security">Security</TabsTab>\n          <TabsTab value="billing">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value="account">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="security">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value="billing">\n          <div className="mt-4 space-y-2">\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className="flex justify-between text-sm">\n              <span className="text-neutral-11">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}\n',
-  },
-  'tabs-orientation': {
-    slug: 'tabs-orientation',
-    component: 'tabs',
-    defaultExport: {
-      name: 'TabsOrientation',
-      value: 'orientation',
-      label: 'Orientation',
-      component: TabsOrientationModule.default,
-      snippet:
-        'export default function TabsOrientation() {\n  return (\n    <Tabs defaultValue="overview" orientation="vertical">\n      <TabsList>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TabsOrientation',
-        value: 'orientation',
-        label: 'Orientation',
-        component: TabsOrientationModule.default,
-        snippet:
-          'export default function TabsOrientation() {\n  return (\n    <Tabs defaultValue="overview" orientation="vertical">\n      <TabsList>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Tabs, TabsList, TabsTab, TabsPanel } from \'@/registry/ui/tabs\';\n\nexport default function TabsOrientation() {\n  return (\n    <Tabs defaultValue="overview" orientation="vertical">\n      <TabsList>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n',
-  },
-  'tabs-transition': {
-    slug: 'tabs-transition',
-    component: 'tabs',
-    defaultExport: {
-      name: 'TabsTransition',
-      value: 'transition',
-      label: 'Transition',
-      component: TabsTransitionModule.default,
-      snippet:
-        'export default function TabsTransition() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList transition>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TabsTransition',
-        value: 'transition',
-        label: 'Transition',
-        component: TabsTransitionModule.default,
-        snippet:
-          'export default function TabsTransition() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList transition>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Tabs, TabsList, TabsTab, TabsPanel } from \'@/registry/ui/tabs\';\n\nexport default function TabsTransition() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList transition>\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n',
-  },
-  'tabs-variants': {
-    slug: 'tabs-variants',
-    component: 'tabs',
-    defaultExport: {
-      name: 'TabsSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: TabsVariantsModule.TabsSoft,
-      snippet:
-        'export function TabsSoft() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList variant="soft">\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TabsSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: TabsVariantsModule.TabsSoft,
-        snippet:
-          'export function TabsSoft() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList variant="soft">\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-      },
-      {
-        name: 'TabsSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: TabsVariantsModule.TabsSolid,
-        snippet:
-          'export function TabsSolid() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList variant="solid">\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Tabs, TabsList, TabsTab, TabsPanel } from \'@/registry/ui/tabs\';\n\nexport function TabsSoft() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList variant="soft">\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n\nexport function TabsSolid() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsList variant="solid">\n        <TabsTab value="overview">Overview</TabsTab>\n        <TabsTab value="analytics">Analytics</TabsTab>\n        <TabsTab value="reports">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n\nexport default TabsSoft;\n',
-  },
-  'tabs-with-surface': {
-    slug: 'tabs-with-surface',
-    component: 'tabs',
-    defaultExport: {
-      name: 'TabsWithSurface',
-      value: 'with-surface',
-      label: 'With Surface',
-      component: TabsWithSurfaceModule.default,
-      snippet:
-        'export default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value="overview">Overview</TabsTab>\n          <TabsTab value="analytics">Analytics</TabsTab>\n          <TabsTab value="reports">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TabsWithSurface',
-        value: 'with-surface',
-        label: 'With Surface',
-        component: TabsWithSurfaceModule.default,
-        snippet:
-          'export default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value="overview">Overview</TabsTab>\n          <TabsTab value="analytics">Analytics</TabsTab>\n          <TabsTab value="reports">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Tabs, TabsSurface, TabsList, TabsTab, TabsPanel } from \'@/registry/ui/tabs\';\n\nexport default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue="overview">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value="overview">Overview</TabsTab>\n          <TabsTab value="analytics">Analytics</TabsTab>\n          <TabsTab value="reports">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value="overview">\n        <p className="mt-4 text-sm text-neutral-11">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value="analytics">\n        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value="reports">\n        <p className="mt-4 text-sm text-neutral-11">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n',
-  },
-  'textarea-hero': {
-    slug: 'textarea-hero',
-    component: 'textarea',
-    defaultExport: {
-      name: 'TextareaHero',
-      value: 'hero',
-      label: 'Hero',
-      component: TextareaHeroModule.default,
-      snippet:
-        'export default function TextareaHero() {\n  return (\n    <Field name="bio" className="w-64">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder="Tell us about yourself." />\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TextareaHero',
-        value: 'hero',
-        label: 'Hero',
-        component: TextareaHeroModule.default,
-        snippet:
-          'export default function TextareaHero() {\n  return (\n    <Field name="bio" className="w-64">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder="Tell us about yourself." />\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldLabel } from \'@/registry/ui/form\';\nimport { Textarea } from \'@/registry/ui/textarea\';\n\nexport default function TextareaHero() {\n  return (\n    <Field name="bio" className="w-64">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder="Tell us about yourself." />\n    </Field>\n  );\n}\n',
-  },
-  'textarea-manual-resize': {
-    slug: 'textarea-manual-resize',
-    component: 'textarea',
-    defaultExport: {
-      name: 'TextareaManualResize',
-      value: 'manual-resize',
-      label: 'Manual Resize',
-      component: TextareaManualResizeModule.default,
-      snippet:
-        'export default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder="Drag to resize..." />;\n}',
-    },
-    exports: [
-      {
-        name: 'TextareaManualResize',
-        value: 'manual-resize',
-        label: 'Manual Resize',
-        component: TextareaManualResizeModule.default,
-        snippet:
-          'export default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder="Drag to resize..." />;\n}',
-      },
-    ],
-    source:
-      'import { Textarea } from \'@/registry/ui/textarea\';\n\nexport default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder="Drag to resize..." />;\n}\n',
-  },
-  'textarea-variant': {
-    slug: 'textarea-variant',
-    component: 'textarea',
-    defaultExport: {
-      name: 'TextareaSurface',
-      value: 'surface',
-      label: 'Surface',
-      component: TextareaVariantModule.TextareaSurface,
-      snippet:
-        'export function TextareaSurface() {\n  return <Textarea placeholder="Write something..." />;\n}',
-    },
-    exports: [
-      {
-        name: 'TextareaSurface',
-        value: 'surface',
-        label: 'Surface',
-        component: TextareaVariantModule.TextareaSurface,
-        snippet:
-          'export function TextareaSurface() {\n  return <Textarea placeholder="Write something..." />;\n}',
-      },
-      {
-        name: 'TextareaOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: TextareaVariantModule.TextareaOutline,
-        snippet:
-          'export function TextareaOutline() {\n  return <Textarea variant="outline" placeholder="Write something..." />;\n}',
-      },
-      {
-        name: 'TextareaSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: TextareaVariantModule.TextareaSoft,
-        snippet:
-          'export function TextareaSoft() {\n  return <Textarea variant="soft" placeholder="Write something..." />;\n}',
-      },
-    ],
-    source:
-      'import { Textarea } from \'@/registry/ui/textarea\';\n\nexport function TextareaSurface() {\n  return <Textarea placeholder="Write something..." />;\n}\n\nexport function TextareaOutline() {\n  return <Textarea variant="outline" placeholder="Write something..." />;\n}\n\nexport function TextareaSoft() {\n  return <Textarea variant="soft" placeholder="Write something..." />;\n}\n\nexport default TextareaSurface;\n',
-  },
-  'textarea-with-button': {
-    slug: 'textarea-with-button',
-    component: 'textarea',
-    defaultExport: {
-      name: 'TextareaWithButton',
-      value: 'with-button',
-      label: 'With Button',
-      component: TextareaWithButtonModule.default,
-      snippet:
-        'export default function TextareaWithButton() {\n  return (\n    <Field name="comment" className="flex w-64 flex-col gap-2">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder="Leave a comment..." />\n      <Button className="self-end">Submit</Button>\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TextareaWithButton',
-        value: 'with-button',
-        label: 'With Button',
-        component: TextareaWithButtonModule.default,
-        snippet:
-          'export default function TextareaWithButton() {\n  return (\n    <Field name="comment" className="flex w-64 flex-col gap-2">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder="Leave a comment..." />\n      <Button className="self-end">Submit</Button>\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Button } from \'@/registry/ui/button\';\nimport { Field, FieldLabel } from \'@/registry/ui/form\';\nimport { Textarea } from \'@/registry/ui/textarea\';\n\nexport default function TextareaWithButton() {\n  return (\n    <Field name="comment" className="flex w-64 flex-col gap-2">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder="Leave a comment..." />\n      <Button className="self-end">Submit</Button>\n    </Field>\n  );\n}\n',
-  },
-  'textarea-with-label': {
-    slug: 'textarea-with-label',
-    component: 'textarea',
-    defaultExport: {
-      name: 'TextareaWithLabel',
-      value: 'with-label',
-      label: 'With Label',
-      component: TextareaWithLabelModule.default,
-      snippet:
-        'export default function TextareaWithLabel() {\n  return (\n    <Field name="message" className="w-64">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder="Write your message..." />\n    </Field>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TextareaWithLabel',
-        value: 'with-label',
-        label: 'With Label',
-        component: TextareaWithLabelModule.default,
-        snippet:
-          'export default function TextareaWithLabel() {\n  return (\n    <Field name="message" className="w-64">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder="Write your message..." />\n    </Field>\n  );\n}',
-      },
-    ],
-    source:
-      'import { Field, FieldLabel } from \'@/registry/ui/form\';\nimport { Textarea } from \'@/registry/ui/textarea\';\n\nexport default function TextareaWithLabel() {\n  return (\n    <Field name="message" className="w-64">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder="Write your message..." />\n    </Field>\n  );\n}\n',
-  },
-  'toggle-hero': {
-    slug: 'toggle-hero',
-    component: 'toggle',
-    defaultExport: {
-      name: 'ToggleHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ToggleHeroModule.default,
-      snippet:
-        'export default function ToggleHero() {\n  return (\n    <Toggle aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ToggleHeroModule.default,
-        snippet:
-          'export default function ToggleHero() {\n  return (\n    <Toggle aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-      },
-    ],
-    source:
-      "'use client';\n\nimport { BoldIcon } from '@heroicons/react/16/solid';\n\nimport { Toggle } from '@/registry/ui/toggle';\n\nexport default function ToggleHero() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n",
-  },
-  'toggle-variant': {
-    slug: 'toggle-variant',
-    component: 'toggle',
-    defaultExport: {
-      name: 'ToggleSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: ToggleVariantModule.ToggleSoft,
-      snippet:
-        'export function ToggleSoft() {\n  return (\n    <Toggle aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: ToggleVariantModule.ToggleSoft,
-        snippet:
-          'export function ToggleSoft() {\n  return (\n    <Toggle aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-      },
-      {
-        name: 'ToggleOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: ToggleVariantModule.ToggleOutline,
-        snippet:
-          'export function ToggleOutline() {\n  return (\n    <Toggle variant="outline" aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-      },
-      {
-        name: 'ToggleSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: ToggleVariantModule.ToggleSolid,
-        snippet:
-          'export function ToggleSolid() {\n  return (\n    <Toggle variant="solid" aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}',
-      },
-    ],
-    source:
-      '\'use client\';\n\nimport { BoldIcon } from \'@heroicons/react/16/solid\';\n\nimport { Toggle } from \'@/registry/ui/toggle\';\n\nexport function ToggleSoft() {\n  return (\n    <Toggle aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport function ToggleOutline() {\n  return (\n    <Toggle variant="outline" aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport function ToggleSolid() {\n  return (\n    <Toggle variant="solid" aria-label="Toggle bold">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport default ToggleSoft;\n',
-  },
-  'toggle-group-connected': {
-    slug: 'toggle-group-connected',
-    component: 'toggle-group',
-    defaultExport: {
-      name: 'ToggleGroupConnected',
-      value: 'connected',
-      label: 'Connected',
-      component: ToggleGroupConnectedModule.default,
-      snippet:
-        'export default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant="outline" attached>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="justify" aria-label="Align justify">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleGroupConnected',
-        value: 'connected',
-        label: 'Connected',
-        component: ToggleGroupConnectedModule.default,
-        snippet:
-          'export default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant="outline" attached>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="justify" aria-label="Align justify">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import {\n  TextAlignCenterIcon,\n  TextAlignJustifyIcon,\n  TextAlignLeftIcon,\n  TextAlignRightIcon,\n} from \'@radix-ui/react-icons\';\n\nimport { ToggleGroup, ToggleGroupItem } from \'@/registry/ui/toggle-group\';\n\nexport default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant="outline" attached>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="justify" aria-label="Align justify">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n',
-  },
-  'toggle-group-hero': {
-    slug: 'toggle-group-hero',
-    component: 'toggle-group',
-    defaultExport: {
-      name: 'ToggleGroupHero',
-      value: 'hero',
-      label: 'Hero',
-      component: ToggleGroupHeroModule.default,
-      snippet:
-        'export default function ToggleGroupHero() {\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <ToggleGroup>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant="outline" attached>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleGroupHero',
-        value: 'hero',
-        label: 'Hero',
-        component: ToggleGroupHeroModule.default,
-        snippet:
-          'export default function ToggleGroupHero() {\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <ToggleGroup>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant="outline" attached>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}',
-      },
-    ],
-    source:
-      'import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from \'@radix-ui/react-icons\';\n\nimport { ToggleGroup, ToggleGroupItem } from \'@/registry/ui/toggle-group\';\n\nexport default function ToggleGroupHero() {\n  return (\n    <div className="flex flex-col items-center gap-3">\n      <ToggleGroup>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant="outline" attached>\n        <ToggleGroupItem value="left" aria-label="Align left">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="center" aria-label="Align center">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value="right" aria-label="Align right">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}\n',
-  },
-  'toggle-group-variants': {
-    slug: 'toggle-group-variants',
-    component: 'toggle-group',
-    defaultExport: {
-      name: 'ToggleGroupSoft',
-      value: 'soft',
-      label: 'Soft',
-      component: ToggleGroupVariantsModule.ToggleGroupSoft,
-      snippet:
-        'export function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleGroupSoft',
-        value: 'soft',
-        label: 'Soft',
-        component: ToggleGroupVariantsModule.ToggleGroupSoft,
-        snippet:
-          'export function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-      },
-      {
-        name: 'ToggleGroupOutline',
-        value: 'outline',
-        label: 'Outline',
-        component: ToggleGroupVariantsModule.ToggleGroupOutline,
-        snippet:
-          'export function ToggleGroupOutline() {\n  return (\n    <ToggleGroup itemVariant="outline">\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-      },
-      {
-        name: 'ToggleGroupSolid',
-        value: 'solid',
-        label: 'Solid',
-        component: ToggleGroupVariantsModule.ToggleGroupSolid,
-        snippet:
-          'export function ToggleGroupSolid() {\n  return (\n    <ToggleGroup itemVariant="solid">\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from \'@radix-ui/react-icons\';\n\nimport { ToggleGroup, ToggleGroupItem } from \'@/registry/ui/toggle-group\';\n\nexport function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n\nexport default ToggleGroupSoft;\n\nexport function ToggleGroupOutline() {\n  return (\n    <ToggleGroup itemVariant="outline">\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n\nexport function ToggleGroupSolid() {\n  return (\n    <ToggleGroup itemVariant="solid">\n      <ToggleGroupItem value="left" aria-label="Align left">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="center" aria-label="Align center">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="right" aria-label="Align right">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n',
-  },
-  'toggle-group-vertical': {
-    slug: 'toggle-group-vertical',
-    component: 'toggle-group',
-    defaultExport: {
-      name: 'ToggleGroupVertical',
-      value: 'vertical',
-      label: 'Vertical',
-      component: ToggleGroupVerticalModule.default,
-      snippet:
-        'export default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation="vertical" itemVariant="outline" attached>\n      <ToggleGroupItem value="bold" aria-label="Bold">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="italic" aria-label="Italic">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="underline" aria-label="Underline">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'ToggleGroupVertical',
-        value: 'vertical',
-        label: 'Vertical',
-        component: ToggleGroupVerticalModule.default,
-        snippet:
-          'export default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation="vertical" itemVariant="outline" attached>\n      <ToggleGroupItem value="bold" aria-label="Bold">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="italic" aria-label="Italic">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="underline" aria-label="Underline">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}',
-      },
-    ],
-    source:
-      'import { FontBoldIcon, FontItalicIcon, UnderlineIcon } from \'@radix-ui/react-icons\';\n\nimport { ToggleGroup, ToggleGroupItem } from \'@/registry/ui/toggle-group\';\n\nexport default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation="vertical" itemVariant="outline" attached>\n      <ToggleGroupItem value="bold" aria-label="Bold">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="italic" aria-label="Italic">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value="underline" aria-label="Underline">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n',
-  },
-  'typography-blockquote': {
-    slug: 'typography-blockquote',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyBlockquote',
-      value: 'blockquote',
-      label: 'Blockquote',
-      component: TypographyBlockquoteModule.default,
-      snippet:
-        'export default function TypographyBlockquote() {\n  return (\n    <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyBlockquote',
-        value: 'blockquote',
-        label: 'Blockquote',
-        component: TypographyBlockquoteModule.default,
-        snippet:
-          'export default function TypographyBlockquote() {\n  return (\n    <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyBlockquote() {\n  return (\n    <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}\n',
-  },
-  'typography-h1': {
-    slug: 'typography-h1',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyH1',
-      value: 'h1',
-      label: 'H1',
-      component: TypographyH1Module.default,
-      snippet:
-        'export default function TypographyH1() {\n  return (\n    <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12">\n      Shipping the field guide\n    </h1>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyH1',
-        value: 'h1',
-        label: 'H1',
-        component: TypographyH1Module.default,
-        snippet:
-          'export default function TypographyH1() {\n  return (\n    <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12">\n      Shipping the field guide\n    </h1>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyH1() {\n  return (\n    <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12">\n      Shipping the field guide\n    </h1>\n  );\n}\n',
-  },
-  'typography-h2': {
-    slug: 'typography-h2',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyH2',
-      value: 'h2',
-      label: 'H2',
-      component: TypographyH2Module.default,
-      snippet:
-        'export default function TypographyH2() {\n  return (\n    <h2 className="scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0">\n      Where we started\n    </h2>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyH2',
-        value: 'h2',
-        label: 'H2',
-        component: TypographyH2Module.default,
-        snippet:
-          'export default function TypographyH2() {\n  return (\n    <h2 className="scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0">\n      Where we started\n    </h2>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyH2() {\n  return (\n    <h2 className="scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0">\n      Where we started\n    </h2>\n  );\n}\n',
-  },
-  'typography-h3': {
-    slug: 'typography-h3',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyH3',
-      value: 'h3',
-      label: 'H3',
-      component: TypographyH3Module.default,
-      snippet:
-        'export default function TypographyH3() {\n  return (\n    <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12">\n      What we kept\n    </h3>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyH3',
-        value: 'h3',
-        label: 'H3',
-        component: TypographyH3Module.default,
-        snippet:
-          'export default function TypographyH3() {\n  return (\n    <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12">\n      What we kept\n    </h3>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyH3() {\n  return (\n    <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12">\n      What we kept\n    </h3>\n  );\n}\n',
-  },
-  'typography-h4': {
-    slug: 'typography-h4',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyH4',
-      value: 'h4',
-      label: 'H4',
-      component: TypographyH4Module.default,
-      snippet:
-        'export default function TypographyH4() {\n  return (\n    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12">\n      Page owners\n    </h4>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyH4',
-        value: 'h4',
-        label: 'H4',
-        component: TypographyH4Module.default,
-        snippet:
-          'export default function TypographyH4() {\n  return (\n    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12">\n      Page owners\n    </h4>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyH4() {\n  return (\n    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12">\n      Page owners\n    </h4>\n  );\n}\n',
-  },
-  'typography-hero': {
-    slug: 'typography-hero',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyHero',
-      value: 'hero',
-      label: 'Hero',
-      component: TypographyHeroModule.default,
-      snippet:
-        'export default function TypographyHero() {\n  return (\n    <article className="max-w-prose text-neutral-12">\n      <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance">\n        Shipping the field guide\n      </h1>\n      <p className="mt-6 text-lg text-neutral-11">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id="where-we-started" className="mt-10 scroll-m-20 text-3xl font-semibold tracking-tight">\n        Where we started\n      </h2>\n      <p className="leading-7 not-first:mt-6">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{\' \'}\n        <a\n          href="#where-we-started"\n          className="font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2"\n        >\n          three wikis\n        </a>{\' \'}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">What we kept</h3>\n      <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{\' \'}\n          <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className="leading-7 not-first:mt-6">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyHero',
-        value: 'hero',
-        label: 'Hero',
-        component: TypographyHeroModule.default,
-        snippet:
-          'export default function TypographyHero() {\n  return (\n    <article className="max-w-prose text-neutral-12">\n      <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance">\n        Shipping the field guide\n      </h1>\n      <p className="mt-6 text-lg text-neutral-11">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id="where-we-started" className="mt-10 scroll-m-20 text-3xl font-semibold tracking-tight">\n        Where we started\n      </h2>\n      <p className="leading-7 not-first:mt-6">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{\' \'}\n        <a\n          href="#where-we-started"\n          className="font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2"\n        >\n          three wikis\n        </a>{\' \'}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">What we kept</h3>\n      <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{\' \'}\n          <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className="leading-7 not-first:mt-6">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyHero() {\n  return (\n    <article className="max-w-prose text-neutral-12">\n      <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight text-balance">\n        Shipping the field guide\n      </h1>\n      <p className="mt-6 text-lg text-neutral-11">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id="where-we-started" className="mt-10 scroll-m-20 text-3xl font-semibold tracking-tight">\n        Where we started\n      </h2>\n      <p className="leading-7 not-first:mt-6">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{\' \'}\n        <a\n          href="#where-we-started"\n          className="font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2"\n        >\n          three wikis\n        </a>{\' \'}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className="mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className="mt-8 scroll-m-20 text-2xl font-semibold tracking-tight">What we kept</h3>\n      <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{\' \'}\n          <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className="leading-7 not-first:mt-6">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}\n',
-  },
-  'typography-inline-code': {
-    slug: 'typography-inline-code',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyInlineCode',
-      value: 'inline-code',
-      label: 'Inline Code',
-      component: TypographyInlineCodeModule.default,
-      snippet:
-        'export default function TypographyInlineCode() {\n  return (\n    <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n      pnpm dev\n    </code>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyInlineCode',
-        value: 'inline-code',
-        label: 'Inline Code',
-        component: TypographyInlineCodeModule.default,
-        snippet:
-          'export default function TypographyInlineCode() {\n  return (\n    <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n      pnpm dev\n    </code>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyInlineCode() {\n  return (\n    <code className="rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">\n      pnpm dev\n    </code>\n  );\n}\n',
-  },
-  'typography-large': {
-    slug: 'typography-large',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyLarge',
-      value: 'large',
-      label: 'Large',
-      component: TypographyLargeModule.default,
-      snippet:
-        'export default function TypographyLarge() {\n  return <div className="text-lg font-semibold">Publish this page?</div>;\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyLarge',
-        value: 'large',
-        label: 'Large',
-        component: TypographyLargeModule.default,
-        snippet:
-          'export default function TypographyLarge() {\n  return <div className="text-lg font-semibold">Publish this page?</div>;\n}',
-      },
-    ],
-    source:
-      'export default function TypographyLarge() {\n  return <div className="text-lg font-semibold">Publish this page?</div>;\n}\n',
-  },
-  'typography-lead': {
-    slug: 'typography-lead',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyLead',
-      value: 'lead',
-      label: 'Lead',
-      component: TypographyLeadModule.default,
-      snippet:
-        'export default function TypographyLead() {\n  return (\n    <p className="text-lg text-neutral-11">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyLead',
-        value: 'lead',
-        label: 'Lead',
-        component: TypographyLeadModule.default,
-        snippet:
-          'export default function TypographyLead() {\n  return (\n    <p className="text-lg text-neutral-11">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyLead() {\n  return (\n    <p className="text-lg text-neutral-11">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}\n',
-  },
-  'typography-list': {
-    slug: 'typography-list',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyList',
-      value: 'list',
-      label: 'List',
-      component: TypographyListModule.default,
-      snippet:
-        'export default function TypographyList() {\n  return (\n    <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyList',
-        value: 'list',
-        label: 'List',
-        component: TypographyListModule.default,
-        snippet:
-          'export default function TypographyList() {\n  return (\n    <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyList() {\n  return (\n    <ul className="my-6 ml-6 list-disc [&>li]:mt-2">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}\n',
-  },
-  'typography-muted': {
-    slug: 'typography-muted',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyMuted',
-      value: 'muted',
-      label: 'Muted',
-      component: TypographyMutedModule.default,
-      snippet:
-        'export default function TypographyMuted() {\n  return <p className="text-sm text-neutral-11">We&rsquo;ll send the invite to this address.</p>;\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyMuted',
-        value: 'muted',
-        label: 'Muted',
-        component: TypographyMutedModule.default,
-        snippet:
-          'export default function TypographyMuted() {\n  return <p className="text-sm text-neutral-11">We&rsquo;ll send the invite to this address.</p>;\n}',
-      },
-    ],
-    source:
-      'export default function TypographyMuted() {\n  return <p className="text-sm text-neutral-11">We&rsquo;ll send the invite to this address.</p>;\n}\n',
-  },
-  'typography-p': {
-    slug: 'typography-p',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographyP',
-      value: 'p',
-      label: 'P',
-      component: TypographyPModule.default,
-      snippet:
-        'export default function TypographyP() {\n  return (\n    <p className="leading-7 not-first:mt-6">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}',
-    },
-    exports: [
-      {
-        name: 'TypographyP',
-        value: 'p',
-        label: 'P',
-        component: TypographyPModule.default,
-        snippet:
-          'export default function TypographyP() {\n  return (\n    <p className="leading-7 not-first:mt-6">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}',
-      },
-    ],
-    source:
-      'export default function TypographyP() {\n  return (\n    <p className="leading-7 not-first:mt-6">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}\n',
-  },
-  'typography-small': {
-    slug: 'typography-small',
-    component: 'typography',
-    defaultExport: {
-      name: 'TypographySmall',
-      value: 'small',
-      label: 'Small',
-      component: TypographySmallModule.default,
-      snippet:
-        'export default function TypographySmall() {\n  return <small className="text-sm leading-none font-medium">Work email</small>;\n}',
-    },
-    exports: [
-      {
-        name: 'TypographySmall',
-        value: 'small',
-        label: 'Small',
-        component: TypographySmallModule.default,
-        snippet:
-          'export default function TypographySmall() {\n  return <small className="text-sm leading-none font-medium">Work email</small>;\n}',
-      },
-    ],
-    source:
-      'export default function TypographySmall() {\n  return <small className="text-sm leading-none font-medium">Work email</small>;\n}\n',
+  "accordion-default": {
+    slug: "accordion-default",
+    component: "accordion",
+    defaultExport: { name: "AccordionDefault", value: "default", label: "Default", component: AccordionDefaultModule.default, snippet: "export default function AccordionDefault() {\n  return (\n    <Accordion className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    exports: [
+    { name: "AccordionDefault", value: "default", label: "Default", component: AccordionDefaultModule.default, snippet: "export default function AccordionDefault() {\n  return (\n    <Accordion className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    ],
+    source: "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from '@/registry/ui/accordion';\n\nexport default function AccordionDefault() {\n  return (\n    <Accordion className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Getting started</AccordionTrigger>\n        <AccordionContent>\n          Install the component using the CLI or copy the source into your project.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Customisation</AccordionTrigger>\n        <AccordionContent>\n          Override styles with className or extend the component with your own variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Accessibility</AccordionTrigger>\n        <AccordionContent>\n          Full keyboard navigation and screen reader support out of the box.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n",
+  },
+  "accordion-hero": {
+    slug: "accordion-hero",
+    component: "accordion",
+    defaultExport: { name: "AccordionHero", value: "hero", label: "Hero", component: AccordionHeroModule.default, snippet: "export default function AccordionHero() {\n  return (\n    <Accordion defaultValue={['item-1']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    exports: [
+    { name: "AccordionHero", value: "hero", label: "Hero", component: AccordionHeroModule.default, snippet: "export default function AccordionHero() {\n  return (\n    <Accordion defaultValue={['item-1']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    ],
+    source: "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from '@/registry/ui/accordion';\n\nexport default function AccordionHero() {\n  return (\n    <Accordion defaultValue={['item-1']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>What is Ora UI?</AccordionTrigger>\n        <AccordionContent>\n          Ora UI is a collection of styled, accessible components built on Base UI primitives.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. Every component is built on Base UI, which follows WAI-ARIA authoring practices.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Can I use it in my project?</AccordionTrigger>\n        <AccordionContent>\n          Absolutely. Copy the source into your project or install via the CLI.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n",
+  },
+  "accordion-multiple": {
+    slug: "accordion-multiple",
+    component: "accordion",
+    defaultExport: { name: "AccordionMultiple", value: "multiple", label: "Multiple", component: AccordionMultipleModule.default, snippet: "export default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={['item-1', 'item-2']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    exports: [
+    { name: "AccordionMultiple", value: "multiple", label: "Multiple", component: AccordionMultipleModule.default, snippet: "export default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={['item-1', 'item-2']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}" },
+    ],
+    source: "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from '@/registry/ui/accordion';\n\nexport default function AccordionMultiple() {\n  return (\n    <Accordion multiple defaultValue={['item-1', 'item-2']} className=\"w-full max-w-sm\">\n      <AccordionItem value=\"item-1\">\n        <AccordionTrigger>Design tokens</AccordionTrigger>\n        <AccordionContent>\n          Colour, spacing, and typography tokens are defined in the Tailwind config.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-2\">\n        <AccordionTrigger>Component variants</AccordionTrigger>\n        <AccordionContent>\n          Use className to apply variant styles, or compose with CVA for named variants.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"item-3\">\n        <AccordionTrigger>Dark mode</AccordionTrigger>\n        <AccordionContent>\n          All semantic tokens automatically adapt when the dark-mode class is applied.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n",
+  },
+  "alert-dialog-default": {
+    slug: "alert-dialog-default",
+    component: "alert-dialog",
+    defaultExport: { name: "AlertDialogDefault", value: "default", label: "Default", component: AlertDialogDefaultModule.default, snippet: "export default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    exports: [
+    { name: "AlertDialogDefault", value: "default", label: "Default", component: AlertDialogDefaultModule.default, snippet: "export default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/ui/alert-dialog';\nimport { Button } from '@/registry/ui/button';\n\nexport default function AlertDialogDefault() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
+  },
+  "alert-dialog-hero": {
+    slug: "alert-dialog-hero",
+    component: "alert-dialog",
+    defaultExport: { name: "AlertDialogHero", value: "hero", label: "Hero", component: AlertDialogHeroModule.default, snippet: "export default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    exports: [
+    { name: "AlertDialogHero", value: "hero", label: "Hero", component: AlertDialogHeroModule.default, snippet: "export default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/ui/alert-dialog';\nimport { Button } from '@/registry/ui/button';\nimport { ExclamationMarkIcon } from '@phosphor-icons/react';\n\nexport default function AlertDialogHero() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
+  },
+  "alert-dialog-with-icon": {
+    slug: "alert-dialog-with-icon",
+    component: "alert-dialog",
+    defaultExport: { name: "AlertDialogWithIcon", value: "with-icon", label: "With Icon", component: AlertDialogWithIconModule.default, snippet: "export default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    exports: [
+    { name: "AlertDialogWithIcon", value: "with-icon", label: "With Icon", component: AlertDialogWithIconModule.default, snippet: "export default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from '@/registry/ui/alert-dialog';\nimport { Button } from '@/registry/ui/button';\nimport { ExclamationMarkIcon } from '@phosphor-icons/react';\n\nexport default function AlertDialogWithIcon() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"outline\">Delete Account</Button>} />\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <ExclamationMarkIcon />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>\n          <AlertDialogDescription>\n            This action cannot be undone. This will permanently delete your account and remove your\n            data from our servers.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction variant=\"solid\" data-theme=\"destructive\">\n            Delete Account\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n",
+  },
+  "autocomplete-async-search": {
+    slug: "autocomplete-async-search",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteAsyncSearch", value: "async-search", label: "Async Search", component: AutocompleteAsyncSearchModule.default, snippet: "export default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteAsyncSearch", value: "async-search", label: "Async Search", component: AutocompleteAsyncSearchModule.default, snippet: "export default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n  AutocompleteStatus,\n} from '@/registry/ui/autocomplete';\n\nconst reviewers = [\n  'Ada Lovelace',\n  'Alan Turing',\n  'Grace Hopper',\n  'Katherine Johnson',\n  'Margaret Hamilton',\n  'Linus Torvalds',\n  'Dennis Ritchie',\n  'Barbara Liskov',\n];\n\nfunction searchReviewers(query: string) {\n  return new Promise<string[]>((resolve) => {\n    setTimeout(() => {\n      resolve(reviewers.filter((name) => name.toLowerCase().includes(query.toLowerCase())));\n    }, 600);\n  });\n}\n\nexport default function AutocompleteAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Autocomplete openOnInputClick items={results} filter={null} onValueChange={setQuery}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent aria-busy={pending || undefined}>\n        <AutocompleteStatus>{status}</AutocompleteStatus>\n        <AutocompleteEmpty />\n        <AutocompleteList>\n          {(name: string) => (\n            <AutocompleteItem key={name} value={name}>\n              {name}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-fuzzy": {
+    slug: "autocomplete-fuzzy",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteFuzzy", value: "fuzzy", label: "Fuzzy", component: AutocompleteFuzzyModule.default, snippet: "export default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder='Try \"prf\" or \"dsn\"' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteFuzzy", value: "fuzzy", label: "Fuzzy", component: AutocompleteFuzzyModule.default, snippet: "export default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder='Try \"prf\" or \"dsn\"' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction fuzzyMatch(tag: string, query: string) {\n  const text = tag.toLowerCase();\n  let position = 0;\n  for (const character of query.toLowerCase().replace(/\\s/g, '')) {\n    position = text.indexOf(character, position);\n    if (position === -1) return false;\n    position += 1;\n  }\n  return true;\n}\n\nexport default function AutocompleteFuzzy() {\n  return (\n    <Autocomplete items={tags} filter={fuzzyMatch}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder='Try \"prf\" or \"dsn\"' />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-groups": {
+    slug: "autocomplete-groups",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteGroups", value: "groups", label: "Groups", component: AutocompleteGroupsModule.default, snippet: "export default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteGroups", value: "groups", label: "Groups", component: AutocompleteGroupsModule.default, snippet: "export default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Autocomplete,\n  AutocompleteCollection,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteGroup,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteLabel,\n  AutocompleteList,\n  AutocompleteSeparator,\n} from '@/registry/ui/autocomplete';\n\ninterface TagGroup {\n  label: string;\n  items: string[];\n}\n\nconst tagGroups: TagGroup[] = [\n  { label: 'Quality', items: ['Accessibility', 'Performance', 'Security', 'Testing'] },\n  { label: 'Craft', items: ['Animation', 'Design system', 'Typography'] },\n  { label: 'Maintenance', items: ['Bug fix', 'Documentation', 'Refactor'] },\n];\n\nexport default function AutocompleteGroups() {\n  return (\n    <Autocomplete items={tagGroups}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(group: TagGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <AutocompleteSeparator />}\n              <AutocompleteGroup items={group.items}>\n                <AutocompleteLabel>{group.label}</AutocompleteLabel>\n                <AutocompleteCollection>\n                  {(tag: string) => (\n                    <AutocompleteItem key={tag} value={tag}>\n                      {tag}\n                    </AutocompleteItem>\n                  )}\n                </AutocompleteCollection>\n              </AutocompleteGroup>\n            </React.Fragment>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-hero": {
+    slug: "autocomplete-hero",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteHero", value: "hero", label: "Hero", component: AutocompleteHeroModule.default, snippet: "export default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteHero", value: "hero", label: "Hero", component: AutocompleteHeroModule.default, snippet: "export default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteHero() {\n  return (\n    <Autocomplete items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-inline": {
+    slug: "autocomplete-inline",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteInline", value: "inline", label: "Inline", component: AutocompleteInlineModule.default, snippet: "export default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode=\"both\">\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteInline", value: "inline", label: "Inline", component: AutocompleteInlineModule.default, snippet: "export default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode=\"both\">\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteInline() {\n  return (\n    <Autocomplete items={tags} mode=\"both\">\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-invalid": {
+    slug: "autocomplete-invalid",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteInvalid", value: "invalid", label: "Invalid", component: AutocompleteInvalidModule.default, snippet: "export default function AutocompleteInvalid() {\n  return (\n    <Field name=\"tag\" invalid className=\"w-64\">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder=\"Search tags\" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteInvalid", value: "invalid", label: "Invalid", component: AutocompleteInvalidModule.default, snippet: "export default function AutocompleteInvalid() {\n  return (\n    <Field name=\"tag\" invalid className=\"w-64\">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder=\"Search tags\" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Field, FieldError, FieldLabel } from '@/registry/ui/form';\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteInvalid() {\n  return (\n    <Field name=\"tag\" invalid className=\"w-64\">\n      <FieldLabel>Tag</FieldLabel>\n      <Autocomplete items={tags}>\n        <AutocompleteInputGroup>\n          <AutocompleteInput placeholder=\"Search tags\" />\n        </AutocompleteInputGroup>\n        <AutocompleteContent>\n          <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n          <AutocompleteList>\n            {(tag: string) => (\n              <AutocompleteItem key={tag} value={tag}>\n                {tag}\n              </AutocompleteItem>\n            )}\n          </AutocompleteList>\n        </AutocompleteContent>\n      </Autocomplete>\n      <FieldError match>Add a tag to continue.</FieldError>\n    </Field>\n  );\n}\n",
+  },
+  "autocomplete-limit-results": {
+    slug: "autocomplete-limit-results",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteLimitResults", value: "limit-results", label: "Limit Results", component: AutocompleteLimitResultsModule.default, snippet: "export default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    exports: [
+    { name: "AutocompleteLimitResults", value: "limit-results", label: "Limit Results", component: AutocompleteLimitResultsModule.default, snippet: "export default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nexport default function AutocompleteLimitResults() {\n  return (\n    <Autocomplete items={tags} limit={5}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n",
+  },
+  "autocomplete-theme": {
+    slug: "autocomplete-theme",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteNeutral", value: "neutral", label: "Neutral", component: AutocompleteThemeModule.AutocompleteNeutral, snippet: "export function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}" },
+    exports: [
+    { name: "AutocompleteNeutral", value: "neutral", label: "Neutral", component: AutocompleteThemeModule.AutocompleteNeutral, snippet: "export function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}" },
+    { name: "AutocompleteAccent", value: "accent", label: "Accent", component: AutocompleteThemeModule.AutocompleteAccent, snippet: "export function AutocompleteAccent() {\n  return <TagAutocomplete theme=\"accent\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction TagAutocomplete({ theme }: { theme?: string }) {\n  return (\n    <Autocomplete openOnInputClick items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent data-theme={theme}>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n\nexport function AutocompleteNeutral() {\n  return <TagAutocomplete />;\n}\n\nexport function AutocompleteAccent() {\n  return <TagAutocomplete theme=\"accent\" />;\n}\n\nexport default AutocompleteNeutral;\n",
+  },
+  "autocomplete-variants": {
+    slug: "autocomplete-variants",
+    component: "autocomplete",
+    defaultExport: { name: "AutocompleteSoft", value: "soft", label: "Soft", component: AutocompleteVariantsModule.AutocompleteSoft, snippet: "export function AutocompleteSoft() {\n  return <TagAutocomplete variant=\"soft\" />;\n}" },
+    exports: [
+    { name: "AutocompleteSoft", value: "soft", label: "Soft", component: AutocompleteVariantsModule.AutocompleteSoft, snippet: "export function AutocompleteSoft() {\n  return <TagAutocomplete variant=\"soft\" />;\n}" },
+    { name: "AutocompleteSolid", value: "solid", label: "Solid", component: AutocompleteVariantsModule.AutocompleteSolid, snippet: "export function AutocompleteSolid() {\n  return <TagAutocomplete variant=\"solid\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteEmpty,\n  AutocompleteInput,\n  AutocompleteInputGroup,\n  AutocompleteItem,\n  AutocompleteList,\n} from '@/registry/ui/autocomplete';\n\nconst tags = [\n  'Accessibility',\n  'Animation',\n  'Bug fix',\n  'Design system',\n  'Documentation',\n  'Performance',\n  'Refactor',\n  'Security',\n  'Testing',\n  'Typography',\n];\n\nfunction TagAutocomplete({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Autocomplete openOnInputClick items={tags}>\n      <AutocompleteInputGroup className=\"w-64\">\n        <AutocompleteInput aria-label=\"Tag\" placeholder=\"Search tags\" />\n      </AutocompleteInputGroup>\n      <AutocompleteContent variant={variant}>\n        <AutocompleteEmpty>No tags found.</AutocompleteEmpty>\n        <AutocompleteList>\n          {(tag: string) => (\n            <AutocompleteItem key={tag} value={tag}>\n              {tag}\n            </AutocompleteItem>\n          )}\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  );\n}\n\nexport function AutocompleteSoft() {\n  return <TagAutocomplete variant=\"soft\" />;\n}\n\nexport function AutocompleteSolid() {\n  return <TagAutocomplete variant=\"solid\" />;\n}\n\nexport default AutocompleteSoft;\n",
+  },
+  "avatar-default": {
+    slug: "avatar-default",
+    component: "avatar",
+    defaultExport: { name: "AvatarDefault", value: "default", label: "Default", component: AvatarDefaultModule.default, snippet: "export default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    exports: [
+    { name: "AvatarDefault", value: "default", label: "Default", component: AvatarDefaultModule.default, snippet: "export default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    ],
+    source: "import { Avatar, AvatarImage, AvatarFallback } from '@/registry/ui/avatar';\n\nexport default function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n",
+  },
+  "avatar-group": {
+    slug: "avatar-group",
+    component: "avatar",
+    defaultExport: { name: "AvatarGroupPreview", value: "group-preview", label: "Group Preview", component: AvatarGroupModule.default, snippet: "export default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}" },
+    exports: [
+    { name: "AvatarGroupPreview", value: "group-preview", label: "Group Preview", component: AvatarGroupModule.default, snippet: "export default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}" },
+    ],
+    source: "import {\n  Avatar,\n  AvatarImage,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n} from '@/registry/ui/avatar';\n\nconst SRC = 'https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80';\n\nexport default function AvatarGroupPreview() {\n  return (\n    <AvatarGroup>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>CD</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarImage src={SRC} alt=\"User avatar\" />\n        <AvatarFallback>EF</AvatarFallback>\n      </Avatar>\n      <AvatarGroupCount>+5</AvatarGroupCount>\n    </AvatarGroup>\n  );\n}\n",
+  },
+  "avatar-hero": {
+    slug: "avatar-hero",
+    component: "avatar",
+    defaultExport: { name: "AvatarHero", value: "hero", label: "Hero", component: AvatarHeroModule.default, snippet: "export default function AvatarHero() {\n  return (\n    <div className=\"flex gap-3\">\n      <Avatar>\n        <AvatarImage\n          src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n          alt=\"User avatar\"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "AvatarHero", value: "hero", label: "Hero", component: AvatarHeroModule.default, snippet: "export default function AvatarHero() {\n  return (\n    <div className=\"flex gap-3\">\n      <Avatar>\n        <AvatarImage\n          src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n          alt=\"User avatar\"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Avatar, AvatarImage, AvatarFallback } from '@/registry/ui/avatar';\n\nexport default function AvatarHero() {\n  return (\n    <div className=\"flex gap-3\">\n      <Avatar>\n        <AvatarImage\n          src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n          alt=\"User avatar\"\n        />\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n      <Avatar>\n        <AvatarFallback>AB</AvatarFallback>\n      </Avatar>\n    </div>\n  );\n}\n",
+  },
+  "avatar-size": {
+    slug: "avatar-size",
+    component: "avatar",
+    defaultExport: { name: "AvatarDefault", value: "default", label: "Default", component: AvatarSizeModule.AvatarDefault, snippet: "export function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    exports: [
+    { name: "AvatarDefault", value: "default", label: "Default", component: AvatarSizeModule.AvatarDefault, snippet: "export function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    { name: "AvatarSm", value: "sm", label: "Sm", component: AvatarSizeModule.AvatarSm, snippet: "export function AvatarSm() {\n  return (\n    <Avatar size=\"sm\">\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    { name: "AvatarLg", value: "lg", label: "Lg", component: AvatarSizeModule.AvatarLg, snippet: "export function AvatarLg() {\n  return (\n    <Avatar size=\"lg\">\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}" },
+    ],
+    source: "import { Avatar, AvatarImage, AvatarFallback } from '@/registry/ui/avatar';\n\nexport function AvatarDefault() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n\nexport default AvatarDefault;\n\nexport function AvatarSm() {\n  return (\n    <Avatar size=\"sm\">\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n\nexport function AvatarLg() {\n  return (\n    <Avatar size=\"lg\">\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n    </Avatar>\n  );\n}\n",
+  },
+  "avatar-with-badge": {
+    slug: "avatar-with-badge",
+    component: "avatar",
+    defaultExport: { name: "AvatarWithBadge", value: "with-badge", label: "With Badge", component: AvatarWithBadgeModule.default, snippet: "export default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className=\"bg-success-9\" />\n    </Avatar>\n  );\n}" },
+    exports: [
+    { name: "AvatarWithBadge", value: "with-badge", label: "With Badge", component: AvatarWithBadgeModule.default, snippet: "export default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className=\"bg-success-9\" />\n    </Avatar>\n  );\n}" },
+    ],
+    source: "import { Avatar, AvatarImage, AvatarFallback, AvatarBadge } from '@/registry/ui/avatar';\n\nexport default function AvatarWithBadge() {\n  return (\n    <Avatar>\n      <AvatarImage\n        src=\"https://images.unsplash.com/photo-1729552958114-f9fe2e585476?w=128&h=128&dpr=2&q=80\"\n        alt=\"User avatar\"\n      />\n      <AvatarFallback>AB</AvatarFallback>\n      <AvatarBadge className=\"bg-success-9\" />\n    </Avatar>\n  );\n}\n",
+  },
+  "badge-as-link": {
+    slug: "badge-as-link",
+    component: "badge",
+    defaultExport: { name: "BadgeAsLink", value: "as-link", label: "As Link", component: BadgeAsLinkModule.default, snippet: "export default function BadgeAsLink() {\n  return (\n    <Badge render={<a href=\"#as-a-link\" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}" },
+    exports: [
+    { name: "BadgeAsLink", value: "as-link", label: "As Link", component: BadgeAsLinkModule.default, snippet: "export default function BadgeAsLink() {\n  return (\n    <Badge render={<a href=\"#as-a-link\" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}" },
+    ],
+    source: "import { ArrowTopRightOnSquareIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport default function BadgeAsLink() {\n  return (\n    <Badge render={<a href=\"#as-a-link\" />}>\n      New feature\n      <ArrowTopRightOnSquareIcon />\n    </Badge>\n  );\n}\n",
+  },
+  "badge-hero": {
+    slug: "badge-hero",
+    component: "badge",
+    defaultExport: { name: "BadgeHero", value: "hero", label: "Hero", component: BadgeHeroModule.default, snippet: "export default function BadgeHero() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Badge variant=\"solid\" data-theme=\"accent\">\n        New\n      </Badge>\n      <Badge variant=\"soft\" data-theme=\"destructive\">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant=\"outline\" data-theme=\"success\">\n        POST\n      </Badge>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "BadgeHero", value: "hero", label: "Hero", component: BadgeHeroModule.default, snippet: "export default function BadgeHero() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Badge variant=\"solid\" data-theme=\"accent\">\n        New\n      </Badge>\n      <Badge variant=\"soft\" data-theme=\"destructive\">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant=\"outline\" data-theme=\"success\">\n        POST\n      </Badge>\n    </div>\n  );\n}" },
+    ],
+    source: "import { SignalIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport default function BadgeHero() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Badge variant=\"solid\" data-theme=\"accent\">\n        New\n      </Badge>\n      <Badge variant=\"soft\" data-theme=\"destructive\">\n        <SignalIcon />\n        Live\n      </Badge>\n      <Badge variant=\"outline\" data-theme=\"success\">\n        POST\n      </Badge>\n    </div>\n  );\n}\n",
+  },
+  "badge-icon-only": {
+    slug: "badge-icon-only",
+    component: "badge",
+    defaultExport: { name: "BadgeIconOnly", value: "icon-only", label: "Icon Only", component: BadgeIconOnlyModule.default, snippet: "export default function BadgeIconOnly() {\n  return (\n    <Badge size=\"icon\">\n      <StarIcon />\n    </Badge>\n  );\n}" },
+    exports: [
+    { name: "BadgeIconOnly", value: "icon-only", label: "Icon Only", component: BadgeIconOnlyModule.default, snippet: "export default function BadgeIconOnly() {\n  return (\n    <Badge size=\"icon\">\n      <StarIcon />\n    </Badge>\n  );\n}" },
+    ],
+    source: "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport default function BadgeIconOnly() {\n  return (\n    <Badge size=\"icon\">\n      <StarIcon />\n    </Badge>\n  );\n}\n",
+  },
+  "badge-theme": {
+    slug: "badge-theme",
+    component: "badge",
+    defaultExport: { name: "BadgeNeutral", value: "neutral", label: "Neutral", component: BadgeThemeModule.BadgeNeutral, snippet: "export function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}" },
+    exports: [
+    { name: "BadgeNeutral", value: "neutral", label: "Neutral", component: BadgeThemeModule.BadgeNeutral, snippet: "export function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}" },
+    { name: "BadgeAccent", value: "accent", label: "Accent", component: BadgeThemeModule.BadgeAccent, snippet: "export function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Accent</Badge>;\n}" },
+    { name: "BadgeDestructive", value: "destructive", label: "Destructive", component: BadgeThemeModule.BadgeDestructive, snippet: "export function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Destructive</Badge>;\n}" },
+    { name: "BadgeWarning", value: "warning", label: "Warning", component: BadgeThemeModule.BadgeWarning, snippet: "export function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Warning</Badge>;\n}" },
+    { name: "BadgeSuccess", value: "success", label: "Success", component: BadgeThemeModule.BadgeSuccess, snippet: "export function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Success</Badge>;\n}" },
+    ],
+    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeNeutral() {\n  return <Badge>Neutral</Badge>;\n}\n\nexport function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Accent</Badge>;\n}\n\nexport function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Destructive</Badge>;\n}\n\nexport function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Warning</Badge>;\n}\n\nexport function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Success</Badge>;\n}\n\nexport default BadgeNeutral;\n",
+  },
+  "badge-variants": {
+    slug: "badge-variants",
+    component: "badge",
+    defaultExport: { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}" },
+    exports: [
+    { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}" },
+    { name: "BadgeOutline", value: "outline", label: "Outline", component: BadgeVariantsModule.BadgeOutline, snippet: "export function BadgeOutline() {\n  return <Badge variant=\"outline\">Outline</Badge>;\n}" },
+    { name: "BadgeSurface", value: "surface", label: "Surface", component: BadgeVariantsModule.BadgeSurface, snippet: "export function BadgeSurface() {\n  return <Badge variant=\"surface\">Surface</Badge>;\n}" },
+    { name: "BadgeSoft", value: "soft", label: "Soft", component: BadgeVariantsModule.BadgeSoft, snippet: "export function BadgeSoft() {\n  return <Badge variant=\"soft\">Soft</Badge>;\n}" },
+    ],
+    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}\n\nexport function BadgeOutline() {\n  return <Badge variant=\"outline\">Outline</Badge>;\n}\n\nexport function BadgeSurface() {\n  return <Badge variant=\"surface\">Surface</Badge>;\n}\n\nexport function BadgeSoft() {\n  return <Badge variant=\"soft\">Soft</Badge>;\n}\n\nexport default BadgeSolid;\n",
+  },
+  "badge-with-icon": {
+    slug: "badge-with-icon",
+    component: "badge",
+    defaultExport: { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}" },
+    exports: [
+    { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}" },
+    { name: "BadgeTrailing", value: "trailing", label: "Trailing", component: BadgeWithIconModule.BadgeTrailing, snippet: "export function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}" },
+    ],
+    source: "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}\n\nexport function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}\n\nexport default BadgeLeading;\n",
+  },
+  "box-default": {
+    slug: "box-default",
+    component: "box",
+    defaultExport: { name: "BoxDefault", value: "default", label: "Default", component: BoxDefaultModule.default, snippet: "export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
+    exports: [
+    { name: "BoxDefault", value: "default", label: "Default", component: BoxDefaultModule.default, snippet: "export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
+    ],
+    source: "import { Box } from '@/registry/ui/box';\n\nexport default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}\n",
+  },
+  "box-hero": {
+    slug: "box-hero",
+    component: "box",
+    defaultExport: { name: "BoxHero", value: "hero", label: "Hero", component: BoxHeroModule.default, snippet: "export default function BoxHero() {\n  return (\n    <Box className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}" },
+    exports: [
+    { name: "BoxHero", value: "hero", label: "Hero", component: BoxHeroModule.default, snippet: "export default function BoxHero() {\n  return (\n    <Box className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}" },
+    ],
+    source: "import { Box } from '@/registry/ui/box';\n\nexport default function BoxHero() {\n  return (\n    <Box className=\"w-64 rounded-md border border-neutral-a6 p-4 text-sm\">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}\n",
+  },
+  "button-hero": {
+    slug: "button-hero",
+    component: "button",
+    defaultExport: { name: "ButtonHero", value: "hero", label: "Hero", component: ButtonHeroModule.default, snippet: "export default function ButtonHero() {\n  return <Button>Get started</Button>;\n}" },
+    exports: [
+    { name: "ButtonHero", value: "hero", label: "Hero", component: ButtonHeroModule.default, snippet: "export default function ButtonHero() {\n  return <Button>Get started</Button>;\n}" },
+    ],
+    source: "import { Button } from '@/registry/ui/button';\n\nexport default function ButtonHero() {\n  return <Button>Get started</Button>;\n}\n",
+  },
+  "button-icon-button": {
+    slug: "button-icon-button",
+    component: "button",
+    defaultExport: { name: "ButtonIconButton", value: "icon-button", label: "Icon Button", component: ButtonIconButtonModule.default, snippet: "export default function ButtonIconButton() {\n  return (\n    <Button size=\"icon\" aria-label=\"Add\">\n      <PlusCircleIcon />\n    </Button>\n  );\n}" },
+    exports: [
+    { name: "ButtonIconButton", value: "icon-button", label: "Icon Button", component: ButtonIconButtonModule.default, snippet: "export default function ButtonIconButton() {\n  return (\n    <Button size=\"icon\" aria-label=\"Add\">\n      <PlusCircleIcon />\n    </Button>\n  );\n}" },
+    ],
+    source: "import { PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonIconButton() {\n  return (\n    <Button size=\"icon\" aria-label=\"Add\">\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n",
+  },
+  "button-theme": {
+    slug: "button-theme",
+    component: "button",
+    defaultExport: { name: "ButtonNeutral", value: "neutral", label: "Neutral", component: ButtonThemeModule.ButtonNeutral, snippet: "export function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}" },
+    exports: [
+    { name: "ButtonNeutral", value: "neutral", label: "Neutral", component: ButtonThemeModule.ButtonNeutral, snippet: "export function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}" },
+    { name: "ButtonAccent", value: "accent", label: "Accent", component: ButtonThemeModule.ButtonAccent, snippet: "export function ButtonAccent() {\n  return <Button data-theme=\"accent\">Accent</Button>;\n}" },
+    { name: "ButtonDestructive", value: "destructive", label: "Destructive", component: ButtonThemeModule.ButtonDestructive, snippet: "export function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Destructive</Button>;\n}" },
+    ],
+    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonNeutral() {\n  return <Button>Neutral</Button>;\n}\n\nexport function ButtonAccent() {\n  return <Button data-theme=\"accent\">Accent</Button>;\n}\n\nexport function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Destructive</Button>;\n}\n\nexport default ButtonNeutral;\n",
+  },
+  "button-variants": {
+    slug: "button-variants",
+    component: "button",
+    defaultExport: { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}" },
+    exports: [
+    { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}" },
+    { name: "ButtonOutline", value: "outline", label: "Outline", component: ButtonVariantsModule.ButtonOutline, snippet: "export function ButtonOutline() {\n  return <Button variant=\"outline\">Outline</Button>;\n}" },
+    { name: "ButtonSurface", value: "surface", label: "Surface", component: ButtonVariantsModule.ButtonSurface, snippet: "export function ButtonSurface() {\n  return <Button variant=\"surface\">Surface</Button>;\n}" },
+    { name: "ButtonSoft", value: "soft", label: "Soft", component: ButtonVariantsModule.ButtonSoft, snippet: "export function ButtonSoft() {\n  return <Button variant=\"soft\">Soft</Button>;\n}" },
+    { name: "ButtonGhost", value: "ghost", label: "Ghost", component: ButtonVariantsModule.ButtonGhost, snippet: "export function ButtonGhost() {\n  return <Button variant=\"ghost\">Ghost</Button>;\n}" },
+    ],
+    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}\n\nexport function ButtonOutline() {\n  return <Button variant=\"outline\">Outline</Button>;\n}\n\nexport function ButtonSurface() {\n  return <Button variant=\"surface\">Surface</Button>;\n}\n\nexport function ButtonSoft() {\n  return <Button variant=\"soft\">Soft</Button>;\n}\n\nexport function ButtonGhost() {\n  return <Button variant=\"ghost\">Ghost</Button>;\n}\n\nexport default ButtonSolid;\n",
+  },
+  "button-with-icon": {
+    slug: "button-with-icon",
+    component: "button",
+    defaultExport: { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}" },
+    exports: [
+    { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}" },
+    { name: "ButtonTrailing", value: "trailing", label: "Trailing", component: ButtonWithIconModule.ButtonTrailing, snippet: "export function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}" },
+    ],
+    source: "import { PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { Button } from '@/registry/ui/button';\n\nexport function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}\n\nexport function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n\nexport default ButtonLeading;\n",
+  },
+  "button-group-default": {
+    slug: "button-group-default",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupDefault", value: "default", label: "Default", component: ButtonGroupDefaultModule.default, snippet: "export default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\" size=\"icon\">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\">One</Button>\n        <Button variant=\"surface\">Two</Button>\n        <Button variant=\"surface\">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupDefault", value: "default", label: "Default", component: ButtonGroupDefaultModule.default, snippet: "export default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\" size=\"icon\">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\">One</Button>\n        <Button variant=\"surface\">Two</Button>\n        <Button variant=\"surface\">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { ChevronLeftIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupDefault() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\" size=\"icon\">\n          <ChevronLeftIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"surface\">One</Button>\n        <Button variant=\"surface\">Two</Button>\n        <Button variant=\"surface\">Three</Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-hero": {
+    slug: "button-group-hero",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupHero", value: "hero", label: "Hero", component: ButtonGroupHeroModule.default, snippet: "export default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">Day</Button>\n      <Button variant=\"surface\">Week</Button>\n      <Button variant=\"surface\">Month</Button>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupHero", value: "hero", label: "Hero", component: ButtonGroupHeroModule.default, snippet: "export default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">Day</Button>\n      <Button variant=\"surface\">Week</Button>\n      <Button variant=\"surface\">Month</Button>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupHero() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">Day</Button>\n      <Button variant=\"surface\">Week</Button>\n      <Button variant=\"surface\">Month</Button>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-icon-buttons": {
+    slug: "button-group-icon-buttons",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupIconButtons", value: "icon-buttons", label: "Icon Buttons", component: ButtonGroupIconButtonsModule.default, snippet: "export default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\" size=\"icon\">\n        <PencilSquareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <ShareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <BookmarkIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <TrashIcon className=\"size-3.5\" />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupIconButtons", value: "icon-buttons", label: "Icon Buttons", component: ButtonGroupIconButtonsModule.default, snippet: "export default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\" size=\"icon\">\n        <PencilSquareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <ShareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <BookmarkIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <TrashIcon className=\"size-3.5\" />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { BookmarkIcon, PencilSquareIcon, ShareIcon, TrashIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupIconButtons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\" size=\"icon\">\n        <PencilSquareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <ShareIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <BookmarkIcon className=\"size-3.5\" />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <TrashIcon className=\"size-3.5\" />\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-vertical": {
+    slug: "button-group-vertical",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupVertical", value: "vertical", label: "Vertical", component: ButtonGroupVerticalModule.default, snippet: "export default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation=\"vertical\">\n      <Button variant=\"surface\" size=\"icon\">\n        <PlusIcon />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupVertical", value: "vertical", label: "Vertical", component: ButtonGroupVerticalModule.default, snippet: "export default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation=\"vertical\">\n      <Button variant=\"surface\" size=\"icon\">\n        <PlusIcon />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { MinusIcon, PlusIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation=\"vertical\">\n      <Button variant=\"surface\" size=\"icon\">\n        <PlusIcon />\n      </Button>\n      <Button variant=\"surface\" size=\"icon\">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-with-icons": {
+    slug: "button-group-with-icons",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupWithIcons", value: "with-icons", label: "With Icons", component: ButtonGroupWithIconsModule.default, snippet: "export default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant=\"surface\">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupWithIcons", value: "with-icons", label: "With Icons", component: ButtonGroupWithIconsModule.default, snippet: "export default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant=\"surface\">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithIcons() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"surface\">\n        <ChevronLeftIcon />\n        Previous\n      </Button>\n      <Button variant=\"surface\">\n        Next\n        <ChevronRightIcon />\n      </Button>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-with-separator": {
+    slug: "button-group-with-separator",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupWithSeparator", value: "with-separator", label: "With Separator", component: ButtonGroupWithSeparatorModule.default, snippet: "export default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"soft\">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant=\"soft\">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupWithSeparator", value: "with-separator", label: "With Separator", component: ButtonGroupWithSeparatorModule.default, snippet: "export default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"soft\">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant=\"soft\">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { MagnifyingGlassIcon, PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { ButtonGroup, ButtonGroupSeparator } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithSeparator() {\n  return (\n    <ButtonGroup>\n      <ButtonGroup>\n        <Button>\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button>\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup>\n        <Button variant=\"soft\">\n          <MagnifyingGlassIcon />\n          Search\n        </Button>\n        <ButtonGroupSeparator />\n        <Button variant=\"soft\">\n          <PlusCircleIcon />\n          New\n        </Button>\n      </ButtonGroup>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "button-group-with-text": {
+    slug: "button-group-with-text",
+    component: "button-group",
+    defaultExport: { name: "ButtonGroupWithText", value: "with-text", label: "With Text", component: ButtonGroupWithTextModule.default, snippet: "export default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant=\"surface\">Name</Button>\n      <Button variant=\"surface\">Date</Button>\n      <Button variant=\"surface\">Size</Button>\n    </ButtonGroup>\n  );\n}" },
+    exports: [
+    { name: "ButtonGroupWithText", value: "with-text", label: "With Text", component: ButtonGroupWithTextModule.default, snippet: "export default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant=\"surface\">Name</Button>\n      <Button variant=\"surface\">Date</Button>\n      <Button variant=\"surface\">Size</Button>\n    </ButtonGroup>\n  );\n}" },
+    ],
+    source: "import { ButtonGroup, ButtonGroupText } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant=\"surface\">Name</Button>\n      <Button variant=\"surface\">Date</Button>\n      <Button variant=\"surface\">Size</Button>\n    </ButtonGroup>\n  );\n}\n",
+  },
+  "center-default": {
+    slug: "center-default",
+    component: "center",
+    defaultExport: { name: "CenterDefault", value: "default", label: "Default", component: CenterDefaultModule.default, snippet: "export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-neutral-a6\"\n    >\n      <p className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
+    exports: [
+    { name: "CenterDefault", value: "default", label: "Default", component: CenterDefaultModule.default, snippet: "export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-neutral-a6\"\n    >\n      <p className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
+    ],
+    source: "import { Center } from '@/registry/ui/center';\n\nexport default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-neutral-a6\"\n    >\n      <p className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}\n",
+  },
+  "center-hero": {
+    slug: "center-hero",
+    component: "center",
+    defaultExport: { name: "CenterHero", value: "hero", label: "Hero", component: CenterHeroModule.default, snippet: "export default function CenterHero() {\n  return (\n    <Center className=\"size-40 rounded-md border border-neutral-a6\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Centred</div>\n    </Center>\n  );\n}" },
+    exports: [
+    { name: "CenterHero", value: "hero", label: "Hero", component: CenterHeroModule.default, snippet: "export default function CenterHero() {\n  return (\n    <Center className=\"size-40 rounded-md border border-neutral-a6\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Centred</div>\n    </Center>\n  );\n}" },
+    ],
+    source: "import { Center } from '@/registry/ui/center';\n\nexport default function CenterHero() {\n  return (\n    <Center className=\"size-40 rounded-md border border-neutral-a6\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Centred</div>\n    </Center>\n  );\n}\n",
+  },
+  "checkbox-default": {
+    slug: "checkbox-default",
+    component: "checkbox",
+    defaultExport: { name: "CheckboxDefault", value: "default", label: "Default", component: CheckboxDefaultModule.default, snippet: "export default function CheckboxDefault() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    exports: [
+    { name: "CheckboxDefault", value: "default", label: "Default", component: CheckboxDefaultModule.default, snippet: "export default function CheckboxDefault() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\n\nexport default function CheckboxDefault() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}\n",
+  },
+  "checkbox-hero": {
+    slug: "checkbox-hero",
+    component: "checkbox",
+    defaultExport: { name: "CheckboxHero", value: "hero", label: "Hero", component: CheckboxHeroModule.default, snippet: "export default function CheckboxHero() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <label className=\"flex items-center gap-2\">\n        <Checkbox defaultChecked />\n        <span className=\"text-sm text-foreground\">Checked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox />\n        <span className=\"text-sm text-foreground\">Unchecked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox indeterminate />\n        <span className=\"text-sm text-foreground\">Indeterminate</span>\n      </label>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "CheckboxHero", value: "hero", label: "Hero", component: CheckboxHeroModule.default, snippet: "export default function CheckboxHero() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <label className=\"flex items-center gap-2\">\n        <Checkbox defaultChecked />\n        <span className=\"text-sm text-foreground\">Checked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox />\n        <span className=\"text-sm text-foreground\">Unchecked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox indeterminate />\n        <span className=\"text-sm text-foreground\">Indeterminate</span>\n      </label>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\n\nexport default function CheckboxHero() {\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <label className=\"flex items-center gap-2\">\n        <Checkbox defaultChecked />\n        <span className=\"text-sm text-foreground\">Checked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox />\n        <span className=\"text-sm text-foreground\">Unchecked</span>\n      </label>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox indeterminate />\n        <span className=\"text-sm text-foreground\">Indeterminate</span>\n      </label>\n    </div>\n  );\n}\n",
+  },
+  "checkbox-indeterminate": {
+    slug: "checkbox-indeterminate",
+    component: "checkbox",
+    defaultExport: { name: "CheckboxIndeterminate", value: "indeterminate", label: "Indeterminate", component: CheckboxIndeterminateModule.default, snippet: "export default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState(['email']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className=\"text-sm text-foreground\">All notifications</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className=\"flex items-center gap-2\">\n            <Checkbox value={option.value} />\n            <span className=\"text-sm text-foreground\">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    exports: [
+    { name: "CheckboxIndeterminate", value: "indeterminate", label: "Indeterminate", component: CheckboxIndeterminateModule.default, snippet: "export default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState(['email']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className=\"text-sm text-foreground\">All notifications</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className=\"flex items-center gap-2\">\n            <Checkbox value={option.value} />\n            <span className=\"text-sm text-foreground\">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst OPTIONS = [\n  { value: 'email', label: 'Email updates' },\n  { value: 'push', label: 'Push notifications' },\n  { value: 'sms', label: 'SMS alerts' },\n];\n\nexport default function CheckboxIndeterminate() {\n  const [values, setValues] = React.useState(['email']);\n\n  const allChecked = values.length === OPTIONS.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup value={values} onValueChange={setValues} allValues={OPTIONS.map((o) => o.value)}>\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : OPTIONS.map((o) => o.value))}\n        />\n        <span className=\"text-sm text-foreground\">All notifications</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {OPTIONS.map((option) => (\n          <label key={option.value} className=\"flex items-center gap-2\">\n            <Checkbox value={option.value} />\n            <span className=\"text-sm text-foreground\">{option.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}\n",
+  },
+  "checkbox-theme": {
+    slug: "checkbox-theme",
+    component: "checkbox",
+    defaultExport: { name: "CheckboxNeutral", value: "neutral", label: "Neutral", component: CheckboxThemeModule.CheckboxNeutral, snippet: "export function CheckboxNeutral() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    exports: [
+    { name: "CheckboxNeutral", value: "neutral", label: "Neutral", component: CheckboxThemeModule.CheckboxNeutral, snippet: "export function CheckboxNeutral() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    { name: "CheckboxAccent", value: "accent", label: "Accent", component: CheckboxThemeModule.CheckboxAccent, snippet: "export function CheckboxAccent() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox data-theme=\"accent\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\n\nexport function CheckboxNeutral() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport function CheckboxAccent() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox data-theme=\"accent\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport default CheckboxNeutral;\n",
+  },
+  "checkbox-variant": {
+    slug: "checkbox-variant",
+    component: "checkbox",
+    defaultExport: { name: "CheckboxSolid", value: "solid", label: "Solid", component: CheckboxVariantModule.CheckboxSolid, snippet: "export function CheckboxSolid() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox variant=\"solid\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    exports: [
+    { name: "CheckboxSolid", value: "solid", label: "Solid", component: CheckboxVariantModule.CheckboxSolid, snippet: "export function CheckboxSolid() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox variant=\"solid\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    { name: "CheckboxSurface", value: "surface", label: "Surface", component: CheckboxVariantModule.CheckboxSurface, snippet: "export function CheckboxSurface() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox variant=\"surface\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\n\nexport function CheckboxSolid() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox variant=\"solid\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport function CheckboxSurface() {\n  return (\n    <label className=\"flex items-center gap-2\">\n      <Checkbox variant=\"surface\" defaultChecked />\n      <span className=\"text-sm text-foreground\">Accept terms and conditions</span>\n    </label>\n  );\n}\n\nexport default CheckboxSolid;\n",
+  },
+  "checkbox-group-default": {
+    slug: "checkbox-group-default",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupDefault", value: "default", label: "Default", component: CheckboxGroupDefaultModule.default, snippet: "export default function CheckboxGroupDefault() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Sound preferences</p>\n      <CheckboxGroup defaultValue={['acoustic']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className=\"flex items-center gap-2\">\n            <Checkbox value={pref.value} />\n            <span className=\"text-sm text-foreground\">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupDefault", value: "default", label: "Default", component: CheckboxGroupDefaultModule.default, snippet: "export default function CheckboxGroupDefault() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Sound preferences</p>\n      <CheckboxGroup defaultValue={['acoustic']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className=\"flex items-center gap-2\">\n            <Checkbox value={pref.value} />\n            <span className=\"text-sm text-foreground\">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst PREFERENCES = [\n  { value: 'acoustic', label: 'Acoustic' },\n  { value: 'instrumental', label: 'Instrumental' },\n  { value: 'live', label: 'Live recordings' },\n];\n\nexport default function CheckboxGroupDefault() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Sound preferences</p>\n      <CheckboxGroup defaultValue={['acoustic']}>\n        {PREFERENCES.map((pref) => (\n          <label key={pref.value} className=\"flex items-center gap-2\">\n            <Checkbox value={pref.value} />\n            <span className=\"text-sm text-foreground\">{pref.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n",
+  },
+  "checkbox-group-hero": {
+    slug: "checkbox-group-hero",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupHero", value: "hero", label: "Hero", component: CheckboxGroupHeroModule.default, snippet: "export default function CheckboxGroupHero() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupHero", value: "hero", label: "Hero", component: CheckboxGroupHeroModule.default, snippet: "export default function CheckboxGroupHero() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'electronic', label: 'Electronic' },\n  { value: 'hip-hop', label: 'Hip-Hop' },\n];\n\nexport default function CheckboxGroupHero() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n",
+  },
+  "checkbox-group-nested": {
+    slug: "checkbox-group-nested",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupNested", value: "nested", label: "Nested", component: CheckboxGroupNestedModule.default, snippet: "export default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>(['house', 'pop']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"pop\" />\n          <span className=\"text-sm text-foreground\">Pop</span>\n        </label>\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"jazz\" />\n          <span className=\"text-sm text-foreground\">Jazz</span>\n        </label>\n        <div className=\"flex flex-col gap-2\">\n          <label className=\"flex items-center gap-2\">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className=\"text-sm font-medium text-foreground\">Electronic</span>\n          </label>\n          <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className=\"flex items-center gap-2\">\n                <Checkbox value={item.value} />\n                <span className=\"text-sm text-foreground\">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupNested", value: "nested", label: "Nested", component: CheckboxGroupNestedModule.default, snippet: "export default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>(['house', 'pop']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"pop\" />\n          <span className=\"text-sm text-foreground\">Pop</span>\n        </label>\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"jazz\" />\n          <span className=\"text-sm text-foreground\">Jazz</span>\n        </label>\n        <div className=\"flex flex-col gap-2\">\n          <label className=\"flex items-center gap-2\">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className=\"text-sm font-medium text-foreground\">Electronic</span>\n          </label>\n          <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className=\"flex items-center gap-2\">\n                <Checkbox value={item.value} />\n                <span className=\"text-sm text-foreground\">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst ELECTRONIC = [\n  { value: 'house', label: 'House' },\n  { value: 'techno', label: 'Techno' },\n  { value: 'ambient', label: 'Ambient' },\n];\n\nconst ALL_VALUES = [...ELECTRONIC.map((i) => i.value), 'pop', 'jazz'];\n\nexport default function CheckboxGroupNested() {\n  const [values, setValues] = React.useState<string[]>(['house', 'pop']);\n\n  const allChecked = values.length === ALL_VALUES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  const allElectronicChecked = ELECTRONIC.every((i) => values.includes(i.value));\n  const someElectronicChecked =\n    ELECTRONIC.some((i) => values.includes(i.value)) && !allElectronicChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={ALL_VALUES}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : ALL_VALUES)}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"pop\" />\n          <span className=\"text-sm text-foreground\">Pop</span>\n        </label>\n        <label className=\"flex items-center gap-2\">\n          <Checkbox value=\"jazz\" />\n          <span className=\"text-sm text-foreground\">Jazz</span>\n        </label>\n        <div className=\"flex flex-col gap-2\">\n          <label className=\"flex items-center gap-2\">\n            <Checkbox\n              checked={allElectronicChecked}\n              indeterminate={someElectronicChecked}\n              onCheckedChange={() =>\n                setValues((prev) =>\n                  allElectronicChecked\n                    ? prev.filter((v) => !ELECTRONIC.map((i) => i.value).includes(v))\n                    : [...new Set([...prev, ...ELECTRONIC.map((i) => i.value)])]\n                )\n              }\n            />\n            <span className=\"text-sm font-medium text-foreground\">Electronic</span>\n          </label>\n          <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n            {ELECTRONIC.map((item) => (\n              <label key={item.value} className=\"flex items-center gap-2\">\n                <Checkbox value={item.value} />\n                <span className=\"text-sm text-foreground\">{item.label}</span>\n              </label>\n            ))}\n          </div>\n        </div>\n      </div>\n    </CheckboxGroup>\n  );\n}\n",
+  },
+  "checkbox-group-parent": {
+    slug: "checkbox-group-parent",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupParent", value: "parent", label: "Parent", component: CheckboxGroupParentModule.default, snippet: "export default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>(['jazz']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupParent", value: "parent", label: "Parent", component: CheckboxGroupParentModule.default, snippet: "export default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>(['jazz']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'classical', label: 'Classical' },\n  { value: 'blues', label: 'Blues' },\n];\n\nexport default function CheckboxGroupParent() {\n  const [values, setValues] = React.useState<string[]>(['jazz']);\n\n  const allChecked = values.length === GENRES.length;\n  const someChecked = values.length > 0 && !allChecked;\n\n  return (\n    <CheckboxGroup\n      value={values}\n      onValueChange={setValues}\n      allValues={GENRES.map((g) => g.value)}\n      className=\"gap-3\"\n    >\n      <label className=\"flex items-center gap-2\">\n        <Checkbox\n          parent\n          checked={allChecked}\n          indeterminate={someChecked}\n          onCheckedChange={() => setValues(allChecked ? [] : GENRES.map((g) => g.value))}\n        />\n        <span className=\"text-sm font-medium text-foreground\">All genres</span>\n      </label>\n      <div className=\"ml-6 flex flex-col gap-2 border-l border-neutral-a6 pl-4\">\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </div>\n    </CheckboxGroup>\n  );\n}\n",
+  },
+  "checkbox-group-theme": {
+    slug: "checkbox-group-theme",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupNeutral", value: "neutral", label: "Neutral", component: CheckboxGroupThemeModule.CheckboxGroupNeutral, snippet: "export function CheckboxGroupNeutral() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupNeutral", value: "neutral", label: "Neutral", component: CheckboxGroupThemeModule.CheckboxGroupNeutral, snippet: "export function CheckboxGroupNeutral() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    { name: "CheckboxGroupAccent", value: "accent", label: "Accent", component: CheckboxGroupThemeModule.CheckboxGroupAccent, snippet: "export function CheckboxGroupAccent() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup data-theme=\"accent\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'electronic', label: 'Electronic' },\n  { value: 'hip-hop', label: 'Hip-Hop' },\n];\n\nexport function CheckboxGroupNeutral() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport function CheckboxGroupAccent() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup data-theme=\"accent\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport default CheckboxGroupNeutral;\n",
+  },
+  "checkbox-group-variant": {
+    slug: "checkbox-group-variant",
+    component: "checkbox-group",
+    defaultExport: { name: "CheckboxGroupSolid", value: "solid", label: "Solid", component: CheckboxGroupVariantModule.CheckboxGroupSolid, snippet: "export function CheckboxGroupSolid() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup variant=\"solid\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "CheckboxGroupSolid", value: "solid", label: "Solid", component: CheckboxGroupVariantModule.CheckboxGroupSolid, snippet: "export function CheckboxGroupSolid() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup variant=\"solid\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    { name: "CheckboxGroupSurface", value: "surface", label: "Surface", component: CheckboxGroupVariantModule.CheckboxGroupSurface, snippet: "export function CheckboxGroupSurface() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup variant=\"surface\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Checkbox } from '@/registry/ui/checkbox';\nimport { CheckboxGroup } from '@/registry/ui/checkbox-group';\n\nconst GENRES = [\n  { value: 'jazz', label: 'Jazz' },\n  { value: 'electronic', label: 'Electronic' },\n  { value: 'hip-hop', label: 'Hip-Hop' },\n];\n\nexport function CheckboxGroupSolid() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup variant=\"solid\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport function CheckboxGroupSurface() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <p className=\"text-sm font-medium text-foreground\">Pick a genre</p>\n      <CheckboxGroup variant=\"surface\" defaultValue={['jazz']}>\n        {GENRES.map((genre) => (\n          <label key={genre.value} className=\"flex items-center gap-2\">\n            <Checkbox value={genre.value} />\n            <span className=\"text-sm text-foreground\">{genre.label}</span>\n          </label>\n        ))}\n      </CheckboxGroup>\n    </div>\n  );\n}\n\nexport default CheckboxGroupSolid;\n",
+  },
+  "collapsible-button-trigger": {
+    slug: "collapsible-button-trigger",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleButtonTrigger", value: "button-trigger", label: "Button Trigger", component: CollapsibleButtonTriggerModule.default, snippet: "export default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger\n        render={<Button variant=\"outline\" />}\n        className=\"w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline\"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleButtonTrigger", value: "button-trigger", label: "Button Trigger", component: CollapsibleButtonTriggerModule.default, snippet: "export default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger\n        render={<Button variant=\"outline\" />}\n        className=\"w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline\"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { Button } from '@/registry/ui/button';\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport default function CollapsibleButtonTrigger() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger\n        render={<Button variant=\"outline\" />}\n        className=\"w-auto font-medium data-[icon-position=end]:justify-center in-data-[variant=underline]:hover:no-underline\"\n      >\n        Show details\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n",
+  },
+  "collapsible-custom-icon": {
+    slug: "collapsible-custom-icon",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleCustomIcon", value: "custom-icon", label: "Custom Icon", component: CollapsibleCustomIconModule.default, snippet: "export default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"collapsed\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n        <MinusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"expanded\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleCustomIcon", value: "custom-icon", label: "Custom Icon", component: CollapsibleCustomIconModule.default, snippet: "export default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"collapsed\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n        <MinusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"expanded\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { MinusIcon, PlusIcon } from '@heroicons/react/16/solid';\n\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport default function CollapsibleCustomIcon() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>\n        Show details\n        <PlusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"collapsed\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n        <MinusIcon\n          data-slot=\"collapsible-trigger-icon\"\n          data-when=\"expanded\"\n          className=\"size-4 shrink-0 text-neutral-11\"\n        />\n      </CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n",
+  },
+  "collapsible-hero": {
+    slug: "collapsible-hero",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleHero", value: "hero", label: "Hero", component: CollapsibleHeroModule.default, snippet: "export default function CollapsibleHero() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleHero", value: "hero", label: "Hero", component: CollapsibleHeroModule.default, snippet: "export default function CollapsibleHero() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport default function CollapsibleHero() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n",
+  },
+  "collapsible-hidden-until-found": {
+    slug: "collapsible-hidden-until-found",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleHiddenUntilFound", value: "hidden-until-found", label: "Hidden Until Found", component: CollapsibleHiddenUntilFoundModule.default, snippet: "export default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleHiddenUntilFound", value: "hidden-until-found", label: "Hidden Until Found", component: CollapsibleHiddenUntilFoundModule.default, snippet: "export default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport default function CollapsibleHiddenUntilFound() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent hiddenUntilFound>\n        Your plan renews on the first of each month. Search this page for &quot;renews&quot; to open\n        this panel.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n",
+  },
+  "collapsible-icon-position": {
+    slug: "collapsible-icon-position",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleStart", value: "start", label: "Start", component: CollapsibleIconPositionModule.CollapsibleStart, snippet: "export function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleEnd;\n",
+  },
+  "collapsible-variants": {
+    slug: "collapsible-variants",
+    component: "collapsible",
+    defaultExport: { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    exports: [
+    { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleSoft", value: "soft", label: "Soft", component: CollapsibleVariantsModule.CollapsibleSoft, snippet: "export function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    ],
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleUnderline;\n",
+  },
+  "combobox-async-search": {
+    slug: "combobox-async-search",
+    component: "combobox",
+    defaultExport: { name: "ComboboxAsyncSearch", value: "async-search", label: "Async Search", component: ComboboxAsyncSearchModule.default, snippet: "export default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxAsyncSearch", value: "async-search", label: "Async Search", component: ComboboxAsyncSearchModule.default, snippet: "export default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxStatus,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst reviewers = [\n  'Ada Lovelace',\n  'Alan Turing',\n  'Grace Hopper',\n  'Katherine Johnson',\n  'Margaret Hamilton',\n  'Linus Torvalds',\n  'Dennis Ritchie',\n  'Barbara Liskov',\n];\n\nfunction searchReviewers(query: string) {\n  return new Promise<string[]>((resolve) => {\n    setTimeout(() => {\n      resolve(reviewers.filter((name) => name.toLowerCase().includes(query.toLowerCase())));\n    }, 600);\n  });\n}\n\nexport default function ComboboxAsyncSearch() {\n  const [query, setQuery] = React.useState('');\n  const [results, setResults] = React.useState<string[]>([]);\n  const [pending, setPending] = React.useState(false);\n\n  React.useEffect(() => {\n    const trimmed = query.trim();\n    if (trimmed === '') {\n      setResults([]);\n      setPending(false);\n      return;\n    }\n    let stale = false;\n    setPending(true);\n    searchReviewers(trimmed).then((names) => {\n      if (stale) return;\n      setResults(names);\n      setPending(false);\n    });\n    return () => {\n      stale = true;\n    };\n  }, [query]);\n\n  const trimmed = query.trim();\n  const status = pending\n    ? 'Searching…'\n    : trimmed === ''\n      ? 'Start typing to search people.'\n      : results.length === 0\n        ? `No matches for \"${trimmed}\".`\n        : null;\n\n  return (\n    <Combobox items={results} filter={null} onInputValueChange={setQuery}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Reviewer\" placeholder=\"Assign a reviewer\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent aria-busy={pending || undefined}>\n        <ComboboxStatus>{status}</ComboboxStatus>\n        <ComboboxEmpty />\n        <ComboboxList>\n          {(name: string) => (\n            <ComboboxItem key={name} value={name}>\n              {name}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-clearable": {
+    slug: "combobox-clearable",
+    component: "combobox",
+    defaultExport: { name: "ComboboxClearable", value: "clearable", label: "Clearable", component: ComboboxClearableModule.default, snippet: "export default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue=\"Cherry\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxClearable", value: "clearable", label: "Clearable", component: ComboboxClearableModule.default, snippet: "export default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue=\"Cherry\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxClear,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxClearable() {\n  return (\n    <Combobox items={fruits} defaultValue=\"Cherry\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxClear />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-empty": {
+    slug: "combobox-empty",
+    component: "combobox",
+    defaultExport: { name: "ComboboxEmptyState", value: "empty-state", label: "Empty State", component: ComboboxEmptyModule.default, snippet: "export default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue=\"zzz\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxEmptyState", value: "empty-state", label: "Empty State", component: ComboboxEmptyModule.default, snippet: "export default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue=\"zzz\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxEmptyState() {\n  return (\n    <Combobox items={fruits} defaultInputValue=\"zzz\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits match your search.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-groups": {
+    slug: "combobox-groups",
+    component: "combobox",
+    defaultExport: { name: "ComboboxGroups", value: "groups", label: "Groups", component: ComboboxGroupsModule.default, snippet: "export default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Produce\" placeholder=\"Select produce\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxGroups", value: "groups", label: "Groups", component: ComboboxGroupsModule.default, snippet: "export default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Produce\" placeholder=\"Select produce\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport * as React from 'react';\n\nimport {\n  Combobox,\n  ComboboxCollection,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n  ComboboxSeparator,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\ninterface ProduceGroup {\n  label: string;\n  items: string[];\n}\n\nconst produce: ProduceGroup[] = [\n  { label: 'Fruits', items: ['Apple', 'Banana', 'Cherry', 'Mango', 'Peach'] },\n  { label: 'Vegetables', items: ['Carrot', 'Celery', 'Kale', 'Spinach', 'Zucchini'] },\n];\n\nexport default function ComboboxGroups() {\n  return (\n    <Combobox items={produce}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Produce\" placeholder=\"Select produce\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No produce found.</ComboboxEmpty>\n        <ComboboxList>\n          {(group: ProduceGroup, index: number) => (\n            <React.Fragment key={group.label}>\n              {index > 0 && <ComboboxSeparator />}\n              <ComboboxGroup items={group.items}>\n                <ComboboxLabel>{group.label}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(item: string) => (\n                    <ComboboxItem key={item} value={item}>\n                      {item}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            </React.Fragment>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-hero": {
+    slug: "combobox-hero",
+    component: "combobox",
+    defaultExport: { name: "ComboboxHero", value: "hero", label: "Hero", component: ComboboxHeroModule.default, snippet: "export default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxHero", value: "hero", label: "Hero", component: ComboboxHeroModule.default, snippet: "export default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxHero() {\n  return (\n    <Combobox items={fruits}>\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-input-in-popup": {
+    slug: "combobox-input-in-popup",
+    component: "combobox",
+    defaultExport: { name: "ComboboxInputInPopup", value: "input-in-popup", label: "Input In Popup", component: ComboboxInputInPopupModule.default, snippet: "export default function ComboboxInputInPopup() {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <Label id=\"country-label\">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant=\"outline\" className=\"w-56 justify-between font-normal\" />}\n          aria-labelledby=\"country-label\"\n        >\n          <ComboboxValue placeholder=\"Select a country\" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label=\"Select a country\" className=\"min-w-56\">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label=\"Search countries\" placeholder=\"Search countries\" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "ComboboxInputInPopup", value: "input-in-popup", label: "Input In Popup", component: ComboboxInputInPopupModule.default, snippet: "export default function ComboboxInputInPopup() {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <Label id=\"country-label\">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant=\"outline\" className=\"w-56 justify-between font-normal\" />}\n          aria-labelledby=\"country-label\"\n        >\n          <ComboboxValue placeholder=\"Select a country\" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label=\"Select a country\" className=\"min-w-56\">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label=\"Search countries\" placeholder=\"Search countries\" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Label } from '@/registry/ui/label';\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxIcon,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n  ComboboxValue,\n} from '@/registry/ui/combobox';\n\nconst countries = [\n  'Australia',\n  'Brazil',\n  'Canada',\n  'France',\n  'Germany',\n  'India',\n  'Japan',\n  'Mexico',\n  'Spain',\n  'United Kingdom',\n];\n\nexport default function ComboboxInputInPopup() {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <Label id=\"country-label\">Country</Label>\n      <Combobox items={countries}>\n        <ComboboxTrigger\n          render={<Button variant=\"outline\" className=\"w-56 justify-between font-normal\" />}\n          aria-labelledby=\"country-label\"\n        >\n          <ComboboxValue placeholder=\"Select a country\" />\n          <ComboboxIcon />\n        </ComboboxTrigger>\n        <ComboboxContent aria-label=\"Select a country\" className=\"min-w-56\">\n          <ComboboxInputGroup>\n            <ComboboxInput aria-label=\"Search countries\" placeholder=\"Search countries\" />\n          </ComboboxInputGroup>\n          <ComboboxEmpty>No countries found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  );\n}\n",
+  },
+  "combobox-invalid": {
+    slug: "combobox-invalid",
+    component: "combobox",
+    defaultExport: { name: "ComboboxInvalid", value: "invalid", label: "Invalid", component: ComboboxInvalidModule.default, snippet: "export default function ComboboxInvalid() {\n  return (\n    <Field name=\"fruit\" invalid className=\"w-64\">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder=\"Select a fruit\" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "ComboboxInvalid", value: "invalid", label: "Invalid", component: ComboboxInvalidModule.default, snippet: "export default function ComboboxInvalid() {\n  return (\n    <Field name=\"fruit\" invalid className=\"w-64\">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder=\"Select a fruit\" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Field, FieldError, FieldLabel } from '@/registry/ui/form';\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxInvalid() {\n  return (\n    <Field name=\"fruit\" invalid className=\"w-64\">\n      <FieldLabel>Favourite fruit</FieldLabel>\n      <Combobox items={fruits}>\n        <ComboboxInputGroup>\n          <ComboboxInput placeholder=\"Select a fruit\" />\n          <ComboboxTrigger />\n        </ComboboxInputGroup>\n        <ComboboxContent>\n          <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n          <ComboboxList>\n            {(item: string) => (\n              <ComboboxItem key={item} value={item}>\n                {item}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <FieldError match>Pick a fruit to continue.</FieldError>\n    </Field>\n  );\n}\n",
+  },
+  "combobox-multiple": {
+    slug: "combobox-multiple",
+    component: "combobox",
+    defaultExport: { name: "ComboboxMultiple", value: "multiple", label: "Multiple", component: ComboboxMultipleModule.default, snippet: "export default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    exports: [
+    { name: "ComboboxMultiple", value: "multiple", label: "Multiple", component: ComboboxMultipleModule.default, snippet: "export default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChipRemove,\n  ComboboxChips,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n  ComboboxValue,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nexport default function ComboboxMultiple() {\n  return (\n    <Combobox items={fruits} multiple defaultValue={['Apple', 'Mango']}>\n      <ComboboxInputGroup className=\"w-72\">\n        <ComboboxValue>\n          {(value: string[]) => (\n            <ComboboxChips>\n              {value.map((fruit) => (\n                <ComboboxChip key={fruit}>\n                  {fruit}\n                  <ComboboxChipRemove aria-label={`Remove ${fruit}`} />\n                </ComboboxChip>\n              ))}\n              <ComboboxInput\n                aria-label=\"Fruits\"\n                placeholder={value.length > 0 ? '' : 'Select fruits'}\n                className=\"h-6 min-w-16 px-0\"\n              />\n            </ComboboxChips>\n          )}\n        </ComboboxValue>\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n",
+  },
+  "combobox-theme": {
+    slug: "combobox-theme",
+    component: "combobox",
+    defaultExport: { name: "ComboboxNeutral", value: "neutral", label: "Neutral", component: ComboboxThemeModule.ComboboxNeutral, snippet: "export function ComboboxNeutral() {\n  return <FruitCombobox />;\n}" },
+    exports: [
+    { name: "ComboboxNeutral", value: "neutral", label: "Neutral", component: ComboboxThemeModule.ComboboxNeutral, snippet: "export function ComboboxNeutral() {\n  return <FruitCombobox />;\n}" },
+    { name: "ComboboxAccent", value: "accent", label: "Accent", component: ComboboxThemeModule.ComboboxAccent, snippet: "export function ComboboxAccent() {\n  return <FruitCombobox theme=\"accent\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nfunction FruitCombobox({ theme }: { theme?: string }) {\n  return (\n    <Combobox items={fruits} defaultValue=\"Apple\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent data-theme={theme}>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n\nexport function ComboboxNeutral() {\n  return <FruitCombobox />;\n}\n\nexport function ComboboxAccent() {\n  return <FruitCombobox theme=\"accent\" />;\n}\n\nexport default ComboboxNeutral;\n",
+  },
+  "combobox-variants": {
+    slug: "combobox-variants",
+    component: "combobox",
+    defaultExport: { name: "ComboboxSoft", value: "soft", label: "Soft", component: ComboboxVariantsModule.ComboboxSoft, snippet: "export function ComboboxSoft() {\n  return <FruitCombobox variant=\"soft\" />;\n}" },
+    exports: [
+    { name: "ComboboxSoft", value: "soft", label: "Soft", component: ComboboxVariantsModule.ComboboxSoft, snippet: "export function ComboboxSoft() {\n  return <FruitCombobox variant=\"soft\" />;\n}" },
+    { name: "ComboboxSolid", value: "solid", label: "Solid", component: ComboboxVariantsModule.ComboboxSolid, snippet: "export function ComboboxSolid() {\n  return <FruitCombobox variant=\"solid\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxInputGroup,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxTrigger,\n} from '@/registry/ui/combobox';\n\nconst fruits = [\n  'Apple',\n  'Banana',\n  'Cherry',\n  'Grape',\n  'Kiwi',\n  'Mango',\n  'Orange',\n  'Peach',\n  'Pear',\n  'Strawberry',\n];\n\nfunction FruitCombobox({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Combobox items={fruits} defaultValue=\"Apple\">\n      <ComboboxInputGroup className=\"w-64\">\n        <ComboboxInput aria-label=\"Fruit\" placeholder=\"Select a fruit\" />\n        <ComboboxTrigger />\n      </ComboboxInputGroup>\n      <ComboboxContent variant={variant}>\n        <ComboboxEmpty>No fruits found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item: string) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n\nexport function ComboboxSoft() {\n  return <FruitCombobox variant=\"soft\" />;\n}\n\nexport function ComboboxSolid() {\n  return <FruitCombobox variant=\"solid\" />;\n}\n\nexport default ComboboxSoft;\n",
+  },
+  "context-menu-checkbox-items": {
+    slug: "context-menu-checkbox-items",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuCheckboxItems", value: "checkbox-items", label: "Checkbox Items", component: ContextMenuCheckboxItemsModule.default, snippet: "export default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuCheckboxItems", value: "checkbox-items", label: "Checkbox Items", component: ContextMenuCheckboxItemsModule.default, snippet: "export default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuContent,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuCheckboxItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuCheckboxItem defaultChecked>Show hidden files</ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show extensions</ContextMenuCheckboxItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-destructive": {
+    slug: "context-menu-destructive",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuDestructive", value: "destructive", label: "Destructive", component: ContextMenuDestructiveModule.default, snippet: "export default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuDestructive", value: "destructive", label: "Destructive", component: ContextMenuDestructiveModule.default, snippet: "export default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuDestructive() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-disabled-items": {
+    slug: "context-menu-disabled-items",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuDisabledItems", value: "disabled-items", label: "Disabled Items", component: ContextMenuDisabledItemsModule.default, snippet: "export default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuDisabledItems", value: "disabled-items", label: "Disabled Items", component: ContextMenuDisabledItemsModule.default, snippet: "export default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuDisabledItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem disabled>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem disabled>Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-hero": {
+    slug: "context-menu-hero",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuHero", value: "hero", label: "Hero", component: ContextMenuHeroModule.default, snippet: "export default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuHero", value: "hero", label: "Hero", component: ContextMenuHeroModule.default, snippet: "export default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuHero() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-radio-items": {
+    slug: "context-menu-radio-items",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuRadioItems", value: "radio-items", label: "Radio Items", component: ContextMenuRadioItemsModule.default, snippet: "export default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue=\"name\">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value=\"name\">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"date\">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"size\">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuRadioItems", value: "radio-items", label: "Radio Items", component: ContextMenuRadioItemsModule.default, snippet: "export default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue=\"name\">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value=\"name\">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"date\">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"size\">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuLabel,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuRadioItems() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuRadioGroup defaultValue=\"name\">\n          <ContextMenuLabel>Sort by</ContextMenuLabel>\n          <ContextMenuRadioItem value=\"name\">Name</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"date\">Date modified</ContextMenuRadioItem>\n          <ContextMenuRadioItem value=\"size\">Size</ContextMenuRadioItem>\n        </ContextMenuRadioGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-shortcuts": {
+    slug: "context-menu-shortcuts",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuShortcuts", value: "shortcuts", label: "Shortcuts", component: ContextMenuShortcutsModule.default, snippet: "export default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuShortcuts", value: "shortcuts", label: "Shortcuts", component: ContextMenuShortcutsModule.default, snippet: "export default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuShortcuts() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          Open\n          <ContextMenuShortcut>⌘O</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Copy\n          <ContextMenuShortcut>⌘C</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-submenu": {
+    slug: "context-menu-submenu",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuSubmenu", value: "submenu", label: "Submenu", component: ContextMenuSubmenuModule.default, snippet: "export default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuSubmenu", value: "submenu", label: "Submenu", component: ContextMenuSubmenuModule.default, snippet: "export default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuSub,\n  ContextMenuSubContent,\n  ContextMenuSubTrigger,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport default function ContextMenuSubmenu() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuItem>Email</ContextMenuItem>\n            <ContextMenuItem>Copy link</ContextMenuItem>\n            <ContextMenuItem>Messages</ContextMenuItem>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n",
+  },
+  "context-menu-theme": {
+    slug: "context-menu-theme",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuNeutral", value: "neutral", label: "Neutral", component: ContextMenuThemeModule.ContextMenuNeutral, snippet: "export function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuNeutral", value: "neutral", label: "Neutral", component: ContextMenuThemeModule.ContextMenuNeutral, snippet: "export function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    { name: "ContextMenuAccent", value: "accent", label: "Accent", component: ContextMenuThemeModule.ContextMenuAccent, snippet: "export function ContextMenuAccent() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent data-theme=\"accent\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport function ContextMenuNeutral() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport function ContextMenuAccent() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent data-theme=\"accent\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport default ContextMenuNeutral;\n",
+  },
+  "context-menu-variants": {
+    slug: "context-menu-variants",
+    component: "context-menu",
+    defaultExport: { name: "ContextMenuSoft", value: "soft", label: "Soft", component: ContextMenuVariantsModule.ContextMenuSoft, snippet: "export function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant=\"soft\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    exports: [
+    { name: "ContextMenuSoft", value: "soft", label: "Soft", component: ContextMenuVariantsModule.ContextMenuSoft, snippet: "export function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant=\"soft\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    { name: "ContextMenuSolid", value: "solid", label: "Solid", component: ContextMenuVariantsModule.ContextMenuSolid, snippet: "export function ContextMenuSolid() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant=\"solid\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuTrigger,\n} from '@/registry/ui/context-menu';\n\nexport function ContextMenuSoft() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant=\"soft\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport function ContextMenuSolid() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-[120px] w-[200px] items-center justify-center rounded-md border border-dashed border-neutral-a7 text-sm text-neutral-11 select-none\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuContent variant=\"solid\">\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Rename</ContextMenuItem>\n        <ContextMenuItem>Copy</ContextMenuItem>\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n\nexport default ContextMenuSoft;\n",
+  },
+  "dialog-default": {
+    slug: "dialog-default",
+    component: "dialog",
+    defaultExport: { name: "DialogDefault", value: "default", label: "Default", component: DialogDefaultModule.default, snippet: "export default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    exports: [
+    { name: "DialogDefault", value: "default", label: "Default", component: DialogDefaultModule.default, snippet: "export default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/registry/ui/dialog';\nimport { Button } from '@/registry/ui/button';\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function DialogDefault() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Keyboard shortcuts</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Keyboard shortcuts</DialogTitle>\n          <DialogDescription>Speed up your workflow with these shortcuts.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-2 px-6\">\n          {[\n            { keys: ['⌘', 'K'], label: 'Open command menu' },\n            { keys: ['⌘', '/'], label: 'Search tracks' },\n            { keys: ['Space'], label: 'Play / pause' },\n            { keys: ['⌘', '↑'], label: 'Volume up' },\n            { keys: ['⌘', '↓'], label: 'Volume down' },\n          ].map(({ keys, label }) => (\n            <div key={label} className=\"flex items-center justify-between\">\n              <span className=\"text-sm text-neutral-12\">{label}</span>\n              <KbdGroup>\n                {keys.map((key) => (\n                  <Kbd key={key}>{key}</Kbd>\n                ))}\n              </KbdGroup>\n            </div>\n          ))}\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
+  },
+  "dialog-hero": {
+    slug: "dialog-hero",
+    component: "dialog",
+    defaultExport: { name: "DialogHero", value: "hero", label: "Hero", component: DialogHeroModule.default, snippet: "export default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-1.5 px-6\">\n          <label htmlFor=\"playlist-name\" className=\"text-sm font-medium text-neutral-12\">\n            Name\n          </label>\n          <input\n            id=\"playlist-name\"\n            placeholder=\"My playlist\"\n            className=\"h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8\"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"outline\">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    exports: [
+    { name: "DialogHero", value: "hero", label: "Hero", component: DialogHeroModule.default, snippet: "export default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-1.5 px-6\">\n          <label htmlFor=\"playlist-name\" className=\"text-sm font-medium text-neutral-12\">\n            Name\n          </label>\n          <input\n            id=\"playlist-name\"\n            placeholder=\"My playlist\"\n            className=\"h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8\"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"outline\">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/registry/ui/dialog';\nimport { Button } from '@/registry/ui/button';\n\nexport default function DialogHero() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Create playlist</Button>} />\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Create playlist</DialogTitle>\n          <DialogDescription>\n            Give your playlist a name to get started. You can add tracks and update the details at\n            any time.\n          </DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-1.5 px-6\">\n          <label htmlFor=\"playlist-name\" className=\"text-sm font-medium text-neutral-12\">\n            Name\n          </label>\n          <input\n            id=\"playlist-name\"\n            placeholder=\"My playlist\"\n            className=\"h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8\"\n          />\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"outline\">Cancel</Button>} />\n          <Button>Create</Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
+  },
+  "dialog-scrollable": {
+    slug: "dialog-scrollable",
+    component: "dialog",
+    defaultExport: { name: "DialogScrollable", value: "scrollable", label: "Scrollable", component: DialogScrollableModule.default, snippet: "export default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Release notes</Button>} />\n      <DialogContent className=\"flex max-h-[80vh] flex-col gap-0\">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{\"What's new in the latest versions of the app.\"}</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex-1 overflow-y-auto px-6 py-6\">\n          <div className=\"flex flex-col gap-6\">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className=\"flex flex-col gap-2\">\n                <div className=\"flex items-baseline gap-2\">\n                  <span className=\"text-sm font-medium text-neutral-12\">v{version}</span>\n                  <span className=\"text-xs text-neutral-11\">{date}</span>\n                </div>\n                <ul className=\"flex flex-col gap-1\">\n                  {changes.map((change) => (\n                    <li key={change} className=\"flex gap-2 text-sm text-neutral-11\">\n                      <span className=\"mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11\" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    exports: [
+    { name: "DialogScrollable", value: "scrollable", label: "Scrollable", component: DialogScrollableModule.default, snippet: "export default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Release notes</Button>} />\n      <DialogContent className=\"flex max-h-[80vh] flex-col gap-0\">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{\"What's new in the latest versions of the app.\"}</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex-1 overflow-y-auto px-6 py-6\">\n          <div className=\"flex flex-col gap-6\">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className=\"flex flex-col gap-2\">\n                <div className=\"flex items-baseline gap-2\">\n                  <span className=\"text-sm font-medium text-neutral-12\">v{version}</span>\n                  <span className=\"text-xs text-neutral-11\">{date}</span>\n                </div>\n                <ul className=\"flex flex-col gap-1\">\n                  {changes.map((change) => (\n                    <li key={change} className=\"flex gap-2 text-sm text-neutral-11\">\n                      <span className=\"mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11\" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from '@/registry/ui/dialog';\nimport { Button } from '@/registry/ui/button';\n\nconst RELEASE_NOTES = [\n  {\n    version: '3.2.0',\n    date: 'May 2025',\n    changes: [\n      'Added collaborative playlist editing with real-time sync',\n      'New crossfade controls in playback settings',\n      'Improved search with genre and mood filters',\n    ],\n  },\n  {\n    version: '3.1.0',\n    date: 'March 2025',\n    changes: [\n      'Introduced the Queue sidebar for drag-and-drop reordering',\n      'Sleep timer now supports custom durations',\n      'Library now shows recently played artists',\n    ],\n  },\n  {\n    version: '3.0.0',\n    date: 'January 2025',\n    changes: [\n      'Redesigned player with full lyrics support',\n      'Offline mode for downloaded tracks',\n      'New equalizer presets: Bass Boost, Vocal Clarity, Studio Flat',\n    ],\n  },\n  {\n    version: '2.9.0',\n    date: 'November 2024',\n    changes: [\n      'Radio stations now generated from any track or artist',\n      'Social sharing for playlists',\n      'Performance improvements across the board',\n    ],\n  },\n  {\n    version: '2.8.0',\n    date: 'September 2024',\n    changes: [\n      'Canvas view for building playlists visually',\n      'Smart recommendations based on listening history',\n      'Improved dark mode contrast throughout',\n    ],\n  },\n  {\n    version: '2.7.0',\n    date: 'July 2024',\n    changes: [\n      'Mini player now persists across all pages',\n      'Added support for lossless audio formats',\n      'Playlist covers can now use a track artwork collage',\n    ],\n  },\n];\n\nexport default function DialogScrollable() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"outline\">Release notes</Button>} />\n      <DialogContent className=\"flex max-h-[80vh] flex-col gap-0\">\n        <DialogHeader>\n          <DialogTitle>Release notes</DialogTitle>\n          <DialogDescription>{\"What's new in the latest versions of the app.\"}</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex-1 overflow-y-auto px-6 py-6\">\n          <div className=\"flex flex-col gap-6\">\n            {RELEASE_NOTES.map(({ version, date, changes }) => (\n              <div key={version} className=\"flex flex-col gap-2\">\n                <div className=\"flex items-baseline gap-2\">\n                  <span className=\"text-sm font-medium text-neutral-12\">v{version}</span>\n                  <span className=\"text-xs text-neutral-11\">{date}</span>\n                </div>\n                <ul className=\"flex flex-col gap-1\">\n                  {changes.map((change) => (\n                    <li key={change} className=\"flex gap-2 text-sm text-neutral-11\">\n                      <span className=\"mt-1.5 size-1 shrink-0 rounded-full bg-neutral-11\" />\n                      {change}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n        <DialogFooter showCloseButton />\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
+  },
+  "dropdown-menu-basic": {
+    slug: "dropdown-menu-basic",
+    component: "dropdown-menu",
+    defaultExport: { name: "DropdownMenuBasic", value: "basic", label: "Basic", component: DropdownMenuBasicModule.default, snippet: "export default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Open</Button>} />\n      <DropdownMenuContent className=\"w-40\" align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}" },
+    exports: [
+    { name: "DropdownMenuBasic", value: "basic", label: "Basic", component: DropdownMenuBasicModule.default, snippet: "export default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Open</Button>} />\n      <DropdownMenuContent className=\"w-40\" align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuPortal,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nexport default function DropdownMenuBasic() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Open</Button>} />\n      <DropdownMenuContent className=\"w-40\" align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>My Account</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Profile\n            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Billing\n            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Team</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>Email</DropdownMenuItem>\n                <DropdownMenuItem>Message</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>More...</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>\n            New Team\n            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>GitHub</DropdownMenuItem>\n          <DropdownMenuItem>Support</DropdownMenuItem>\n          <DropdownMenuItem disabled>API</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Log out\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
+  },
+  "dropdown-menu-hero": {
+    slug: "dropdown-menu-hero",
+    component: "dropdown-menu",
+    defaultExport: { name: "DropdownMenuHero", value: "hero", label: "Hero", component: DropdownMenuHeroModule.default, snippet: "export default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Workspace</Button>} />\n      <DropdownMenuContent align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant=\"destructive\">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}" },
+    exports: [
+    { name: "DropdownMenuHero", value: "hero", label: "Hero", component: DropdownMenuHeroModule.default, snippet: "export default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Workspace</Button>} />\n      <DropdownMenuContent align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant=\"destructive\">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuPortal,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nexport default function DropdownMenuHero() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Workspace</Button>} />\n      <DropdownMenuContent align=\"start\">\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Workspace</DropdownMenuLabel>\n          <DropdownMenuItem>\n            Dashboard\n            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>\n            Settings\n            <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Billing</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>Team</DropdownMenuLabel>\n          <DropdownMenuItem>Members</DropdownMenuItem>\n          <DropdownMenuSub>\n            <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>\n            <DropdownMenuPortal>\n              <DropdownMenuSubContent>\n                <DropdownMenuItem>By email</DropdownMenuItem>\n                <DropdownMenuItem>Via Slack</DropdownMenuItem>\n                <DropdownMenuSeparator />\n                <DropdownMenuItem>Copy link</DropdownMenuItem>\n              </DropdownMenuSubContent>\n            </DropdownMenuPortal>\n          </DropdownMenuSub>\n          <DropdownMenuItem>Permissions</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Switch workspace</DropdownMenuItem>\n          <DropdownMenuItem variant=\"destructive\">\n            Leave workspace\n            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>\n          </DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n",
+  },
+  "dropdown-menu-theme": {
+    slug: "dropdown-menu-theme",
+    component: "dropdown-menu",
+    defaultExport: { name: "DropdownMenuNeutral", value: "neutral", label: "Neutral", component: DropdownMenuThemeModule.DropdownMenuNeutral, snippet: "export function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}" },
+    exports: [
+    { name: "DropdownMenuNeutral", value: "neutral", label: "Neutral", component: DropdownMenuThemeModule.DropdownMenuNeutral, snippet: "export function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}" },
+    { name: "DropdownMenuAccent", value: "accent", label: "Accent", component: DropdownMenuThemeModule.DropdownMenuAccent, snippet: "export function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\">Accent</EditMenu>;\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ theme, children }: { theme?: string; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <DropdownMenuContent align=\"start\" data-theme={theme}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuNeutral() {\n  return <EditMenu>Neutral</EditMenu>;\n}\n\nexport function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\">Accent</EditMenu>;\n}\n\nexport default DropdownMenuNeutral;\n",
+  },
+  "dropdown-menu-variant": {
+    slug: "dropdown-menu-variant",
+    component: "dropdown-menu",
+    defaultExport: { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}" },
+    exports: [
+    { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}" },
+    { name: "DropdownMenuSolid", value: "solid", label: "Solid", component: DropdownMenuVariantModule.DropdownMenuSolid, snippet: "export function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\">Solid</EditMenu>;\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ variant, children }: { variant: 'soft' | 'solid'; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <DropdownMenuContent align=\"start\" variant={variant}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}\n\nexport function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\">Solid</EditMenu>;\n}\n\nexport default DropdownMenuSoft;\n",
+  },
+  "flex-default": {
+    slug: "flex-default",
+    component: "flex",
+    defaultExport: { name: "FlexDefault", value: "default", label: "Default", component: FlexDefaultModule.default, snippet: "export default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
+    exports: [
+    { name: "FlexDefault", value: "default", label: "Default", component: FlexDefaultModule.default, snippet: "export default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
+    ],
+    source: "import { Flex } from '@/registry/ui/flex';\n\nexport default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}\n",
+  },
+  "flex-hero": {
+    slug: "flex-hero",
+    component: "flex",
+    defaultExport: { name: "FlexHero", value: "hero", label: "Hero", component: FlexHeroModule.default, snippet: "export default function FlexHero() {\n  return (\n    <Flex className=\"items-center gap-3\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</div>\n    </Flex>\n  );\n}" },
+    exports: [
+    { name: "FlexHero", value: "hero", label: "Hero", component: FlexHeroModule.default, snippet: "export default function FlexHero() {\n  return (\n    <Flex className=\"items-center gap-3\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</div>\n    </Flex>\n  );\n}" },
+    ],
+    source: "import { Flex } from '@/registry/ui/flex';\n\nexport default function FlexHero() {\n  return (\n    <Flex className=\"items-center gap-3\">\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">One</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Two</div>\n      <div className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">Three</div>\n    </Flex>\n  );\n}\n",
+  },
+  "form-hero": {
+    slug: "form-hero",
+    component: "form",
+    defaultExport: { name: "FormHero", value: "hero", label: "Hero", component: FormHeroModule.default, snippet: "export default function FormHero() {\n  return (\n    <Form className=\"flex w-80 flex-col gap-5\">\n      <Field name=\"email\">\n        <FieldLabel>Email</FieldLabel>\n        <Input type=\"email\" placeholder=\"you@company.com\" />\n        <FieldError />\n      </Field>\n      <Field name=\"password\">\n        <FieldLabel>Password</FieldLabel>\n        <Input type=\"password\" placeholder=\"••••••••\" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <Checkbox name=\"remember\" />\n        Remember me for 30 days\n      </label>\n      <Button type=\"submit\" className=\"w-full\">\n        Sign in\n      </Button>\n    </Form>\n  );\n}" },
+    exports: [
+    { name: "FormHero", value: "hero", label: "Hero", component: FormHeroModule.default, snippet: "export default function FormHero() {\n  return (\n    <Form className=\"flex w-80 flex-col gap-5\">\n      <Field name=\"email\">\n        <FieldLabel>Email</FieldLabel>\n        <Input type=\"email\" placeholder=\"you@company.com\" />\n        <FieldError />\n      </Field>\n      <Field name=\"password\">\n        <FieldLabel>Password</FieldLabel>\n        <Input type=\"password\" placeholder=\"••••••••\" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <Checkbox name=\"remember\" />\n        Remember me for 30 days\n      </label>\n      <Button type=\"submit\" className=\"w-full\">\n        Sign in\n      </Button>\n    </Form>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport { Field, FieldDescription, FieldError, FieldLabel, Form } from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\n\nexport default function FormHero() {\n  return (\n    <Form className=\"flex w-80 flex-col gap-5\">\n      <Field name=\"email\">\n        <FieldLabel>Email</FieldLabel>\n        <Input type=\"email\" placeholder=\"you@company.com\" />\n        <FieldError />\n      </Field>\n      <Field name=\"password\">\n        <FieldLabel>Password</FieldLabel>\n        <Input type=\"password\" placeholder=\"••••••••\" />\n        <FieldDescription>Must be at least 8 characters.</FieldDescription>\n        <FieldError />\n      </Field>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <Checkbox name=\"remember\" />\n        Remember me for 30 days\n      </label>\n      <Button type=\"submit\" className=\"w-full\">\n        Sign in\n      </Button>\n    </Form>\n  );\n}\n",
+  },
+  "form-product": {
+    slug: "form-product",
+    component: "form",
+    defaultExport: { name: "FormProduct", value: "product", label: "Product", component: FormProductModule.default, snippet: "export default function FormProduct() {\n  return (\n    <Form className=\"flex w-96 flex-col gap-8\">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name=\"name\">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder=\"Jane Smith\" />\n          <FieldError />\n        </Field>\n        <Field name=\"email\">\n          <FieldLabel>Email</FieldLabel>\n          <Input type=\"email\" placeholder=\"jane@company.com\" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue=\"daily\" className=\"gap-2\">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type=\"submit\">Save changes</Button>\n    </Form>\n  );\n}" },
+    exports: [
+    { name: "FormProduct", value: "product", label: "Product", component: FormProductModule.default, snippet: "export default function FormProduct() {\n  return (\n    <Form className=\"flex w-96 flex-col gap-8\">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name=\"name\">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder=\"Jane Smith\" />\n          <FieldError />\n        </Field>\n        <Field name=\"email\">\n          <FieldLabel>Email</FieldLabel>\n          <Input type=\"email\" placeholder=\"jane@company.com\" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue=\"daily\" className=\"gap-2\">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type=\"submit\">Save changes</Button>\n    </Form>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport {\n  Field,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n  Fieldset,\n  FieldsetLegend,\n  Form,\n} from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst NOTIFICATION_OPTIONS = [\n  { value: 'comments', label: 'New comments' },\n  { value: 'mentions', label: 'Mentions & replies' },\n  { value: 'updates', label: 'Product updates' },\n];\n\nconst FREQUENCY_OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function FormProduct() {\n  return (\n    <Form className=\"flex w-96 flex-col gap-8\">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name=\"name\">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder=\"Jane Smith\" />\n          <FieldError />\n        </Field>\n        <Field name=\"email\">\n          <FieldLabel>Email</FieldLabel>\n          <Input type=\"email\" placeholder=\"jane@company.com\" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue=\"daily\" className=\"gap-2\">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type=\"submit\">Save changes</Button>\n    </Form>\n  );\n}\n",
+  },
+  "grid-default": {
+    slug: "grid-default",
+    component: "grid",
+    defaultExport: { name: "GridDefault", value: "default", label: "Default", component: GridDefaultModule.default, snippet: "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
+    exports: [
+    { name: "GridDefault", value: "default", label: "Default", component: GridDefaultModule.default, snippet: "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
+    ],
+    source: "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}\n",
+  },
+  "grid-hero": {
+    slug: "grid-hero",
+    component: "grid",
+    defaultExport: { name: "GridHero", value: "hero", label: "Hero", component: GridHeroModule.default, snippet: "export default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}" },
+    exports: [
+    { name: "GridHero", value: "hero", label: "Hero", component: GridHeroModule.default, snippet: "export default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}" },
+    ],
+    source: "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-neutral-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}\n",
+  },
+  "input-hero": {
+    slug: "input-hero",
+    component: "input",
+    defaultExport: { name: "InputHero", value: "hero", label: "Hero", component: InputHeroModule.default, snippet: "export default function InputHero() {\n  return (\n    <Field name=\"email\" className=\"w-64\">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "InputHero", value: "hero", label: "Hero", component: InputHeroModule.default, snippet: "export default function InputHero() {\n  return (\n    <Field name=\"email\" className=\"w-64\">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldLabel } from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\n\nexport default function InputHero() {\n  return (\n    <Field name=\"email\" className=\"w-64\">\n      <FieldLabel>Email address</FieldLabel>\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  );\n}\n",
+  },
+  "input-variant": {
+    slug: "input-variant",
+    component: "input",
+    defaultExport: { name: "InputSurface", value: "surface", label: "Surface", component: InputVariantModule.InputSurface, snippet: "export function InputSurface() {\n  return <Input placeholder=\"Email address\" />;\n}" },
+    exports: [
+    { name: "InputSurface", value: "surface", label: "Surface", component: InputVariantModule.InputSurface, snippet: "export function InputSurface() {\n  return <Input placeholder=\"Email address\" />;\n}" },
+    { name: "InputOutline", value: "outline", label: "Outline", component: InputVariantModule.InputOutline, snippet: "export function InputOutline() {\n  return <Input variant=\"outline\" placeholder=\"Email address\" />;\n}" },
+    { name: "InputSoft", value: "soft", label: "Soft", component: InputVariantModule.InputSoft, snippet: "export function InputSoft() {\n  return <Input variant=\"soft\" placeholder=\"Email address\" />;\n}" },
+    ],
+    source: "import { Input } from '@/registry/ui/input';\n\nexport function InputSurface() {\n  return <Input placeholder=\"Email address\" />;\n}\n\nexport function InputOutline() {\n  return <Input variant=\"outline\" placeholder=\"Email address\" />;\n}\n\nexport function InputSoft() {\n  return <Input variant=\"soft\" placeholder=\"Email address\" />;\n}\n\nexport default InputSurface;\n",
+  },
+  "kbd-combination": {
+    slug: "kbd-combination",
+    component: "kbd",
+    defaultExport: { name: "KbdCombination", value: "combination", label: "Combination", component: KbdCombinationModule.default, snippet: "export default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}" },
+    exports: [
+    { name: "KbdCombination", value: "combination", label: "Combination", component: KbdCombinationModule.default, snippet: "export default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function KbdCombination() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>Shift</Kbd>\n      <Kbd>P</Kbd>\n    </KbdGroup>\n  );\n}\n",
+  },
+  "kbd-hero": {
+    slug: "kbd-hero",
+    component: "kbd",
+    defaultExport: { name: "KbdHero", value: "hero", label: "Hero", component: KbdHeroModule.default, snippet: "export default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}" },
+    exports: [
+    { name: "KbdHero", value: "hero", label: "Hero", component: KbdHeroModule.default, snippet: "export default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Kbd, KbdGroup } from '@/registry/ui/kbd';\n\nexport default function KbdHero() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>⇧</Kbd>\n      <Kbd>⌥</Kbd>\n      <Kbd>⌃</Kbd>\n    </KbdGroup>\n  );\n}\n",
+  },
+  "kbd-variant": {
+    slug: "kbd-variant",
+    component: "kbd",
+    defaultExport: { name: "KbdSoft", value: "soft", label: "Soft", component: KbdVariantModule.KbdSoft, snippet: "export function KbdSoft() {\n  return <Kbd variant=\"soft\">K</Kbd>;\n}" },
+    exports: [
+    { name: "KbdSoft", value: "soft", label: "Soft", component: KbdVariantModule.KbdSoft, snippet: "export function KbdSoft() {\n  return <Kbd variant=\"soft\">K</Kbd>;\n}" },
+    { name: "KbdSurface", value: "surface", label: "Surface", component: KbdVariantModule.KbdSurface, snippet: "export function KbdSurface() {\n  return <Kbd variant=\"surface\">K</Kbd>;\n}" },
+    { name: "KbdGhost", value: "ghost", label: "Ghost", component: KbdVariantModule.KbdGhost, snippet: "export function KbdGhost() {\n  return <Kbd variant=\"ghost\">K</Kbd>;\n}" },
+    ],
+    source: "'use client';\n\nimport { Kbd } from '@/registry/ui/kbd';\n\nexport function KbdSoft() {\n  return <Kbd variant=\"soft\">K</Kbd>;\n}\n\nexport function KbdSurface() {\n  return <Kbd variant=\"surface\">K</Kbd>;\n}\n\nexport function KbdGhost() {\n  return <Kbd variant=\"ghost\">K</Kbd>;\n}\n\nexport default KbdSoft;\n",
+  },
+  "menubar-checkbox-items": {
+    slug: "menubar-checkbox-items",
+    component: "menubar",
+    defaultExport: { name: "MenubarCheckboxItems", value: "checkbox-items", label: "Checkbox Items", component: MenubarCheckboxItemsModule.default, snippet: "export default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarCheckboxItems", value: "checkbox-items", label: "Checkbox Items", component: MenubarCheckboxItemsModule.default, snippet: "export default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarCheckboxItem,\n  MenubarContent,\n  MenubarGroup,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarCheckboxItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Interface</MenubarLabel>\n            <MenubarCheckboxItem defaultChecked>Show toolbar</MenubarCheckboxItem>\n            <MenubarCheckboxItem>Show sidebar</MenubarCheckboxItem>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "menubar-hero": {
+    slug: "menubar-hero",
+    component: "menubar",
+    defaultExport: { name: "MenubarHero", value: "hero", label: "Hero", component: MenubarHeroModule.default, snippet: "export default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarHero", value: "hero", label: "Hero", component: MenubarHeroModule.default, snippet: "export default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarHero() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New file\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Open...\n            <MenubarShortcut>⌘O</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Save\n            <MenubarShortcut>⌘S</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n          <MenubarItem>Enter full screen</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "menubar-radio-items": {
+    slug: "menubar-radio-items",
+    component: "menubar",
+    defaultExport: { name: "MenubarRadioItems", value: "radio-items", label: "Radio Items", component: MenubarRadioItemsModule.default, snippet: "export default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue=\"100\">\n              <MenubarRadioItem value=\"75\">75%</MenubarRadioItem>\n              <MenubarRadioItem value=\"100\">100%</MenubarRadioItem>\n              <MenubarRadioItem value=\"125\">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarRadioItems", value: "radio-items", label: "Radio Items", component: MenubarRadioItemsModule.default, snippet: "export default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue=\"100\">\n              <MenubarRadioItem value=\"75\">75%</MenubarRadioItem>\n              <MenubarRadioItem value=\"100\">100%</MenubarRadioItem>\n              <MenubarRadioItem value=\"125\">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarGroup,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarRadioGroup,\n  MenubarRadioItem,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarRadioItems() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Zoom</MenubarLabel>\n            <MenubarRadioGroup defaultValue=\"100\">\n              <MenubarRadioItem value=\"75\">75%</MenubarRadioItem>\n              <MenubarRadioItem value=\"100\">100%</MenubarRadioItem>\n              <MenubarRadioItem value=\"125\">125%</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "menubar-shortcuts": {
+    slug: "menubar-shortcuts",
+    component: "menubar",
+    defaultExport: { name: "MenubarShortcuts", value: "shortcuts", label: "Shortcuts", component: MenubarShortcutsModule.default, snippet: "export default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarShortcuts", value: "shortcuts", label: "Shortcuts", component: MenubarShortcutsModule.default, snippet: "export default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarShortcuts() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>\n            Cut\n            <MenubarShortcut>⌘X</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Copy\n            <MenubarShortcut>⌘C</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Paste\n            <MenubarShortcut>⌘V</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "menubar-submenu": {
+    slug: "menubar-submenu",
+    component: "menubar",
+    defaultExport: { name: "MenubarSubmenu", value: "submenu", label: "Submenu", component: MenubarSubmenuModule.default, snippet: "export default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarSubmenu", value: "submenu", label: "Submenu", component: MenubarSubmenuModule.default, snippet: "export default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarSub,\n  MenubarSubContent,\n  MenubarSubTrigger,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarSubmenu() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarSeparator />\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubContent>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Copy link</MenubarItem>\n              <MenubarItem>Message</MenubarItem>\n            </MenubarSubContent>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "menubar-theme": {
+    slug: "menubar-theme",
+    component: "menubar",
+    defaultExport: { name: "MenubarNeutral", value: "neutral", label: "Neutral", component: MenubarThemeModule.MenubarNeutral, snippet: "export function MenubarNeutral() {\n  return <EditMenubar />;\n}" },
+    exports: [
+    { name: "MenubarNeutral", value: "neutral", label: "Neutral", component: MenubarThemeModule.MenubarNeutral, snippet: "export function MenubarNeutral() {\n  return <EditMenubar />;\n}" },
+    { name: "MenubarAccent", value: "accent", label: "Accent", component: MenubarThemeModule.MenubarAccent, snippet: "export function MenubarAccent() {\n  return <EditMenubar theme=\"accent\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nfunction EditMenubar({ theme }: { theme?: string }) {\n  return (\n    <Menubar data-theme={theme}>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n\nexport function MenubarNeutral() {\n  return <EditMenubar />;\n}\n\nexport function MenubarAccent() {\n  return <EditMenubar theme=\"accent\" />;\n}\n\nexport default MenubarNeutral;\n",
+  },
+  "menubar-variants": {
+    slug: "menubar-variants",
+    component: "menubar",
+    defaultExport: { name: "MenubarSoft", value: "soft", label: "Soft", component: MenubarVariantsModule.MenubarSoft, snippet: "export function MenubarSoft() {\n  return <EditMenubar variant=\"soft\" />;\n}" },
+    exports: [
+    { name: "MenubarSoft", value: "soft", label: "Soft", component: MenubarVariantsModule.MenubarSoft, snippet: "export function MenubarSoft() {\n  return <EditMenubar variant=\"soft\" />;\n}" },
+    { name: "MenubarSolid", value: "solid", label: "Solid", component: MenubarVariantsModule.MenubarSolid, snippet: "export function MenubarSolid() {\n  return <EditMenubar variant=\"solid\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nfunction EditMenubar({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <Menubar variant={variant}>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Find</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n\nexport function MenubarSoft() {\n  return <EditMenubar variant=\"soft\" />;\n}\n\nexport function MenubarSolid() {\n  return <EditMenubar variant=\"solid\" />;\n}\n\nexport default MenubarSoft;\n",
+  },
+  "menubar-vertical": {
+    slug: "menubar-vertical",
+    component: "menubar",
+    defaultExport: { name: "MenubarVertical", value: "vertical", label: "Vertical", component: MenubarVerticalModule.default, snippet: "export default function MenubarVertical() {\n  return (\n    <Menubar orientation=\"vertical\">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    exports: [
+    { name: "MenubarVertical", value: "vertical", label: "Vertical", component: MenubarVerticalModule.default, snippet: "export default function MenubarVertical() {\n  return (\n    <Menubar orientation=\"vertical\">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarTrigger,\n} from '@/registry/ui/menubar';\n\nexport default function MenubarVertical() {\n  return (\n    <Menubar orientation=\"vertical\">\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>New file</MenubarItem>\n          <MenubarItem>Open...</MenubarItem>\n          <MenubarItem>Save</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Zoom in</MenubarItem>\n          <MenubarItem>Zoom out</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+  },
+  "navigation-menu-hero": {
+    slug: "navigation-menu-hero",
+    component: "navigation-menu",
+    defaultExport: { name: "NavigationMenuHero", value: "hero", label: "Hero", component: NavigationMenuHeroModule.default, snippet: "export default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    exports: [
+    { name: "NavigationMenuHero", value: "hero", label: "Hero", component: NavigationMenuHeroModule.default, snippet: "export default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst PRODUCT_LINKS = [\n  { title: 'Analytics', description: 'Track traffic and conversions across every page.' },\n  { title: 'Automations', description: 'Send follow-ups when a visitor takes an action.' },\n  { title: 'Integrations', description: 'Connect the tools your team already uses.' },\n];\n\nconst RESOURCE_LINKS = [\n  { title: 'Guides', description: 'Step-by-step walkthroughs for common setups.' },\n  { title: 'API reference', description: 'Every endpoint, with request and response examples.' },\n  { title: 'Changelog', description: 'What shipped this month.' },\n];\n\nfunction LinkCard({ title, description }: { title: string; description: string }) {\n  return (\n    <li>\n      <NavigationMenuLink href=\"#\">\n        <span className=\"font-medium\">{title}</span>\n        <span className=\"text-neutral-11\">{description}</span>\n      </NavigationMenuLink>\n    </li>\n  );\n}\n\nexport default function NavigationMenuHero() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Products</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {PRODUCT_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-80 gap-1\">\n              {RESOURCE_LINKS.map((link) => (\n                <LinkCard key={link.title} {...link} />\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Pricing</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
+  },
+  "navigation-menu-large-menu": {
+    slug: "navigation-menu-large-menu",
+    component: "navigation-menu",
+    defaultExport: { name: "NavigationMenuLargeMenu", value: "large-menu", label: "Large Menu", component: NavigationMenuLargeMenuModule.default, snippet: "export default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-64 gap-0.5\">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href=\"#\">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    exports: [
+    { name: "NavigationMenuLargeMenu", value: "large-menu", label: "Large Menu", component: NavigationMenuLargeMenuModule.default, snippet: "export default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-64 gap-0.5\">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href=\"#\">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst REGIONS = [\n  'Amsterdam',\n  'Auckland',\n  'Berlin',\n  'Buenos Aires',\n  'Cairo',\n  'Cape Town',\n  'Copenhagen',\n  'Dubai',\n  'Dublin',\n  'Helsinki',\n  'Hong Kong',\n  'Istanbul',\n  'Lagos',\n  'Lisbon',\n  'London',\n  'Madrid',\n  'Mexico City',\n  'Mumbai',\n  'Nairobi',\n  'New York',\n  'Oslo',\n  'Paris',\n  'Reykjavik',\n  'Rio de Janeiro',\n  'Seoul',\n  'Singapore',\n  'Stockholm',\n  'Sydney',\n  'Tokyo',\n  'Toronto',\n];\n\nexport default function NavigationMenuLargeMenu() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Locations</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-64 gap-0.5\">\n              {REGIONS.map((region) => (\n                <li key={region}>\n                  <NavigationMenuLink href=\"#\">{region}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
+  },
+  "navigation-menu-links-only": {
+    slug: "navigation-menu-links-only",
+    component: "navigation-menu",
+    defaultExport: { name: "NavigationMenuLinksOnly", value: "links-only", label: "Links Only", component: NavigationMenuLinksOnlyModule.default, snippet: "export default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}" },
+    exports: [
+    { name: "NavigationMenuLinksOnly", value: "links-only", label: "Links Only", component: NavigationMenuLinksOnlyModule.default, snippet: "export default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n} from '@/registry/ui/navigation-menu';\n\nexport default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Overview\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Projects</NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Settings</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}\n",
+  },
+  "navigation-menu-nested": {
+    slug: "navigation-menu-nested",
+    component: "navigation-menu",
+    defaultExport: { name: "NavigationMenuNested", value: "nested", label: "Nested", component: NavigationMenuNestedModule.default, snippet: "export default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className=\"grid w-80 gap-3\">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className=\"grid gap-1\">\n                  <p className=\"px-3 text-xs text-neutral-11\">{section.heading}</p>\n                  <ul className=\"grid gap-0.5\">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href=\"#\">{link}</NavigationMenuLink>\n                        {link === 'Theming' && (\n                          <ul className=\"mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1\">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href=\"#\">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    exports: [
+    { name: "NavigationMenuNested", value: "nested", label: "Nested", component: NavigationMenuNestedModule.default, snippet: "export default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className=\"grid w-80 gap-3\">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className=\"grid gap-1\">\n                  <p className=\"px-3 text-xs text-neutral-11\">{section.heading}</p>\n                  <ul className=\"grid gap-0.5\">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href=\"#\">{link}</NavigationMenuLink>\n                        {link === 'Theming' && (\n                          <ul className=\"mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1\">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href=\"#\">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nconst SECTIONS = [\n  { heading: 'Getting started', links: ['Installation', 'Quick start', 'Theming'] },\n  { heading: 'Components', links: ['Button', 'Dialog', 'Tabs'] },\n];\n\nconst THEMING_LINKS = ['Colors', 'Radius'];\n\nexport default function NavigationMenuNested() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Docs</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <div className=\"grid w-80 gap-3\">\n              {SECTIONS.map((section) => (\n                <div key={section.heading} className=\"grid gap-1\">\n                  <p className=\"px-3 text-xs text-neutral-11\">{section.heading}</p>\n                  <ul className=\"grid gap-0.5\">\n                    {section.links.map((link) => (\n                      <li key={link}>\n                        <NavigationMenuLink href=\"#\">{link}</NavigationMenuLink>\n                        {link === 'Theming' && (\n                          <ul className=\"mt-0.5 ml-3 grid gap-0.5 border-l border-neutral-a6 pl-1\">\n                            {THEMING_LINKS.map((child) => (\n                              <li key={child}>\n                                <NavigationMenuLink href=\"#\">{child}</NavigationMenuLink>\n                              </li>\n                            ))}\n                          </ul>\n                        )}\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n",
+  },
+  "navigation-menu-vertical": {
+    slug: "navigation-menu-vertical",
+    component: "navigation-menu",
+    defaultExport: { name: "NavigationMenuVertical", value: "vertical", label: "Vertical", component: NavigationMenuVerticalModule.default, snippet: "export default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation=\"vertical\">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className=\"w-full justify-between\">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-56 gap-0.5\">\n              <li>\n                <NavigationMenuLink href=\"#\">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side=\"right\" />\n    </NavigationMenu>\n  );\n}" },
+    exports: [
+    { name: "NavigationMenuVertical", value: "vertical", label: "Vertical", component: NavigationMenuVerticalModule.default, snippet: "export default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation=\"vertical\">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className=\"w-full justify-between\">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-56 gap-0.5\">\n              <li>\n                <NavigationMenuLink href=\"#\">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side=\"right\" />\n    </NavigationMenu>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from '@/registry/ui/navigation-menu';\n\nexport default function NavigationMenuVertical() {\n  return (\n    <NavigationMenu orientation=\"vertical\">\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" active>\n            Dashboard\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger className=\"w-full justify-between\">Reports</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid w-56 gap-0.5\">\n              <li>\n                <NavigationMenuLink href=\"#\">Weekly summary</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Revenue</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Exports</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\">Team</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport side=\"right\" />\n    </NavigationMenu>\n  );\n}\n",
+  },
+  "number-field-disabled": {
+    slug: "number-field-disabled",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldDisabled", value: "disabled", label: "Disabled", component: NumberFieldDisabledModule.default, snippet: "export default function NumberFieldDisabled() {\n  return (\n    <div className=\"w-48\">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldDisabled", value: "disabled", label: "Disabled", component: NumberFieldDisabledModule.default, snippet: "export default function NumberFieldDisabled() {\n  return (\n    <div className=\"w-48\">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    ],
+    source: "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldDisabled() {\n  return (\n    <div className=\"w-48\">\n      <NumberField disabled defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n",
+  },
+  "number-field-field": {
+    slug: "number-field-field",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldField", value: "field", label: "Field", component: NumberFieldFieldModule.default, snippet: "export default function NumberFieldField() {\n  return (\n    <Field name=\"seats\" invalid className=\"w-64\">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldField", value: "field", label: "Field", component: NumberFieldFieldModule.default, snippet: "export default function NumberFieldField() {\n  return (\n    <Field name=\"seats\" invalid className=\"w-64\">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldDescription, FieldError, FieldLabel } from '@/registry/ui/form';\nimport {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldField() {\n  return (\n    <Field name=\"seats\" invalid className=\"w-64\">\n      <FieldLabel>Seats</FieldLabel>\n      <NumberField defaultValue={0} min={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n      <FieldDescription>Seats are billed per month.</FieldDescription>\n      <FieldError match>Choose at least one seat.</FieldError>\n    </Field>\n  );\n}\n",
+  },
+  "number-field-format": {
+    slug: "number-field-format",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldFormat", value: "format", label: "Format", component: NumberFieldFormatModule.default, snippet: "export default function NumberFieldFormat() {\n  return (\n    <div className=\"w-48\">\n      <NumberField\n        defaultValue={1200}\n        locale=\"en-US\"\n        format={{ style: 'currency', currency: 'USD' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Price\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldFormat", value: "format", label: "Format", component: NumberFieldFormatModule.default, snippet: "export default function NumberFieldFormat() {\n  return (\n    <div className=\"w-48\">\n      <NumberField\n        defaultValue={1200}\n        locale=\"en-US\"\n        format={{ style: 'currency', currency: 'USD' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Price\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    ],
+    source: "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldFormat() {\n  return (\n    <div className=\"w-48\">\n      <NumberField\n        defaultValue={1200}\n        locale=\"en-US\"\n        format={{ style: 'currency', currency: 'USD' }}\n      >\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Price\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n",
+  },
+  "number-field-hero": {
+    slug: "number-field-hero",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldHero", value: "hero", label: "Hero", component: NumberFieldHeroModule.default, snippet: "export default function NumberFieldHero() {\n  return (\n    <Field name=\"quantity\" className=\"w-48\">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldHero", value: "hero", label: "Hero", component: NumberFieldHeroModule.default, snippet: "export default function NumberFieldHero() {\n  return (\n    <Field name=\"quantity\" className=\"w-48\">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldLabel } from '@/registry/ui/form';\nimport {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldHero() {\n  return (\n    <Field name=\"quantity\" className=\"w-48\">\n      <FieldLabel>Quantity</FieldLabel>\n      <NumberField defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </Field>\n  );\n}\n",
+  },
+  "number-field-range": {
+    slug: "number-field-range",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldRange", value: "range", label: "Range", component: NumberFieldRangeModule.default, snippet: "export default function NumberFieldRange() {\n  return (\n    <div className=\"w-48\">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldRange", value: "range", label: "Range", component: NumberFieldRangeModule.default, snippet: "export default function NumberFieldRange() {\n  return (\n    <div className=\"w-48\">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    ],
+    source: "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldRange() {\n  return (\n    <div className=\"w-48\">\n      <NumberField min={0} max={10} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n",
+  },
+  "number-field-scrub": {
+    slug: "number-field-scrub",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldScrub", value: "scrub", label: "Scrub", component: NumberFieldScrubModule.default, snippet: "export default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className=\"flex w-48 flex-col gap-1.5\">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldScrub", value: "scrub", label: "Scrub", component: NumberFieldScrubModule.default, snippet: "export default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className=\"flex w-48 flex-col gap-1.5\">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}" },
+    ],
+    source: "import * as React from 'react';\n\nimport {\n  NumberField,\n  NumberFieldGroup,\n  NumberFieldInput,\n  NumberFieldScrubArea,\n  NumberFieldScrubAreaCursor,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldScrub() {\n  const id = React.useId();\n\n  return (\n    <NumberField defaultValue={1} className=\"flex w-48 flex-col gap-1.5\">\n      <NumberFieldScrubArea>\n        <label htmlFor={id}>Quantity</label>\n        <NumberFieldScrubAreaCursor />\n      </NumberFieldScrubArea>\n      <NumberFieldGroup>\n        <NumberFieldInput id={id} />\n      </NumberFieldGroup>\n    </NumberField>\n  );\n}\n",
+  },
+  "number-field-step": {
+    slug: "number-field-step",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldStep", value: "step", label: "Step", component: NumberFieldStepModule.default, snippet: "export default function NumberFieldStep() {\n  return (\n    <div className=\"w-48\">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldStep", value: "step", label: "Step", component: NumberFieldStepModule.default, snippet: "export default function NumberFieldStep() {\n  return (\n    <div className=\"w-48\">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    ],
+    source: "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport default function NumberFieldStep() {\n  return (\n    <div className=\"w-48\">\n      <NumberField step={5} defaultValue={0}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n",
+  },
+  "number-field-variants": {
+    slug: "number-field-variants",
+    component: "number-field",
+    defaultExport: { name: "NumberFieldSurface", value: "surface", label: "Surface", component: NumberFieldVariantsModule.NumberFieldSurface, snippet: "export function NumberFieldSurface() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"surface\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "NumberFieldSurface", value: "surface", label: "Surface", component: NumberFieldVariantsModule.NumberFieldSurface, snippet: "export function NumberFieldSurface() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"surface\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    { name: "NumberFieldOutline", value: "outline", label: "Outline", component: NumberFieldVariantsModule.NumberFieldOutline, snippet: "export function NumberFieldOutline() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"outline\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    { name: "NumberFieldSoft", value: "soft", label: "Soft", component: NumberFieldVariantsModule.NumberFieldSoft, snippet: "export function NumberFieldSoft() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"soft\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}" },
+    ],
+    source: "import {\n  NumberField,\n  NumberFieldDecrement,\n  NumberFieldGroup,\n  NumberFieldIncrement,\n  NumberFieldInput,\n} from '@/registry/ui/number-field';\n\nexport function NumberFieldSurface() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"surface\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport function NumberFieldOutline() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"outline\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport function NumberFieldSoft() {\n  return (\n    <div className=\"w-48\">\n      <NumberField variant=\"soft\" defaultValue={1}>\n        <NumberFieldGroup>\n          <NumberFieldDecrement />\n          <NumberFieldInput aria-label=\"Quantity\" />\n          <NumberFieldIncrement />\n        </NumberFieldGroup>\n      </NumberField>\n    </div>\n  );\n}\n\nexport default NumberFieldSurface;\n",
+  },
+  "popover-form": {
+    slug: "popover-form",
+    component: "popover",
+    defaultExport: { name: "PopoverForm", value: "form", label: "Form", component: PopoverFormModule.default, snippet: "export default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className=\"flex flex-col gap-4\" onSubmit={(event) => event.preventDefault()}>\n          <Field name=\"name\">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue=\"Website redesign\" />\n          </Field>\n          <Button type=\"submit\">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    exports: [
+    { name: "PopoverForm", value: "form", label: "Form", component: PopoverFormModule.default, snippet: "export default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className=\"flex flex-col gap-4\" onSubmit={(event) => event.preventDefault()}>\n          <Field name=\"name\">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue=\"Website redesign\" />\n          </Field>\n          <Button type=\"submit\">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Field, FieldLabel, Form } from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverForm() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Rename project</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Rename project</PopoverTitle>\n          <PopoverDescription>Pick a name your team will recognise.</PopoverDescription>\n        </PopoverHeader>\n        <Form className=\"flex flex-col gap-4\" onSubmit={(event) => event.preventDefault()}>\n          <Field name=\"name\">\n            <FieldLabel>Project name</FieldLabel>\n            <Input defaultValue=\"Website redesign\" />\n          </Field>\n          <Button type=\"submit\">Save</Button>\n        </Form>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+  },
+  "popover-hero": {
+    slug: "popover-hero",
+    component: "popover",
+    defaultExport: { name: "PopoverHero", value: "hero", label: "Hero", component: PopoverHeroModule.default, snippet: "export default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    exports: [
+    { name: "PopoverHero", value: "hero", label: "Hero", component: PopoverHeroModule.default, snippet: "export default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverHero() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent showCloseButton>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+  },
+  "popover-modal": {
+    slug: "popover-modal",
+    component: "popover",
+    defaultExport: { name: "PopoverModal", value: "modal", label: "Modal", component: PopoverModalModule.default, snippet: "export default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant=\"outline\">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant=\"outline\">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    exports: [
+    { name: "PopoverModal", value: "modal", label: "Modal", component: PopoverModalModule.default, snippet: "export default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant=\"outline\">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant=\"outline\">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverModal() {\n  return (\n    <Popover modal>\n      <PopoverTrigger render={<Button variant=\"outline\">Invite teammates</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Invite teammates</PopoverTitle>\n          <PopoverDescription>\n            Scrolling is locked and focus stays here until you are done.\n          </PopoverDescription>\n        </PopoverHeader>\n        <PopoverClose render={<Button variant=\"outline\">Done</Button>} />\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+  },
+  "popover-open-on-hover": {
+    slug: "popover-open-on-hover",
+    component: "popover",
+    defaultExport: { name: "PopoverOpenOnHover", value: "open-on-hover", label: "Open On Hover", component: PopoverOpenOnHoverModule.default, snippet: "export default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    exports: [
+    { name: "PopoverOpenOnHover", value: "open-on-hover", label: "Open On Hover", component: PopoverOpenOnHoverModule.default, snippet: "export default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\nexport default function PopoverOpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger openOnHover render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+  },
+  "popover-placement": {
+    slug: "popover-placement",
+    component: "popover",
+    defaultExport: { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}" },
+    exports: [
+    { name: "PopoverTop", value: "top", label: "Top", component: PopoverPlacementModule.PopoverTop, snippet: "export function PopoverTop() {\n  return <PopoverOnSide side=\"top\">Top</PopoverOnSide>;\n}" },
+    { name: "PopoverRight", value: "right", label: "Right", component: PopoverPlacementModule.PopoverRight, snippet: "export function PopoverRight() {\n  return <PopoverOnSide side=\"right\">Right</PopoverOnSide>;\n}" },
+    { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}" },
+    { name: "PopoverLeft", value: "left", label: "Left", component: PopoverPlacementModule.PopoverLeft, snippet: "export function PopoverLeft() {\n  return <PopoverOnSide side=\"left\">Left</PopoverOnSide>;\n}" },
+    ],
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PopoverOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <PopoverContent side={side}>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n\nexport function PopoverTop() {\n  return <PopoverOnSide side=\"top\">Top</PopoverOnSide>;\n}\n\nexport function PopoverRight() {\n  return <PopoverOnSide side=\"right\">Right</PopoverOnSide>;\n}\n\nexport function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}\n\nexport function PopoverLeft() {\n  return <PopoverOnSide side=\"left\">Left</PopoverOnSide>;\n}\n\nexport default PopoverBottom;\n",
+  },
+  "preview-card-delay": {
+    slug: "preview-card-delay",
+    component: "preview-card",
+    defaultExport: { name: "PreviewCardDelay", value: "delay", label: "Delay", component: PreviewCardDelayModule.default, snippet: "export default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-neutral-11\">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}" },
+    exports: [
+    { name: "PreviewCardDelay", value: "delay", label: "Delay", component: PreviewCardDelayModule.default, snippet: "export default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-neutral-11\">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\nexport default function PreviewCardDelay() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger\n        delay={200}\n        closeDelay={1000}\n        render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}\n      >\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-neutral-11\">Opens after 200ms and stays for a second after you leave.</p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n",
+  },
+  "preview-card-hero": {
+    slug: "preview-card-hero",
+    component: "preview-card",
+    defaultExport: { name: "PreviewCardHero", value: "hero", label: "Hero", component: PreviewCardHeroModule.default, snippet: "export default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-2\">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src=\"/ora-ui_logo.png\" alt=\"\" className=\"h-24 w-full rounded-sm object-contain\" />\n        <div className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Ora UI</p>\n          <p className=\"text-neutral-11\">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}" },
+    exports: [
+    { name: "PreviewCardHero", value: "hero", label: "Hero", component: PreviewCardHeroModule.default, snippet: "export default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-2\">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src=\"/ora-ui_logo.png\" alt=\"\" className=\"h-24 w-full rounded-sm object-contain\" />\n        <div className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Ora UI</p>\n          <p className=\"text-neutral-11\">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\nexport default function PreviewCardHero() {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent className=\"flex flex-col gap-2\">\n        {/* eslint-disable-next-line @next/next/no-img-element */}\n        <img src=\"/ora-ui_logo.png\" alt=\"\" className=\"h-24 w-full rounded-sm object-contain\" />\n        <div className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Ora UI</p>\n          <p className=\"text-neutral-11\">\n            Styled primitives and composable patterns for building accessible interfaces.\n          </p>\n        </div>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n",
+  },
+  "preview-card-inline": {
+    slug: "preview-card-inline",
+    component: "preview-card",
+    defaultExport: { name: "PreviewCardInline", value: "inline", label: "Inline", component: PreviewCardInlineModule.default, snippet: "export default function PreviewCardInline() {\n  return (\n    <p className=\"max-w-sm text-sm text-neutral-12\">\n      Every component in the registry is built on Base UI, so you can read how it works at{' '}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href=\"https://base-ui.com\" underline=\"always\" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Base UI</p>\n          <p className=\"text-neutral-11\">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{' '}\n      before you copy one into your project.\n    </p>\n  );\n}" },
+    exports: [
+    { name: "PreviewCardInline", value: "inline", label: "Inline", component: PreviewCardInlineModule.default, snippet: "export default function PreviewCardInline() {\n  return (\n    <p className=\"max-w-sm text-sm text-neutral-12\">\n      Every component in the registry is built on Base UI, so you can read how it works at{' '}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href=\"https://base-ui.com\" underline=\"always\" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Base UI</p>\n          <p className=\"text-neutral-11\">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{' '}\n      before you copy one into your project.\n    </p>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\nexport default function PreviewCardInline() {\n  return (\n    <p className=\"max-w-sm text-sm text-neutral-12\">\n      Every component in the registry is built on Base UI, so you can read how it works at{' '}\n      <PreviewCard>\n        <PreviewCardTrigger render={<Link href=\"https://base-ui.com\" underline=\"always\" />}>\n          base-ui.com\n        </PreviewCardTrigger>\n        <PreviewCardContent className=\"flex flex-col gap-1\">\n          <p className=\"font-medium\">Base UI</p>\n          <p className=\"text-neutral-11\">\n            Unstyled, accessible components for building design systems.\n          </p>\n        </PreviewCardContent>\n      </PreviewCard>{' '}\n      before you copy one into your project.\n    </p>\n  );\n}\n",
+  },
+  "preview-card-placement": {
+    slug: "preview-card-placement",
+    component: "preview-card",
+    defaultExport: { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}" },
+    exports: [
+    { name: "PreviewCardTop", value: "top", label: "Top", component: PreviewCardPlacementModule.PreviewCardTop, snippet: "export function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\">Top</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardRight", value: "right", label: "Right", component: PreviewCardPlacementModule.PreviewCardRight, snippet: "export function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\">Right</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardLeft", value: "left", label: "Left", component: PreviewCardPlacementModule.PreviewCardLeft, snippet: "export function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\">Left</PreviewCardOnSide>;\n}" },
+    ],
+    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PreviewCardOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        {children}\n      </PreviewCardTrigger>\n      <PreviewCardContent side={side} className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-neutral-11\">\n          Styled primitives and composable patterns for building accessible interfaces.\n        </p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n\nexport function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\">Top</PreviewCardOnSide>;\n}\n\nexport function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\">Right</PreviewCardOnSide>;\n}\n\nexport function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}\n\nexport function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\">Left</PreviewCardOnSide>;\n}\n\nexport default PreviewCardBottom;\n",
+  },
+  "radio-group-hero": {
+    slug: "radio-group-hero",
+    component: "radio-group",
+    defaultExport: { name: "RadioGroupHero", value: "hero", label: "Hero", component: RadioGroupHeroModule.default, snippet: "export default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}" },
+    exports: [
+    { name: "RadioGroupHero", value: "hero", label: "Hero", component: RadioGroupHeroModule.default, snippet: "export default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function RadioGroupHero() {\n  return (\n    <RadioGroup defaultValue=\"daily\" className=\"w-64\">\n      {OPTIONS.map(({ value, label }) => (\n        <label\n          key={value}\n          className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\"\n        >\n          <RadioGroupItem value={value} />\n          {label}\n        </label>\n      ))}\n    </RadioGroup>\n  );\n}\n",
+  },
+  "radio-group-theme": {
+    slug: "radio-group-theme",
+    component: "radio-group",
+    defaultExport: { name: "RadioGroupNeutral", value: "neutral", label: "Neutral", component: RadioGroupThemeModule.RadioGroupNeutral, snippet: "export function RadioGroupNeutral() {\n  return <Options />;\n}" },
+    exports: [
+    { name: "RadioGroupNeutral", value: "neutral", label: "Neutral", component: RadioGroupThemeModule.RadioGroupNeutral, snippet: "export function RadioGroupNeutral() {\n  return <Options />;\n}" },
+    { name: "RadioGroupAccent", value: "accent", label: "Accent", component: RadioGroupThemeModule.RadioGroupAccent, snippet: "export function RadioGroupAccent() {\n  return <Options theme=\"accent\" />;\n}" },
+    ],
+    source: "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nfunction Options({ theme }: { theme?: string }) {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\" data-theme={theme}>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport function RadioGroupNeutral() {\n  return <Options />;\n}\n\nexport function RadioGroupAccent() {\n  return <Options theme=\"accent\" />;\n}\n\nexport default RadioGroupNeutral;\n",
+  },
+  "radio-group-variant": {
+    slug: "radio-group-variant",
+    component: "radio-group",
+    defaultExport: { name: "RadioGroupSolid", value: "solid", label: "Solid", component: RadioGroupVariantModule.RadioGroupSolid, snippet: "export function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\">\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}" },
+    exports: [
+    { name: "RadioGroupSolid", value: "solid", label: "Solid", component: RadioGroupVariantModule.RadioGroupSolid, snippet: "export function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\">\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}" },
+    { name: "RadioGroupSurface", value: "surface", label: "Surface", component: RadioGroupVariantModule.RadioGroupSurface, snippet: "export function RadioGroupSurface() {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\">\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" variant=\"surface\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" variant=\"surface\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nexport function RadioGroupSolid() {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\">\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport function RadioGroupSurface() {\n  return (\n    <RadioGroup defaultValue=\"a\" className=\"w-48\">\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"a\" variant=\"surface\" />\n        Option A\n      </label>\n      <label className=\"flex cursor-pointer items-center gap-2 text-sm text-neutral-12\">\n        <RadioGroupItem value=\"b\" variant=\"surface\" />\n        Option B\n      </label>\n    </RadioGroup>\n  );\n}\n\nexport default RadioGroupSolid;\n",
+  },
+  "separator-hero": {
+    slug: "separator-hero",
+    component: "separator",
+    defaultExport: { name: "SeparatorHero", value: "hero", label: "Hero", component: SeparatorHeroModule.default, snippet: "export default function SeparatorHero() {\n  return (\n    <div className=\"space-y-1\">\n      <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n      <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center gap-4 text-sm\">\n        <span>Components</span>\n        <Separator orientation=\"vertical\" />\n        <span>Primitives</span>\n        <Separator orientation=\"vertical\" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "SeparatorHero", value: "hero", label: "Hero", component: SeparatorHeroModule.default, snippet: "export default function SeparatorHero() {\n  return (\n    <div className=\"space-y-1\">\n      <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n      <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center gap-4 text-sm\">\n        <span>Components</span>\n        <Separator orientation=\"vertical\" />\n        <span>Primitives</span>\n        <Separator orientation=\"vertical\" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Separator } from '@/registry/ui/separator';\n\nexport default function SeparatorHero() {\n  return (\n    <div className=\"space-y-1\">\n      <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n      <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center gap-4 text-sm\">\n        <span>Components</span>\n        <Separator orientation=\"vertical\" />\n        <span>Primitives</span>\n        <Separator orientation=\"vertical\" />\n        <span>Tokens</span>\n      </div>\n    </div>\n  );\n}\n",
+  },
+  "separator-horizontal": {
+    slug: "separator-horizontal",
+    component: "separator",
+    defaultExport: { name: "SeparatorHorizontal", value: "horizontal", label: "Horizontal", component: SeparatorHorizontalModule.default, snippet: "export default function SeparatorHorizontal() {\n  return (\n    <div className=\"space-y-4\">\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n        <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Features</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "SeparatorHorizontal", value: "horizontal", label: "Horizontal", component: SeparatorHorizontalModule.default, snippet: "export default function SeparatorHorizontal() {\n  return (\n    <div className=\"space-y-4\">\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n        <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Features</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Separator } from '@/registry/ui/separator';\n\nexport default function SeparatorHorizontal() {\n  return (\n    <div className=\"space-y-4\">\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Ora UI</h4>\n        <p className=\"text-sm text-muted-foreground\">An open-source component library.</p>\n      </div>\n      <Separator />\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm font-medium leading-none\">Features</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          Styled primitives and composable patterns for building accessible products.\n        </p>\n      </div>\n    </div>\n  );\n}\n",
+  },
+  "separator-vertical": {
+    slug: "separator-vertical",
+    component: "separator",
+    defaultExport: { name: "SeparatorVertical", value: "vertical", label: "Vertical", component: SeparatorVerticalModule.default, snippet: "export default function SeparatorVertical() {\n  return (\n    <div className=\"flex h-5 items-center gap-4 text-sm\">\n      <span>Blog</span>\n      <Separator orientation=\"vertical\" />\n      <span>Docs</span>\n      <Separator orientation=\"vertical\" />\n      <span>Source</span>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "SeparatorVertical", value: "vertical", label: "Vertical", component: SeparatorVerticalModule.default, snippet: "export default function SeparatorVertical() {\n  return (\n    <div className=\"flex h-5 items-center gap-4 text-sm\">\n      <span>Blog</span>\n      <Separator orientation=\"vertical\" />\n      <span>Docs</span>\n      <Separator orientation=\"vertical\" />\n      <span>Source</span>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Separator } from '@/registry/ui/separator';\n\nexport default function SeparatorVertical() {\n  return (\n    <div className=\"flex h-5 items-center gap-4 text-sm\">\n      <span>Blog</span>\n      <Separator orientation=\"vertical\" />\n      <span>Docs</span>\n      <Separator orientation=\"vertical\" />\n      <span>Source</span>\n    </div>\n  );\n}\n",
+  },
+  "switch-hero": {
+    slug: "switch-hero",
+    component: "switch",
+    defaultExport: { name: "SwitchHero", value: "hero", label: "Hero", component: SwitchHeroModule.default, snippet: "export default function SwitchHero() {\n  return (\n    <div className=\"w-72 space-y-4\">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className=\"flex items-center justify-between\">\n          <span className=\"text-sm text-foreground\">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}" },
+    exports: [
+    { name: "SwitchHero", value: "hero", label: "Hero", component: SwitchHeroModule.default, snippet: "export default function SwitchHero() {\n  return (\n    <div className=\"w-72 space-y-4\">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className=\"flex items-center justify-between\">\n          <span className=\"text-sm text-foreground\">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { Switch } from '@/registry/ui/switch';\n\nconst SETTINGS = [\n  { id: 'email', label: 'Email notifications', defaultChecked: true },\n  { id: 'push', label: 'Push notifications', defaultChecked: true },\n  { id: 'marketing', label: 'Marketing emails', defaultChecked: false },\n];\n\nexport default function SwitchHero() {\n  return (\n    <div className=\"w-72 space-y-4\">\n      {SETTINGS.map(({ id, label, defaultChecked }) => (\n        <div key={id} className=\"flex items-center justify-between\">\n          <span className=\"text-sm text-foreground\">{label}</span>\n          <Switch defaultChecked={defaultChecked} />\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+  },
+  "switch-theme": {
+    slug: "switch-theme",
+    component: "switch",
+    defaultExport: { name: "SwitchNeutral", value: "neutral", label: "Neutral", component: SwitchThemeModule.SwitchNeutral, snippet: "export function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}" },
+    exports: [
+    { name: "SwitchNeutral", value: "neutral", label: "Neutral", component: SwitchThemeModule.SwitchNeutral, snippet: "export function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}" },
+    { name: "SwitchAccent", value: "accent", label: "Accent", component: SwitchThemeModule.SwitchAccent, snippet: "export function SwitchAccent() {\n  return <Switch data-theme=\"accent\" defaultChecked />;\n}" },
+    ],
+    source: "import { Switch } from '@/registry/ui/switch';\n\nexport function SwitchNeutral() {\n  return <Switch defaultChecked />;\n}\n\nexport function SwitchAccent() {\n  return <Switch data-theme=\"accent\" defaultChecked />;\n}\n\nexport default SwitchNeutral;\n",
+  },
+  "switch-with-label": {
+    slug: "switch-with-label",
+    component: "switch",
+    defaultExport: { name: "SwitchWithLabel", value: "with-label", label: "With Label", component: SwitchWithLabelModule.default, snippet: "export default function SwitchWithLabel() {\n  return (\n    <Field name=\"autosave\" className=\"flex items-center justify-between gap-4 w-64\">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "SwitchWithLabel", value: "with-label", label: "With Label", component: SwitchWithLabelModule.default, snippet: "export default function SwitchWithLabel() {\n  return (\n    <Field name=\"autosave\" className=\"flex items-center justify-between gap-4 w-64\">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldLabel } from '@/registry/ui/form';\n\nimport { Switch } from '@/registry/ui/switch';\n\nexport default function SwitchWithLabel() {\n  return (\n    <Field name=\"autosave\" className=\"flex items-center justify-between gap-4 w-64\">\n      <FieldLabel>Auto-save</FieldLabel>\n      <Switch defaultChecked />\n    </Field>\n  );\n}\n",
+  },
+  "tabs-hero": {
+    slug: "tabs-hero",
+    component: "tabs",
+    defaultExport: { name: "TabsHero", value: "hero", label: "Hero", component: TabsHeroModule.default, snippet: "export default function TabsHero() {\n  return (\n    <div className=\"w-72\">\n      <Tabs defaultValue=\"account\">\n        <TabsList>\n          <TabsTab value=\"account\">Account</TabsTab>\n          <TabsTab value=\"security\">Security</TabsTab>\n          <TabsTab value=\"billing\">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value=\"account\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"security\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"billing\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "TabsHero", value: "hero", label: "Hero", component: TabsHeroModule.default, snippet: "export default function TabsHero() {\n  return (\n    <div className=\"w-72\">\n      <Tabs defaultValue=\"account\">\n        <TabsList>\n          <TabsTab value=\"account\">Account</TabsTab>\n          <TabsTab value=\"security\">Security</TabsTab>\n          <TabsTab value=\"billing\">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value=\"account\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"security\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"billing\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}" },
+    ],
+    source: "import { Tabs, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';\n\nexport default function TabsHero() {\n  return (\n    <div className=\"w-72\">\n      <Tabs defaultValue=\"account\">\n        <TabsList>\n          <TabsTab value=\"account\">Account</TabsTab>\n          <TabsTab value=\"security\">Security</TabsTab>\n          <TabsTab value=\"billing\">Billing</TabsTab>\n        </TabsList>\n        <TabsPanel value=\"account\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Name</span>\n              <span>Alex Morgan</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Email</span>\n              <span>alex@example.com</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Role</span>\n              <span>Admin</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"security\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Password</span>\n              <span>Updated 3 months ago</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Two-factor auth</span>\n              <span>Enabled</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Active sessions</span>\n              <span>2</span>\n            </div>\n          </div>\n        </TabsPanel>\n        <TabsPanel value=\"billing\">\n          <div className=\"mt-4 space-y-2\">\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Plan</span>\n              <span>Pro</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Next billing</span>\n              <span>Jun 1, 2026</span>\n            </div>\n            <div className=\"flex justify-between text-sm\">\n              <span className=\"text-neutral-11\">Amount</span>\n              <span>$29/mo</span>\n            </div>\n          </div>\n        </TabsPanel>\n      </Tabs>\n    </div>\n  );\n}\n",
+  },
+  "tabs-orientation": {
+    slug: "tabs-orientation",
+    component: "tabs",
+    defaultExport: { name: "TabsOrientation", value: "orientation", label: "Orientation", component: TabsOrientationModule.default, snippet: "export default function TabsOrientation() {\n  return (\n    <Tabs defaultValue=\"overview\" orientation=\"vertical\">\n      <TabsList>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    exports: [
+    { name: "TabsOrientation", value: "orientation", label: "Orientation", component: TabsOrientationModule.default, snippet: "export default function TabsOrientation() {\n  return (\n    <Tabs defaultValue=\"overview\" orientation=\"vertical\">\n      <TabsList>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    ],
+    source: "import { Tabs, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';\n\nexport default function TabsOrientation() {\n  return (\n    <Tabs defaultValue=\"overview\" orientation=\"vertical\">\n      <TabsList>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n",
+  },
+  "tabs-transition": {
+    slug: "tabs-transition",
+    component: "tabs",
+    defaultExport: { name: "TabsTransition", value: "transition", label: "Transition", component: TabsTransitionModule.default, snippet: "export default function TabsTransition() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList transition>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    exports: [
+    { name: "TabsTransition", value: "transition", label: "Transition", component: TabsTransitionModule.default, snippet: "export default function TabsTransition() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList transition>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    ],
+    source: "import { Tabs, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';\n\nexport default function TabsTransition() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList transition>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n",
+  },
+  "tabs-variants": {
+    slug: "tabs-variants",
+    component: "tabs",
+    defaultExport: { name: "TabsSoft", value: "soft", label: "Soft", component: TabsVariantsModule.TabsSoft, snippet: "export function TabsSoft() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"soft\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    exports: [
+    { name: "TabsSoft", value: "soft", label: "Soft", component: TabsVariantsModule.TabsSoft, snippet: "export function TabsSoft() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"soft\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    { name: "TabsSolid", value: "solid", label: "Solid", component: TabsVariantsModule.TabsSolid, snippet: "export function TabsSolid() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"solid\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    ],
+    source: "import { Tabs, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';\n\nexport function TabsSoft() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"soft\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n\nexport function TabsSolid() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList variant=\"solid\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"analytics\">Analytics</TabsTab>\n        <TabsTab value=\"reports\">Reports</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n\nexport default TabsSoft;\n",
+  },
+  "tabs-with-surface": {
+    slug: "tabs-with-surface",
+    component: "tabs",
+    defaultExport: { name: "TabsWithSurface", value: "with-surface", label: "With Surface", component: TabsWithSurfaceModule.default, snippet: "export default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value=\"overview\">Overview</TabsTab>\n          <TabsTab value=\"analytics\">Analytics</TabsTab>\n          <TabsTab value=\"reports\">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    exports: [
+    { name: "TabsWithSurface", value: "with-surface", label: "With Surface", component: TabsWithSurfaceModule.default, snippet: "export default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value=\"overview\">Overview</TabsTab>\n          <TabsTab value=\"analytics\">Analytics</TabsTab>\n          <TabsTab value=\"reports\">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}" },
+    ],
+    source: "import { Tabs, TabsSurface, TabsList, TabsTab, TabsPanel } from '@/registry/ui/tabs';\n\nexport default function TabsWithSurface() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsSurface>\n        <TabsList>\n          <TabsTab value=\"overview\">Overview</TabsTab>\n          <TabsTab value=\"analytics\">Analytics</TabsTab>\n          <TabsTab value=\"reports\">Reports</TabsTab>\n        </TabsList>\n      </TabsSurface>\n      <TabsPanel value=\"overview\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Overview content</p>\n      </TabsPanel>\n      <TabsPanel value=\"analytics\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Analytics content</p>\n      </TabsPanel>\n      <TabsPanel value=\"reports\">\n        <p className=\"mt-4 text-sm text-neutral-11\">Reports content</p>\n      </TabsPanel>\n    </Tabs>\n  );\n}\n",
+  },
+  "textarea-hero": {
+    slug: "textarea-hero",
+    component: "textarea",
+    defaultExport: { name: "TextareaHero", value: "hero", label: "Hero", component: TextareaHeroModule.default, snippet: "export default function TextareaHero() {\n  return (\n    <Field name=\"bio\" className=\"w-64\">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder=\"Tell us about yourself.\" />\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "TextareaHero", value: "hero", label: "Hero", component: TextareaHeroModule.default, snippet: "export default function TextareaHero() {\n  return (\n    <Field name=\"bio\" className=\"w-64\">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder=\"Tell us about yourself.\" />\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldLabel } from '@/registry/ui/form';\nimport { Textarea } from '@/registry/ui/textarea';\n\nexport default function TextareaHero() {\n  return (\n    <Field name=\"bio\" className=\"w-64\">\n      <FieldLabel>Bio</FieldLabel>\n      <Textarea placeholder=\"Tell us about yourself.\" />\n    </Field>\n  );\n}\n",
+  },
+  "textarea-manual-resize": {
+    slug: "textarea-manual-resize",
+    component: "textarea",
+    defaultExport: { name: "TextareaManualResize", value: "manual-resize", label: "Manual Resize", component: TextareaManualResizeModule.default, snippet: "export default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder=\"Drag to resize...\" />;\n}" },
+    exports: [
+    { name: "TextareaManualResize", value: "manual-resize", label: "Manual Resize", component: TextareaManualResizeModule.default, snippet: "export default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder=\"Drag to resize...\" />;\n}" },
+    ],
+    source: "import { Textarea } from '@/registry/ui/textarea';\n\nexport default function TextareaManualResize() {\n  return <Textarea autoResize={false} placeholder=\"Drag to resize...\" />;\n}\n",
+  },
+  "textarea-variant": {
+    slug: "textarea-variant",
+    component: "textarea",
+    defaultExport: { name: "TextareaSurface", value: "surface", label: "Surface", component: TextareaVariantModule.TextareaSurface, snippet: "export function TextareaSurface() {\n  return <Textarea placeholder=\"Write something...\" />;\n}" },
+    exports: [
+    { name: "TextareaSurface", value: "surface", label: "Surface", component: TextareaVariantModule.TextareaSurface, snippet: "export function TextareaSurface() {\n  return <Textarea placeholder=\"Write something...\" />;\n}" },
+    { name: "TextareaOutline", value: "outline", label: "Outline", component: TextareaVariantModule.TextareaOutline, snippet: "export function TextareaOutline() {\n  return <Textarea variant=\"outline\" placeholder=\"Write something...\" />;\n}" },
+    { name: "TextareaSoft", value: "soft", label: "Soft", component: TextareaVariantModule.TextareaSoft, snippet: "export function TextareaSoft() {\n  return <Textarea variant=\"soft\" placeholder=\"Write something...\" />;\n}" },
+    ],
+    source: "import { Textarea } from '@/registry/ui/textarea';\n\nexport function TextareaSurface() {\n  return <Textarea placeholder=\"Write something...\" />;\n}\n\nexport function TextareaOutline() {\n  return <Textarea variant=\"outline\" placeholder=\"Write something...\" />;\n}\n\nexport function TextareaSoft() {\n  return <Textarea variant=\"soft\" placeholder=\"Write something...\" />;\n}\n\nexport default TextareaSurface;\n",
+  },
+  "textarea-with-button": {
+    slug: "textarea-with-button",
+    component: "textarea",
+    defaultExport: { name: "TextareaWithButton", value: "with-button", label: "With Button", component: TextareaWithButtonModule.default, snippet: "export default function TextareaWithButton() {\n  return (\n    <Field name=\"comment\" className=\"flex w-64 flex-col gap-2\">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder=\"Leave a comment...\" />\n      <Button className=\"self-end\">Submit</Button>\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "TextareaWithButton", value: "with-button", label: "With Button", component: TextareaWithButtonModule.default, snippet: "export default function TextareaWithButton() {\n  return (\n    <Field name=\"comment\" className=\"flex w-64 flex-col gap-2\">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder=\"Leave a comment...\" />\n      <Button className=\"self-end\">Submit</Button>\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Button } from '@/registry/ui/button';\nimport { Field, FieldLabel } from '@/registry/ui/form';\nimport { Textarea } from '@/registry/ui/textarea';\n\nexport default function TextareaWithButton() {\n  return (\n    <Field name=\"comment\" className=\"flex w-64 flex-col gap-2\">\n      <FieldLabel>Comment</FieldLabel>\n      <Textarea placeholder=\"Leave a comment...\" />\n      <Button className=\"self-end\">Submit</Button>\n    </Field>\n  );\n}\n",
+  },
+  "textarea-with-label": {
+    slug: "textarea-with-label",
+    component: "textarea",
+    defaultExport: { name: "TextareaWithLabel", value: "with-label", label: "With Label", component: TextareaWithLabelModule.default, snippet: "export default function TextareaWithLabel() {\n  return (\n    <Field name=\"message\" className=\"w-64\">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder=\"Write your message...\" />\n    </Field>\n  );\n}" },
+    exports: [
+    { name: "TextareaWithLabel", value: "with-label", label: "With Label", component: TextareaWithLabelModule.default, snippet: "export default function TextareaWithLabel() {\n  return (\n    <Field name=\"message\" className=\"w-64\">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder=\"Write your message...\" />\n    </Field>\n  );\n}" },
+    ],
+    source: "import { Field, FieldLabel } from '@/registry/ui/form';\nimport { Textarea } from '@/registry/ui/textarea';\n\nexport default function TextareaWithLabel() {\n  return (\n    <Field name=\"message\" className=\"w-64\">\n      <FieldLabel>Message</FieldLabel>\n      <Textarea placeholder=\"Write your message...\" />\n    </Field>\n  );\n}\n",
+  },
+  "toggle-hero": {
+    slug: "toggle-hero",
+    component: "toggle",
+    defaultExport: { name: "ToggleHero", value: "hero", label: "Hero", component: ToggleHeroModule.default, snippet: "export default function ToggleHero() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    exports: [
+    { name: "ToggleHero", value: "hero", label: "Hero", component: ToggleHeroModule.default, snippet: "export default function ToggleHero() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { BoldIcon } from '@heroicons/react/16/solid';\n\nimport { Toggle } from '@/registry/ui/toggle';\n\nexport default function ToggleHero() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n",
+  },
+  "toggle-variant": {
+    slug: "toggle-variant",
+    component: "toggle",
+    defaultExport: { name: "ToggleSoft", value: "soft", label: "Soft", component: ToggleVariantModule.ToggleSoft, snippet: "export function ToggleSoft() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    exports: [
+    { name: "ToggleSoft", value: "soft", label: "Soft", component: ToggleVariantModule.ToggleSoft, snippet: "export function ToggleSoft() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    { name: "ToggleOutline", value: "outline", label: "Outline", component: ToggleVariantModule.ToggleOutline, snippet: "export function ToggleOutline() {\n  return (\n    <Toggle variant=\"outline\" aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    { name: "ToggleSolid", value: "solid", label: "Solid", component: ToggleVariantModule.ToggleSolid, snippet: "export function ToggleSolid() {\n  return (\n    <Toggle variant=\"solid\" aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}" },
+    ],
+    source: "'use client';\n\nimport { BoldIcon } from '@heroicons/react/16/solid';\n\nimport { Toggle } from '@/registry/ui/toggle';\n\nexport function ToggleSoft() {\n  return (\n    <Toggle aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport function ToggleOutline() {\n  return (\n    <Toggle variant=\"outline\" aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport function ToggleSolid() {\n  return (\n    <Toggle variant=\"solid\" aria-label=\"Toggle bold\">\n      <BoldIcon />\n    </Toggle>\n  );\n}\n\nexport default ToggleSoft;\n",
+  },
+  "toggle-group-connected": {
+    slug: "toggle-group-connected",
+    component: "toggle-group",
+    defaultExport: { name: "ToggleGroupConnected", value: "connected", label: "Connected", component: ToggleGroupConnectedModule.default, snippet: "export default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"justify\" aria-label=\"Align justify\">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    exports: [
+    { name: "ToggleGroupConnected", value: "connected", label: "Connected", component: ToggleGroupConnectedModule.default, snippet: "export default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"justify\" aria-label=\"Align justify\">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    ],
+    source: "import {\n  TextAlignCenterIcon,\n  TextAlignJustifyIcon,\n  TextAlignLeftIcon,\n  TextAlignRightIcon,\n} from '@radix-ui/react-icons';\n\nimport { ToggleGroup, ToggleGroupItem } from '@/registry/ui/toggle-group';\n\nexport default function ToggleGroupConnected() {\n  return (\n    <ToggleGroup itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"justify\" aria-label=\"Align justify\">\n        <TextAlignJustifyIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n",
+  },
+  "toggle-group-hero": {
+    slug: "toggle-group-hero",
+    component: "toggle-group",
+    defaultExport: { name: "ToggleGroupHero", value: "hero", label: "Hero", component: ToggleGroupHeroModule.default, snippet: "export default function ToggleGroupHero() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <ToggleGroup>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant=\"outline\" attached>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}" },
+    exports: [
+    { name: "ToggleGroupHero", value: "hero", label: "Hero", component: ToggleGroupHeroModule.default, snippet: "export default function ToggleGroupHero() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <ToggleGroup>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant=\"outline\" attached>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}" },
+    ],
+    source: "import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@radix-ui/react-icons';\n\nimport { ToggleGroup, ToggleGroupItem } from '@/registry/ui/toggle-group';\n\nexport default function ToggleGroupHero() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <ToggleGroup>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n      <ToggleGroup itemVariant=\"outline\" attached>\n        <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n          <TextAlignLeftIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n          <TextAlignCenterIcon />\n        </ToggleGroupItem>\n        <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n          <TextAlignRightIcon />\n        </ToggleGroupItem>\n      </ToggleGroup>\n    </div>\n  );\n}\n",
+  },
+  "toggle-group-variants": {
+    slug: "toggle-group-variants",
+    component: "toggle-group",
+    defaultExport: { name: "ToggleGroupSoft", value: "soft", label: "Soft", component: ToggleGroupVariantsModule.ToggleGroupSoft, snippet: "export function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    exports: [
+    { name: "ToggleGroupSoft", value: "soft", label: "Soft", component: ToggleGroupVariantsModule.ToggleGroupSoft, snippet: "export function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    { name: "ToggleGroupOutline", value: "outline", label: "Outline", component: ToggleGroupVariantsModule.ToggleGroupOutline, snippet: "export function ToggleGroupOutline() {\n  return (\n    <ToggleGroup itemVariant=\"outline\">\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    { name: "ToggleGroupSolid", value: "solid", label: "Solid", component: ToggleGroupVariantsModule.ToggleGroupSolid, snippet: "export function ToggleGroupSolid() {\n  return (\n    <ToggleGroup itemVariant=\"solid\">\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    ],
+    source: "import { TextAlignCenterIcon, TextAlignLeftIcon, TextAlignRightIcon } from '@radix-ui/react-icons';\n\nimport { ToggleGroup, ToggleGroupItem } from '@/registry/ui/toggle-group';\n\nexport function ToggleGroupSoft() {\n  return (\n    <ToggleGroup>\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n\nexport default ToggleGroupSoft;\n\nexport function ToggleGroupOutline() {\n  return (\n    <ToggleGroup itemVariant=\"outline\">\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n\nexport function ToggleGroupSolid() {\n  return (\n    <ToggleGroup itemVariant=\"solid\">\n      <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n        <TextAlignLeftIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n        <TextAlignCenterIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n        <TextAlignRightIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n",
+  },
+  "toggle-group-vertical": {
+    slug: "toggle-group-vertical",
+    component: "toggle-group",
+    defaultExport: { name: "ToggleGroupVertical", value: "vertical", label: "Vertical", component: ToggleGroupVerticalModule.default, snippet: "export default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation=\"vertical\" itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"underline\" aria-label=\"Underline\">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    exports: [
+    { name: "ToggleGroupVertical", value: "vertical", label: "Vertical", component: ToggleGroupVerticalModule.default, snippet: "export default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation=\"vertical\" itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"underline\" aria-label=\"Underline\">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}" },
+    ],
+    source: "import { FontBoldIcon, FontItalicIcon, UnderlineIcon } from '@radix-ui/react-icons';\n\nimport { ToggleGroup, ToggleGroupItem } from '@/registry/ui/toggle-group';\n\nexport default function ToggleGroupVertical() {\n  return (\n    <ToggleGroup orientation=\"vertical\" itemVariant=\"outline\" attached>\n      <ToggleGroupItem value=\"bold\" aria-label=\"Bold\">\n        <FontBoldIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\" aria-label=\"Italic\">\n        <FontItalicIcon />\n      </ToggleGroupItem>\n      <ToggleGroupItem value=\"underline\" aria-label=\"Underline\">\n        <UnderlineIcon />\n      </ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n",
+  },
+  "typography-blockquote": {
+    slug: "typography-blockquote",
+    component: "typography",
+    defaultExport: { name: "TypographyBlockquote", value: "blockquote", label: "Blockquote", component: TypographyBlockquoteModule.default, snippet: "export default function TypographyBlockquote() {\n  return (\n    <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}" },
+    exports: [
+    { name: "TypographyBlockquote", value: "blockquote", label: "Blockquote", component: TypographyBlockquoteModule.default, snippet: "export default function TypographyBlockquote() {\n  return (\n    <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}" },
+    ],
+    source: "export default function TypographyBlockquote() {\n  return (\n    <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n      &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n    </blockquote>\n  );\n}\n",
+  },
+  "typography-h1": {
+    slug: "typography-h1",
+    component: "typography",
+    defaultExport: { name: "TypographyH1", value: "h1", label: "H1", component: TypographyH1Module.default, snippet: "export default function TypographyH1() {\n  return (\n    <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12\">\n      Shipping the field guide\n    </h1>\n  );\n}" },
+    exports: [
+    { name: "TypographyH1", value: "h1", label: "H1", component: TypographyH1Module.default, snippet: "export default function TypographyH1() {\n  return (\n    <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12\">\n      Shipping the field guide\n    </h1>\n  );\n}" },
+    ],
+    source: "export default function TypographyH1() {\n  return (\n    <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance text-neutral-12\">\n      Shipping the field guide\n    </h1>\n  );\n}\n",
+  },
+  "typography-h2": {
+    slug: "typography-h2",
+    component: "typography",
+    defaultExport: { name: "TypographyH2", value: "h2", label: "H2", component: TypographyH2Module.default, snippet: "export default function TypographyH2() {\n  return (\n    <h2 className=\"scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0\">\n      Where we started\n    </h2>\n  );\n}" },
+    exports: [
+    { name: "TypographyH2", value: "h2", label: "H2", component: TypographyH2Module.default, snippet: "export default function TypographyH2() {\n  return (\n    <h2 className=\"scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0\">\n      Where we started\n    </h2>\n  );\n}" },
+    ],
+    source: "export default function TypographyH2() {\n  return (\n    <h2 className=\"scroll-m-20 text-3xl font-semibold tracking-tight text-neutral-12 first:mt-0\">\n      Where we started\n    </h2>\n  );\n}\n",
+  },
+  "typography-h3": {
+    slug: "typography-h3",
+    component: "typography",
+    defaultExport: { name: "TypographyH3", value: "h3", label: "H3", component: TypographyH3Module.default, snippet: "export default function TypographyH3() {\n  return (\n    <h3 className=\"scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12\">\n      What we kept\n    </h3>\n  );\n}" },
+    exports: [
+    { name: "TypographyH3", value: "h3", label: "H3", component: TypographyH3Module.default, snippet: "export default function TypographyH3() {\n  return (\n    <h3 className=\"scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12\">\n      What we kept\n    </h3>\n  );\n}" },
+    ],
+    source: "export default function TypographyH3() {\n  return (\n    <h3 className=\"scroll-m-20 text-2xl font-semibold tracking-tight text-neutral-12\">\n      What we kept\n    </h3>\n  );\n}\n",
+  },
+  "typography-h4": {
+    slug: "typography-h4",
+    component: "typography",
+    defaultExport: { name: "TypographyH4", value: "h4", label: "H4", component: TypographyH4Module.default, snippet: "export default function TypographyH4() {\n  return (\n    <h4 className=\"scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12\">\n      Page owners\n    </h4>\n  );\n}" },
+    exports: [
+    { name: "TypographyH4", value: "h4", label: "H4", component: TypographyH4Module.default, snippet: "export default function TypographyH4() {\n  return (\n    <h4 className=\"scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12\">\n      Page owners\n    </h4>\n  );\n}" },
+    ],
+    source: "export default function TypographyH4() {\n  return (\n    <h4 className=\"scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12\">\n      Page owners\n    </h4>\n  );\n}\n",
+  },
+  "typography-hero": {
+    slug: "typography-hero",
+    component: "typography",
+    defaultExport: { name: "TypographyHero", value: "hero", label: "Hero", component: TypographyHeroModule.default, snippet: "export default function TypographyHero() {\n  return (\n    <article className=\"max-w-prose text-neutral-12\">\n      <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance\">\n        Shipping the field guide\n      </h1>\n      <p className=\"mt-6 text-lg text-neutral-11\">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id=\"where-we-started\" className=\"mt-10 scroll-m-20 text-3xl font-semibold tracking-tight\">\n        Where we started\n      </h2>\n      <p className=\"leading-7 not-first:mt-6\">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{' '}\n        <a\n          href=\"#where-we-started\"\n          className=\"font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2\"\n        >\n          three wikis\n        </a>{' '}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className=\"mt-8 scroll-m-20 text-2xl font-semibold tracking-tight\">What we kept</h3>\n      <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{' '}\n          <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className=\"leading-7 not-first:mt-6\">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}" },
+    exports: [
+    { name: "TypographyHero", value: "hero", label: "Hero", component: TypographyHeroModule.default, snippet: "export default function TypographyHero() {\n  return (\n    <article className=\"max-w-prose text-neutral-12\">\n      <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance\">\n        Shipping the field guide\n      </h1>\n      <p className=\"mt-6 text-lg text-neutral-11\">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id=\"where-we-started\" className=\"mt-10 scroll-m-20 text-3xl font-semibold tracking-tight\">\n        Where we started\n      </h2>\n      <p className=\"leading-7 not-first:mt-6\">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{' '}\n        <a\n          href=\"#where-we-started\"\n          className=\"font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2\"\n        >\n          three wikis\n        </a>{' '}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className=\"mt-8 scroll-m-20 text-2xl font-semibold tracking-tight\">What we kept</h3>\n      <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{' '}\n          <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className=\"leading-7 not-first:mt-6\">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}" },
+    ],
+    source: "export default function TypographyHero() {\n  return (\n    <article className=\"max-w-prose text-neutral-12\">\n      <h1 className=\"scroll-m-20 text-4xl font-semibold tracking-tight text-balance\">\n        Shipping the field guide\n      </h1>\n      <p className=\"mt-6 text-lg text-neutral-11\">\n        How a four-person team rebuilt its onboarding docs in a single sprint.\n      </p>\n      <h2 id=\"where-we-started\" className=\"mt-10 scroll-m-20 text-3xl font-semibold tracking-tight\">\n        Where we started\n      </h2>\n      <p className=\"leading-7 not-first:mt-6\">\n        New hires spent their first week asking the same questions in chat. The answers existed, but\n        they were spread across{' '}\n        <a\n          href=\"#where-we-started\"\n          className=\"font-medium underline decoration-neutral-11 underline-offset-4 hover:decoration-2\"\n        >\n          three wikis\n        </a>{' '}\n        and a folder of slide decks nobody could find.\n      </p>\n      <blockquote className=\"mt-6 border-l-2 border-neutral-a6 pl-6 italic text-neutral-11\">\n        &ldquo;If a question gets asked twice, the answer belongs in the guide.&rdquo;\n      </blockquote>\n      <h3 className=\"mt-8 scroll-m-20 text-2xl font-semibold tracking-tight\">What we kept</h3>\n      <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n        <li>One page per task, written as steps.</li>\n        <li>\n          Commands in code blocks, such as{' '}\n          <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n            pnpm dev\n          </code>\n          .\n        </li>\n        <li>A named owner at the top of every page.</li>\n      </ul>\n      <p className=\"leading-7 not-first:mt-6\">\n        By the end of the sprint, questions in the onboarding channel had dropped by half.\n      </p>\n    </article>\n  );\n}\n",
+  },
+  "typography-inline-code": {
+    slug: "typography-inline-code",
+    component: "typography",
+    defaultExport: { name: "TypographyInlineCode", value: "inline-code", label: "Inline Code", component: TypographyInlineCodeModule.default, snippet: "export default function TypographyInlineCode() {\n  return (\n    <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n      pnpm dev\n    </code>\n  );\n}" },
+    exports: [
+    { name: "TypographyInlineCode", value: "inline-code", label: "Inline Code", component: TypographyInlineCodeModule.default, snippet: "export default function TypographyInlineCode() {\n  return (\n    <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n      pnpm dev\n    </code>\n  );\n}" },
+    ],
+    source: "export default function TypographyInlineCode() {\n  return (\n    <code className=\"rounded-xs bg-neutral-a3 px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold\">\n      pnpm dev\n    </code>\n  );\n}\n",
+  },
+  "typography-large": {
+    slug: "typography-large",
+    component: "typography",
+    defaultExport: { name: "TypographyLarge", value: "large", label: "Large", component: TypographyLargeModule.default, snippet: "export default function TypographyLarge() {\n  return <div className=\"text-lg font-semibold\">Publish this page?</div>;\n}" },
+    exports: [
+    { name: "TypographyLarge", value: "large", label: "Large", component: TypographyLargeModule.default, snippet: "export default function TypographyLarge() {\n  return <div className=\"text-lg font-semibold\">Publish this page?</div>;\n}" },
+    ],
+    source: "export default function TypographyLarge() {\n  return <div className=\"text-lg font-semibold\">Publish this page?</div>;\n}\n",
+  },
+  "typography-lead": {
+    slug: "typography-lead",
+    component: "typography",
+    defaultExport: { name: "TypographyLead", value: "lead", label: "Lead", component: TypographyLeadModule.default, snippet: "export default function TypographyLead() {\n  return (\n    <p className=\"text-lg text-neutral-11\">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}" },
+    exports: [
+    { name: "TypographyLead", value: "lead", label: "Lead", component: TypographyLeadModule.default, snippet: "export default function TypographyLead() {\n  return (\n    <p className=\"text-lg text-neutral-11\">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}" },
+    ],
+    source: "export default function TypographyLead() {\n  return (\n    <p className=\"text-lg text-neutral-11\">\n      How a four-person team rebuilt its onboarding docs in a single sprint.\n    </p>\n  );\n}\n",
+  },
+  "typography-list": {
+    slug: "typography-list",
+    component: "typography",
+    defaultExport: { name: "TypographyList", value: "list", label: "List", component: TypographyListModule.default, snippet: "export default function TypographyList() {\n  return (\n    <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}" },
+    exports: [
+    { name: "TypographyList", value: "list", label: "List", component: TypographyListModule.default, snippet: "export default function TypographyList() {\n  return (\n    <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}" },
+    ],
+    source: "export default function TypographyList() {\n  return (\n    <ul className=\"my-6 ml-6 list-disc [&>li]:mt-2\">\n      <li>One page per task, written as steps.</li>\n      <li>Commands in code blocks, ready to copy.</li>\n      <li>A named owner at the top of every page.</li>\n    </ul>\n  );\n}\n",
+  },
+  "typography-muted": {
+    slug: "typography-muted",
+    component: "typography",
+    defaultExport: { name: "TypographyMuted", value: "muted", label: "Muted", component: TypographyMutedModule.default, snippet: "export default function TypographyMuted() {\n  return <p className=\"text-sm text-neutral-11\">We&rsquo;ll send the invite to this address.</p>;\n}" },
+    exports: [
+    { name: "TypographyMuted", value: "muted", label: "Muted", component: TypographyMutedModule.default, snippet: "export default function TypographyMuted() {\n  return <p className=\"text-sm text-neutral-11\">We&rsquo;ll send the invite to this address.</p>;\n}" },
+    ],
+    source: "export default function TypographyMuted() {\n  return <p className=\"text-sm text-neutral-11\">We&rsquo;ll send the invite to this address.</p>;\n}\n",
+  },
+  "typography-p": {
+    slug: "typography-p",
+    component: "typography",
+    defaultExport: { name: "TypographyP", value: "p", label: "P", component: TypographyPModule.default, snippet: "export default function TypographyP() {\n  return (\n    <p className=\"leading-7 not-first:mt-6\">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}" },
+    exports: [
+    { name: "TypographyP", value: "p", label: "P", component: TypographyPModule.default, snippet: "export default function TypographyP() {\n  return (\n    <p className=\"leading-7 not-first:mt-6\">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}" },
+    ],
+    source: "export default function TypographyP() {\n  return (\n    <p className=\"leading-7 not-first:mt-6\">\n      New hires spent their first week asking the same questions in chat. The answers existed, but\n      they were spread across three wikis and a folder of slide decks nobody could find.\n    </p>\n  );\n}\n",
+  },
+  "typography-small": {
+    slug: "typography-small",
+    component: "typography",
+    defaultExport: { name: "TypographySmall", value: "small", label: "Small", component: TypographySmallModule.default, snippet: "export default function TypographySmall() {\n  return <small className=\"text-sm leading-none font-medium\">Work email</small>;\n}" },
+    exports: [
+    { name: "TypographySmall", value: "small", label: "Small", component: TypographySmallModule.default, snippet: "export default function TypographySmall() {\n  return <small className=\"text-sm leading-none font-medium\">Work email</small>;\n}" },
+    ],
+    source: "export default function TypographySmall() {\n  return <small className=\"text-sm leading-none font-medium\">Work email</small>;\n}\n",
   },
 };
