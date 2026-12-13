@@ -680,7 +680,7 @@ function SectionHeader({ label }: { label: string }) {
   return <h3 className="text-xs tracking-wide text-gray-11">{label}</h3>;
 }
 
-function ColorSwatch({ name }: { name: string }) {
+function ColorSwatch({ name, colour }: { name: string; colour: string }) {
   return (
     <RadioPrimitive.Root
       value={name}
@@ -692,7 +692,7 @@ function ColorSwatch({ name }: { name: string }) {
           render={
             <span
               className="size-full rounded-(--swatch-radius)"
-              style={{ backgroundColor: `var(--scale-${name}-9)` }}
+              style={{ backgroundColor: colour }}
             />
           }
         />
@@ -776,7 +776,7 @@ function ThemingPanel() {
           onValueChange={(next) => setAccent(next as string)}
           className="flex flex-wrap gap-1"
         >
-          <ColorSwatch name="blue" />
+          <ColorSwatch name="blue" colour="var(--accent-9)" />
         </RadioGroupPrimitive>
       </section>
 
@@ -787,7 +787,7 @@ function ThemingPanel() {
           onValueChange={(next) => setGray(next as string)}
           className="flex flex-wrap gap-1"
         >
-          <ColorSwatch name="gray" />
+          <ColorSwatch name="gray" colour="var(--gray-9)" />
         </RadioGroupPrimitive>
       </section>
 

@@ -19,7 +19,7 @@ describe('buildCss', () => {
     const { accent, ...rest } = roles;
     const css = buildCss({ roles: { ...rest, brand: accent }, contrastByDefault: ['gray'] });
 
-    expect(css).toContain('--brand-9: var(--scale-blue-9);');
+    expect(css).toMatch(/--brand-9: oklch\(/);
     expect(css).toContain('--color-brand-9: var(--brand-9);');
     expect(ruleBody(css, "[data-theme='brand']")).toContain('--theme-9: var(--brand-9);');
     expect(css).not.toMatch(/--accent-|data-theme='accent'/);
@@ -36,6 +36,21 @@ describe('buildCss', () => {
     const css = buildCss({ roles, contrastByDefault: [] });
 
     expect(ruleBody(css, "[data-theme='gray']")).not.toContain('--theme-9: var(--theme-12);');
+  });
+
+  it('prints every colour as oklch', () => {
+    const css = buildCss({ roles, contrastByDefault: ['gray'] });
+
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(/i);
+  });
+
+  it('declares each property once per rule', () => {
+    const css = buildCss({ roles, contrastByDefault: ['gray'] });
+
+    for (const body of css.split('}')) {
+      const props = [...body.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]);
+      expect(props).toEqual([...new Set(props)]);
+    }
   });
 
   it('rejects a config that drops a role components read by name', () => {

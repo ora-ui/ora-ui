@@ -141,7 +141,7 @@ const OLD_ROLES = new Set([
 const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
 const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
 const HUE =
-  /^(scale-)?(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
+  /^(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
 const RENAMABLE_ROLE = /^(accent|success|warning)-/;
 const COLOUR_UTILITY =
   /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;

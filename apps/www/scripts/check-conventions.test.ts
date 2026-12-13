@@ -89,12 +89,12 @@ describe('check-conventions', () => {
     ]);
   });
 
-  it('flags hue names, from Tailwind or from the scales', () => {
-    component('chip', chip('bg-blue-500 text-red-11/80 bg-(--scale-green-9)'));
+  it('flags hue names', () => {
+    component('chip', chip('bg-blue-500 text-red-11/80 bg-(--green-9)'));
     expect(keys()).toEqual([
       'chip:hue-name:bg-blue-500',
       'chip:hue-name:text-red-11',
-      'chip:hue-name:bg-(--scale-green-9)',
+      'chip:hue-name:bg-(--green-9)',
     ]);
   });
 
