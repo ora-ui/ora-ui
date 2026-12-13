@@ -50,7 +50,7 @@ test('Switch Theme captions its variants, since a switch has no text to carry th
 }) => {
   await page.goto('/components/switch');
 
-  await expect(example(page, 'Theme').locator('figcaption')).toHaveText(['Gray', 'Accent']);
+  await expect(example(page, 'Theme').locator('figcaption')).toHaveText(['Neutral', 'Accent']);
   await expect(page.getByText('High contrast')).toHaveCount(0);
 });
 
