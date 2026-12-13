@@ -8,6 +8,7 @@
     "start": "next start",
     "test:unit": "pnpm gen:lists && vitest run",
     "test:e2e": "playwright test",
+    "a11y": "tsx scripts/a11y.cli.ts",
     "test:e2e:codegen": "playwright codegen",
     "test": "pnpm test:unit && pnpm test:e2e",
     "test:watch": "vitest",
