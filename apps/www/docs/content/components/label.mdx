@@ -3,6 +3,8 @@ title: Label
 description: An accessible label for form controls.
 ---
 
+---
+
 ## Installation
 
 ```bash
@@ -16,6 +18,8 @@ import { Label } from '@/registry/ui/label';
 
 <Label htmlFor="name">Name</Label>;
 ```
+
+---
 
 ## Examples
 
@@ -32,8 +36,6 @@ export default function LabelDefault() {
 ```
 
 ### With Input
-
-Pair with [Input](/docs/components/input) using a matching `htmlFor` / `id` to create an accessible field.
 
 <div className="grid w-full max-w-sm gap-1.5">
   <Label htmlFor="email-demo">Email address</Label>
@@ -56,8 +58,6 @@ export default function LabelWithInput() {
 
 ### Disabled
 
-The label dims automatically when its associated control is disabled via the `peer-disabled` selector.
-
 <div className="grid w-full max-w-sm gap-1.5">
   <Label htmlFor="disabled-demo">Username</Label>
   <Input id="disabled-demo" placeholder="Enter username" disabled />
@@ -76,6 +76,8 @@ export default function LabelDisabled() {
   );
 }
 ```
+
+---
 
 ## Props
 

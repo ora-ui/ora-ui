@@ -1,6 +1,6 @@
 import { Center } from '@/registry/ui/center';
 
-export default function CenterRender() {
+export default function CenterDefault() {
   return (
     <Center
       render={<section aria-label="Empty state" />}

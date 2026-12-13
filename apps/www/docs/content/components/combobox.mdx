@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="combobox-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -86,61 +88,47 @@ const fruits = ['Apple', 'Banana', 'Cherry'];
 </Combobox>;
 ```
 
+---
+
 ## Examples
 
 ### Variant
-
-The `variant` prop on `ComboboxContent` styles the highlighted item.
 
 <ComponentPreview name="combobox-variants" select={['soft', 'solid']} />
 
 ### Theme
 
-Set `data-theme` to a role, such as `accent`, on `ComboboxContent` to recolor the highlighted item. The popup renders in a portal, so a `data-theme` on an ancestor of the trigger does not reach it.
-
 <ComponentPreview name="combobox-theme" select={['gray', 'accent']} />
 
 ### Multiple
-
-Set `multiple` on `Combobox` to pick several values. Render each one as a `ComboboxChip` with a `ComboboxChipRemove` button, and put the `ComboboxInput` inside `ComboboxChips`.
 
 <ComponentPreview name="combobox-multiple" />
 
 ### Clearable
 
-Add a `ComboboxClear` button. It shows only once a value is chosen.
-
 <ComponentPreview name="combobox-clearable" />
 
 ### Groups
-
-Pass grouped items to `Combobox` and render each group with `ComboboxGroup`, `ComboboxLabel` and `ComboboxCollection`. Separate groups with `ComboboxSeparator`.
 
 <ComponentPreview name="combobox-groups" />
 
 ### Empty
 
-`ComboboxEmpty` renders its children only when no item matches the typed text.
-
 <ComponentPreview name="combobox-empty" />
 
 ### Async search
-
-Load items from a server with `filter={null}` so Base UI does not filter them again, and report progress through `ComboboxStatus`.
 
 <ComponentPreview name="combobox-async-search" />
 
 ### Input in popup
 
-Render the trigger as a button and place the input at the top of the popup, as a searchable select.
-
 <ComponentPreview name="combobox-input-in-popup" />
 
 ### Invalid
 
-Inside a `Field`, the input group takes the invalid state from the field.
-
 <ComponentPreview name="combobox-invalid" />
+
+---
 
 ## API Reference
 

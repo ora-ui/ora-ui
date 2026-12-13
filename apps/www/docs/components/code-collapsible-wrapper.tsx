@@ -5,17 +5,6 @@ import * as ReactDOM from 'react-dom';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { cn } from '@/registry/lib/utils';
 
-interface CodeCollapsibleContextValue {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}
-
-const CodeCollapsibleContext = React.createContext<CodeCollapsibleContextValue | null>(null);
-
-export function useCodeCollapsible() {
-  return React.useContext(CodeCollapsibleContext);
-}
-
 interface CodeCollapsibleWrapperProps {
   lineCount: number;
   threshold?: number;
@@ -51,7 +40,7 @@ export function CodeCollapsibleWrapper({
     return (
       <>
         {commandBar}
-        <div className="overflow-hidden rounded-b-lg">{children}</div>
+        <div className="overflow-hidden rounded-b-[calc(var(--radius-panel)-1px)]">{children}</div>
       </>
     );
   }
@@ -68,7 +57,7 @@ export function CodeCollapsibleWrapper({
   }
 
   return (
-    <CodeCollapsibleContext.Provider value={{ open, onOpenChange: handleOpenChange }}>
+    <>
       <Collapsible.Root open={open} onOpenChange={handleOpenChange} className={cn(className)}>
         {commandBar}
         <div className="relative">
@@ -89,7 +78,7 @@ export function CodeCollapsibleWrapper({
         <div ref={triggerRef} className={cn('bottom-0 z-10', open && 'sticky')}>
           <Collapsible.Trigger
             className={cn(
-              'w-full h-9 cursor-pointer rounded-b-lg border-t border-gray-a6 bg-background text-sm text-gray-11 transition-colors hover:text-gray-12',
+              'w-full h-9 cursor-pointer rounded-b-[calc(var(--radius-panel)-1px)] border-t border-gray-a6 bg-background text-sm text-gray-11 transition-colors hover:text-gray-12',
               triggerClassName
             )}
           >
@@ -97,6 +86,6 @@ export function CodeCollapsibleWrapper({
           </Collapsible.Trigger>
         </div>
       </Collapsible.Root>
-    </CodeCollapsibleContext.Provider>
+    </>
   );
 }

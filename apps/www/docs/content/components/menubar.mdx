@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="menubar-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -74,49 +76,39 @@ import {
 </Menubar>;
 ```
 
+---
+
 ## Examples
 
 ### Variant
-
-The `variant` prop on `Menubar` controls how the open trigger and focused items are highlighted. It passes down to every `MenubarContent`.
 
 <ComponentPreview name="menubar-variants" select={['soft', 'solid']} />
 
 ### Theme
 
-Set `data-theme` to a role, such as `accent`, on `Menubar` to recolor the open trigger and the item highlight. Every menu's content and submenus inherit it.
-
 <ComponentPreview name="menubar-theme" select={['gray', 'accent']} />
 
 ### Shortcuts
-
-`MenubarShortcut` right-aligns a key hint inside an item.
 
 <ComponentPreview name="menubar-shortcuts" />
 
 ### Checkbox items
 
-`MenubarCheckboxItem` toggles an option on and off.
-
 <ComponentPreview name="menubar-checkbox-items" />
 
 ### Radio items
-
-`MenubarRadioGroup` and `MenubarRadioItem` pick one option from a set.
 
 <ComponentPreview name="menubar-radio-items" />
 
 ### Submenu
 
-`MenubarSub`, `MenubarSubTrigger` and `MenubarSubContent` nest a menu inside an item.
-
 <ComponentPreview name="menubar-submenu" />
 
 ### Vertical
 
-Set `orientation="vertical"` to lay the bar out as a column. Menus open to the right and arrow keys move up and down.
-
 <ComponentPreview name="menubar-vertical" />
+
+---
 
 ## API Reference
 

@@ -5,7 +5,7 @@ export function ButtonLeading() {
   return (
     <Button>
       <PlusCircleIcon />
-      Create New
+      Leading
     </Button>
   );
 }
@@ -13,7 +13,7 @@ export function ButtonLeading() {
 export function ButtonTrailing() {
   return (
     <Button>
-      Create New
+      Trailing
       <PlusCircleIcon />
     </Button>
   );

@@ -12,10 +12,10 @@ import {
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
-function PopoverOnSide({ side }: { side: Side }) {
+function PopoverOnSide({ side, children }: { side: Side; children: string }) {
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline">Notifications</Button>} />
+      <PopoverTrigger render={<Button variant="outline">{children}</Button>} />
       <PopoverContent side={side}>
         <PopoverHeader>
           <PopoverTitle>Notifications</PopoverTitle>
@@ -27,19 +27,19 @@ function PopoverOnSide({ side }: { side: Side }) {
 }
 
 export function PopoverTop() {
-  return <PopoverOnSide side="top" />;
+  return <PopoverOnSide side="top">Top</PopoverOnSide>;
 }
 
 export function PopoverRight() {
-  return <PopoverOnSide side="right" />;
+  return <PopoverOnSide side="right">Right</PopoverOnSide>;
 }
 
 export function PopoverBottom() {
-  return <PopoverOnSide side="bottom" />;
+  return <PopoverOnSide side="bottom">Bottom</PopoverOnSide>;
 }
 
 export function PopoverLeft() {
-  return <PopoverOnSide side="left" />;
+  return <PopoverOnSide side="left">Left</PopoverOnSide>;
 }
 
 export default PopoverBottom;

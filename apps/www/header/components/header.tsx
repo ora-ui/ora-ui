@@ -13,6 +13,7 @@ import { Link } from '@/registry/ui/link';
 import { Separator } from '@/registry/ui/separator';
 import { MobileNav } from './mobile-nav';
 import { ModeSwitcher } from './mode-switcher';
+import { primaryLinks } from '../lib/primary-links';
 
 function SearchIcon() {
   return (
@@ -94,7 +95,7 @@ function HeaderMobileActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
 export function Header() {
   const [searchOpen, setSearchOpen] = React.useState(false);
   const pathname = usePathname();
-  const showSearch = pathname.startsWith('/docs');
+  const showSearch = pathname.startsWith('/components');
 
   React.useEffect(() => {
     if (!showSearch) return;
@@ -115,9 +116,11 @@ export function Header() {
       </NextLink>
       <div className="hidden lg:flex items-center gap-8">
         <nav aria-label="Primary navigation" className="flex items-center gap-6 text-sm">
-          <Link render={<NextLink href="/specimens" />}>Components</Link>
-          <Link render={<NextLink href="/docs" />}>Documentation</Link>
-          <Link render={<NextLink href="/playground" />}>Playground</Link>
+          {primaryLinks.map((link) => (
+            <Link key={link.href} render={<NextLink href={link.href} />}>
+              {link.label}
+            </Link>
+          ))}
         </nav>
         <HeaderDesktopActions onSearchOpen={() => setSearchOpen(true)} showSearch={showSearch} />
       </div>

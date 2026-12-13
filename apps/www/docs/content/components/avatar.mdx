@@ -5,6 +5,8 @@ description: An image element with a fallback for representing the user.
 
 <ComponentPreview name="avatar-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -58,31 +60,27 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/registry/ui/avatar';
 </Avatar>;
 ```
 
+---
+
 ## Examples
 
 ### Default
-
-Renders an avatar with an image and a text fallback shown while the image loads or if it fails.
 
 <ComponentPreview name="avatar-default" />
 
 ### Size
 
-Three sizes are available: `sm`, `default`, and `lg`.
-
 <ComponentPreview name="avatar-size" select={['default', 'sm', 'lg']} />
 
 ### With Badge
-
-Use `AvatarBadge` to overlay a status indicator on the avatar.
 
 <ComponentPreview name="avatar-with-badge" />
 
 ### Group
 
-Use `AvatarGroup` to stack multiple avatars with a negative offset. Add `AvatarGroupCount` to display an overflow count.
-
 <ComponentPreview name="avatar-group" />
+
+---
 
 ## API Reference
 
