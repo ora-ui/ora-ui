@@ -20,12 +20,8 @@ const previews = parsePreviewsDir(path.join(__dirname, '../docs/previews')).flat
   entry.exports.map((e) => `${entry.slug}/${e.value}`)
 );
 
-/*
- * Concurrent first requests to `next dev` intermittently produce useId
- * hydration mismatches in checkbox previews. Production builds do not, so
- * this file runs its tests in order on one worker.
- */
-test.describe.configure({ mode: 'default' });
+/* An axe result does not change between runs, so a retry only repeats a failure. */
+test.describe.configure({ retries: 0 });
 
 test('every baseline entry names an existing preview', () => {
   const stale = themes.flatMap((theme) =>
