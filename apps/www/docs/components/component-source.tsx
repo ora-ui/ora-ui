@@ -12,7 +12,7 @@ export async function ComponentSource({ name }: ComponentSourceProps) {
   const src = sources[name];
 
   if (!src) {
-    return <p className="text-sm text-gray-11">Source not found: {name}</p>;
+    return <p className="text-sm text-neutral-11">Source not found: {name}</p>;
   }
 
   const lineCount = src.split('\n').length;
@@ -23,12 +23,12 @@ export async function ComponentSource({ name }: ComponentSourceProps) {
   });
 
   return (
-    <div className="overflow-hidden rounded-(--radius-panel) border border-gray-a6 bg-gray-a2">
+    <div className="overflow-hidden rounded-(--radius-panel) border border-neutral-a6 bg-neutral-a2">
       <CodeCollapsibleWrapper
         lineCount={lineCount}
         commandBar={
           <CodeBlockCommandBar className="justify-between">
-            <span className="px-1 text-sm text-gray-11">{`components/ui/${name}.tsx`}</span>
+            <span className="px-1 text-sm text-neutral-11">{`components/ui/${name}.tsx`}</span>
             <CodeBlockCopyButton code={src} />
           </CodeBlockCommandBar>
         }

@@ -49,8 +49,8 @@ export const alertDialogEntry: EntrySchema = {
     mediaTheme: {
       type: 'select',
       label: 'Theme',
-      values: ['gray', 'destructive'],
-      default: 'gray',
+      values: ['neutral', 'destructive'],
+      default: 'neutral',
       visibleWhen: (inputs) => inputs.media === true,
     },
   },
@@ -67,7 +67,7 @@ export const alertDialogEntry: EntrySchema = {
     const actionLabel = inputs.actionLabel as string;
     const cancelLabel = inputs.cancelLabel as string;
     const media = inputs.media as boolean;
-    const mediaTheme = inputs.mediaTheme as 'gray' | 'destructive';
+    const mediaTheme = inputs.mediaTheme as 'neutral' | 'destructive';
 
     return (
       <AlertDialog>

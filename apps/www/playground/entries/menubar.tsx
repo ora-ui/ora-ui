@@ -18,9 +18,9 @@ export const menubarEntry: EntrySchema = {
       default: 'soft',
     },
     theme: {
-      values: ['gray', 'accent'],
+      values: ['neutral', 'accent'],
       label: 'Theme',
-      default: 'gray',
+      default: 'neutral',
     },
     orientation: {
       values: ['horizontal', 'vertical'],

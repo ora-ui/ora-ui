@@ -43,7 +43,7 @@ function TagAutocomplete({ theme }: { theme?: string }) {
   );
 }
 
-export function AutocompleteGray() {
+export function AutocompleteNeutral() {
   return <TagAutocomplete />;
 }
 
@@ -51,4 +51,4 @@ export function AutocompleteAccent() {
   return <TagAutocomplete theme="accent" />;
 }
 
-export default AutocompleteGray;
+export default AutocompleteNeutral;

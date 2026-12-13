@@ -16,8 +16,9 @@ const radioVariants = cva(
   {
     variants: {
       variant: {
-        solid: 'border-gray-a7 bg-transparent data-checked:border-none data-checked:bg-theme-9',
-        surface: 'border-gray-a7 bg-gray-a3 data-checked:border-none data-checked:bg-gray-a5',
+        solid: 'border-neutral-a7 bg-transparent data-checked:border-none data-checked:bg-theme-9',
+        surface:
+          'border-neutral-a7 bg-neutral-a3 data-checked:border-none data-checked:bg-neutral-a5',
       },
     },
     defaultVariants: {
@@ -47,7 +48,7 @@ function RadioGroupItem({
       data-variant={variant}
       className={cn(
         radioVariants({ variant }),
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-8',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-8',
         'data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'aria-invalid:border-destructive-a7 aria-invalid:data-checked:bg-destructive-9',
         variant === 'solid' && 'data-checked:focus-visible:outline-theme-8',

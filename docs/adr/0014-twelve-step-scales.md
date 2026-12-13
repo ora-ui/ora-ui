@@ -4,7 +4,9 @@
 
 Accepted on 2026-12-10. Supersedes [ADR-0008](0008-interim-role-layer-for-tokens.md)
 and [ADR-0009](0009-token-architecture.md). Replaces the theming section of
-[ADR-0011](0011-component-styling-api.md).
+[ADR-0011](0011-component-styling-api.md). Amended by
+[ADR-0015](0015-roles-are-named-for-their-job.md): the `gray` role is now
+`neutral`, and the hue scales drop the `scale-` prefix.
 
 ## Context
 
@@ -100,8 +102,9 @@ produce red text fields. Components read only `gray` and `destructive` by
 name, and the `renamable-role` conventions rule enforces it, so renaming a
 role changes only the generated CSS.
 
-Dark mode lives at the scale layer. `.dark` swaps the hue scales, and the
-role scales follow.
+Dark mode lives at the hue layer. `.dark` swaps the hue scales, and the
+role scales follow at the root
+(see [ADR-0015](0015-roles-are-named-for-their-job.md)).
 
 ### A few values stay named tokens
 

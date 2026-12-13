@@ -48,7 +48,7 @@ export function MobileNav() {
         render={
           <button
             type="button"
-            className="flex items-center justify-center rounded-md p-2 text-gray-11 hover:text-gray-12 transition-colors"
+            className="flex items-center justify-center rounded-md p-2 text-neutral-11 hover:text-neutral-12 transition-colors"
             aria-label="Open navigation menu"
           />
         }
@@ -62,7 +62,7 @@ export function MobileNav() {
           <DrawerPopup>
             <DrawerContent className="flex flex-col max-h-[90dvh]">
               <div className="flex items-center justify-between px-4 pt-4 pb-2 shrink-0">
-                <div className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-gray-a6" />
+                <div className="absolute left-1/2 top-3 h-1 w-10 -translate-x-1/2 rounded-full bg-neutral-a6" />
                 <DrawerTitle>Navigation</DrawerTitle>
                 <DrawerClose
                   render={

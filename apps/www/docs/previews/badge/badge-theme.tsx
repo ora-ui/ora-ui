@@ -1,7 +1,7 @@
 import { Badge } from '@/registry/ui/badge';
 
-export function BadgeGray() {
-  return <Badge>Gray</Badge>;
+export function BadgeNeutral() {
+  return <Badge>Neutral</Badge>;
 }
 
 export function BadgeAccent() {
@@ -20,4 +20,4 @@ export function BadgeSuccess() {
   return <Badge data-theme="success">Success</Badge>;
 }
 
-export default BadgeGray;
+export default BadgeNeutral;

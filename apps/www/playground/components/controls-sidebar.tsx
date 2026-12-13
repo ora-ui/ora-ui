@@ -65,9 +65,9 @@ export function ControlsSidebar({
     Object.keys(schema.variants).length > 0 || Object.keys(schema.behavior ?? {}).length > 0;
 
   return (
-    <aside className="w-85 shrink-0 m-3 rounded-md border border-gray-a6/50 overflow-hidden [--sidebar-pad:--spacing(3)]">
+    <aside className="w-85 shrink-0 m-3 rounded-md border border-neutral-a6/50 overflow-hidden [--sidebar-pad:--spacing(3)]">
       <Tabs defaultValue="controls">
-        <TabsList className="w-full gap-2 border-b border-gray-a6/50 p-1">
+        <TabsList className="w-full gap-2 border-b border-neutral-a6/50 p-1">
           <TabsTab value="controls" className="gap-1.5">
             <FadersIcon />
             Controls
@@ -85,8 +85,8 @@ export function ControlsSidebar({
           {hasControls ? (
             <div className="flex flex-col gap-2 p-(--sidebar-pad)">
               <div className="flex flex-row items-center gap-2">
-                <h3 className="text-xs font-medium tracking-wide text-gray-11">Properties</h3>
-                <div className="h-px flex-1 bg-gray-a6" />
+                <h3 className="text-xs font-medium tracking-wide text-neutral-11">Properties</h3>
+                <div className="h-px flex-1 bg-neutral-a6" />
               </div>
               {Object.entries(schema.variants).map(([key, spec]) => (
                 <EnumRow
@@ -162,18 +162,18 @@ function ControlRow({
   endPad?: boolean;
   children: ReactNode;
 }) {
-  const className = `flex h-9 items-center justify-between gap-5 rounded-[min(calc(var(--radius)*1.2),14px)] bg-gray-a2 p-1 pl-2 text-sm ${endPad ? 'pr-2' : ''}`;
+  const className = `flex h-9 items-center justify-between gap-5 rounded-[min(calc(var(--radius)*1.2),14px)] bg-neutral-a2 p-1 pl-2 text-sm ${endPad ? 'pr-2' : ''}`;
   if (asLabel) {
     return (
       <Label className={className}>
-        <span className="text-gray-11">{label}</span>
+        <span className="text-neutral-11">{label}</span>
         {children}
       </Label>
     );
   }
   return (
     <div className={className}>
-      <span className="text-gray-11">{label}</span>
+      <span className="text-neutral-11">{label}</span>
       {children}
     </div>
   );
@@ -312,13 +312,13 @@ function GroupSection({
         render={
           <button
             type="button"
-            className="flex w-full items-center justify-between gap-2 p-(--sidebar-pad) text-sm text-gray-12 outline-none transition-colors hover:bg-gray-a2 data-panel-open:bg-gray-a2 focus-visible:outline-2 focus-visible:outline-gray-8 focus-visible:-outline-offset-2"
+            className="flex w-full items-center justify-between gap-2 p-(--sidebar-pad) text-sm text-neutral-12 outline-none transition-colors hover:bg-neutral-a2 data-panel-open:bg-neutral-a2 focus-visible:outline-2 focus-visible:outline-neutral-8 focus-visible:-outline-offset-2"
           >
-            <span className="text-xs font-medium tracking-wide text-gray-11">{group.label}</span>
+            <span className="text-xs font-medium tracking-wide text-neutral-11">{group.label}</span>
             {open ? (
-              <MinusIcon className="size-4 text-gray-11" />
+              <MinusIcon className="size-4 text-neutral-11" />
             ) : (
-              <PlusIcon className="size-4 text-gray-11" />
+              <PlusIcon className="size-4 text-neutral-11" />
             )}
           </button>
         }
@@ -433,7 +433,7 @@ function ListInput({
 
   return (
     <div className="flex flex-col gap-2 text-sm">
-      <span className="text-sm text-gray-11">{label}</span>
+      <span className="text-sm text-neutral-11">{label}</span>
       <div className="flex flex-col gap-1">
         {value.map((item, index) => {
           const open = openIndex === index;
@@ -444,17 +444,17 @@ function ListInput({
               key={index}
               open={open}
               onOpenChange={(next) => setOpenIndex(next ? index : null)}
-              className="rounded-dynamic border border-gray-a6 bg-background"
+              className="rounded-dynamic border border-neutral-a6 bg-background"
             >
               <div className="flex items-center">
                 <Collapsible.Trigger
                   render={
                     <button
                       type="button"
-                      className="flex flex-1 items-center gap-2 rounded-dynamic px-2 py-1.5 text-left text-sm text-gray-12 outline-none transition-colors hover:bg-gray-a2 focus-visible:outline-2 focus-visible:outline-gray-8 focus-visible:-outline-offset-2"
+                      className="flex flex-1 items-center gap-2 rounded-dynamic px-2 py-1.5 text-left text-sm text-neutral-12 outline-none transition-colors hover:bg-neutral-a2 focus-visible:outline-2 focus-visible:outline-neutral-8 focus-visible:-outline-offset-2"
                     >
                       <CaretDownIcon
-                        className="size-3 shrink-0 text-gray-11 transition-transform duration-150 group-aria-expanded:rotate-180"
+                        className="size-3 shrink-0 text-neutral-11 transition-transform duration-150 group-aria-expanded:rotate-180"
                         data-rotate={open ? 'true' : undefined}
                         style={{ transform: open ? 'rotate(0deg)' : 'rotate(-90deg)' }}
                       />
@@ -466,13 +466,13 @@ function ListInput({
                   type="button"
                   aria-label={`Remove ${itemLabel.toLowerCase()} ${index + 1}`}
                   onClick={() => removeItem(index)}
-                  className="mr-1 rounded-dynamic p-1 text-gray-11 outline-none transition-colors hover:bg-gray-a2 hover:text-gray-12 focus-visible:outline-2 focus-visible:outline-gray-8"
+                  className="mr-1 rounded-dynamic p-1 text-neutral-11 outline-none transition-colors hover:bg-neutral-a2 hover:text-neutral-12 focus-visible:outline-2 focus-visible:outline-neutral-8"
                 >
                   <TrashIcon className="size-3.5" />
                 </button>
               </div>
               <Collapsible.Panel className="overflow-hidden transition-[height] duration-150 data-ending-style:h-0 data-starting-style:h-0 h-(--collapsible-panel-height)">
-                <div className="flex flex-col gap-2 border-t border-gray-a6 p-2">
+                <div className="flex flex-col gap-2 border-t border-neutral-a6 p-2">
                   {Object.entries(itemShape).map(([fieldKey, fieldSpec]) => (
                     <ItemFieldInput
                       key={fieldKey}
@@ -517,7 +517,7 @@ function ItemFieldInput({
   }
   return (
     <Label className="flex flex-col gap-1 text-sm">
-      <span className="text-sm text-gray-11">{label}</span>
+      <span className="text-sm text-neutral-11">{label}</span>
       <Input
         type="text"
         variant="surface"
@@ -592,7 +592,7 @@ function ThemeSwatchInput({
           value={v}
           aria-label={v}
           data-theme={v}
-          className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
+          className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-neutral-a7/50 data-checked:ring-0 data-checked:outline-neutral-8 focus-visible:outline-neutral-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
         >
           <Tooltip>
             <TooltipTrigger
@@ -652,7 +652,7 @@ function SelectInput({
           render={
             <Button variant="ghost" size="sm" className="justify-between">
               <SelectValue />
-              <CaretUpDownIcon className="size-4 text-gray-11" />
+              <CaretUpDownIcon className="size-4 text-neutral-11" />
             </Button>
           }
         />
@@ -670,29 +670,29 @@ function SelectInput({
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="flex items-center justify-center p-(--sidebar-pad) py-8 text-center text-xs text-gray-11">
+    <div className="flex items-center justify-center p-(--sidebar-pad) py-8 text-center text-xs text-neutral-11">
       {message}
     </div>
   );
 }
 
 function SectionHeader({ label }: { label: string }) {
-  return <h3 className="text-xs tracking-wide text-gray-11">{label}</h3>;
+  return <h3 className="text-xs tracking-wide text-neutral-11">{label}</h3>;
 }
 
-function ColorSwatch({ name }: { name: string }) {
+function ColorSwatch({ name, colour }: { name: string; colour: string }) {
   return (
     <RadioPrimitive.Root
       value={name}
       aria-label={name}
-      className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-gray-8 focus-visible:outline-gray-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
+      className="group/swatch flex size-5 shrink-0 items-center justify-center rounded-(--swatch-radius) outline-2 outline-offset-2 outline-transparent ring-1 ring-inset ring-neutral-a7/50 data-checked:ring-0 data-checked:outline-neutral-8 focus-visible:outline-neutral-8 [--swatch-radius:min(var(--radius),max(8px,calc(var(--radius)-100px)))]"
     >
       <Tooltip>
         <TooltipTrigger
           render={
             <span
               className="size-full rounded-(--swatch-radius)"
-              style={{ backgroundColor: `var(--scale-${name}-9)` }}
+              style={{ backgroundColor: colour }}
             />
           }
         />
@@ -776,7 +776,7 @@ function ThemingPanel() {
           onValueChange={(next) => setAccent(next as string)}
           className="flex flex-wrap gap-1"
         >
-          <ColorSwatch name="blue" />
+          <ColorSwatch name="blue" colour="var(--accent-9)" />
         </RadioGroupPrimitive>
       </section>
 
@@ -787,7 +787,7 @@ function ThemingPanel() {
           onValueChange={(next) => setGray(next as string)}
           className="flex flex-wrap gap-1"
         >
-          <ColorSwatch name="gray" />
+          <ColorSwatch name="gray" colour="var(--neutral-9)" />
         </RadioGroupPrimitive>
       </section>
 
@@ -809,7 +809,7 @@ function ThemingPanel() {
               key={value}
               value={value}
               aria-label={label}
-              className="group/appearance flex h-8 cursor-default items-center justify-center gap-1 rounded-sm text-sm text-gray-11 ring-1 ring-inset ring-gray-a7/50 data-checked:ring-0 data-checked:outline-2 data-checked:outline-gray-12 data-checked:text-gray-12"
+              className="group/appearance flex h-8 cursor-default items-center justify-center gap-1 rounded-sm text-sm text-neutral-11 ring-1 ring-inset ring-neutral-a7/50 data-checked:ring-0 data-checked:outline-2 data-checked:outline-neutral-12 data-checked:text-neutral-12"
             >
               <Icon className="size-4" />
               {label}
@@ -833,13 +833,13 @@ function ThemingPanel() {
               aria-label={label}
               className="group/radius flex cursor-default flex-col items-center gap-1 outline-none"
             >
-              <span className="flex size-10 items-center justify-center rounded-sm p-2 ring-1 ring-inset ring-gray-a7/50 group-data-checked/radius:ring-0 group-data-checked/radius:outline-2 group-data-checked/radius:outline-gray-12">
+              <span className="flex size-10 items-center justify-center rounded-sm p-2 ring-1 ring-inset ring-neutral-a7/50 group-data-checked/radius:ring-0 group-data-checked/radius:outline-2 group-data-checked/radius:outline-neutral-12">
                 <span
-                  className="size-full border-l-2 border-t-2 border-gray-8 bg-gray-a3"
+                  className="size-full border-l-2 border-t-2 border-neutral-8 bg-neutral-a3"
                   style={{ borderTopLeftRadius: r }}
                 />
               </span>
-              <span className="text-[11px] capitalize text-gray-12">{label}</span>
+              <span className="text-[11px] capitalize text-neutral-12">{label}</span>
             </RadioPrimitive.Root>
           ))}
         </RadioGroupPrimitive>

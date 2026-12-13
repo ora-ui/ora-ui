@@ -11,13 +11,13 @@ export default function TabsWithSurface() {
         </TabsList>
       </TabsSurface>
       <TabsPanel value="overview">
-        <p className="mt-4 text-sm text-gray-11">Overview content</p>
+        <p className="mt-4 text-sm text-neutral-11">Overview content</p>
       </TabsPanel>
       <TabsPanel value="analytics">
-        <p className="mt-4 text-sm text-gray-11">Analytics content</p>
+        <p className="mt-4 text-sm text-neutral-11">Analytics content</p>
       </TabsPanel>
       <TabsPanel value="reports">
-        <p className="mt-4 text-sm text-gray-11">Reports content</p>
+        <p className="mt-4 text-sm text-neutral-11">Reports content</p>
       </TabsPanel>
     </Tabs>
   );

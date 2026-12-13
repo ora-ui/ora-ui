@@ -38,9 +38,9 @@ export const comboboxEntry: EntrySchema = {
       default: 'soft',
     },
     theme: {
-      values: ['gray', 'accent'],
+      values: ['neutral', 'accent'],
       label: 'Theme',
-      default: 'gray',
+      default: 'neutral',
     },
     density: {
       values: ['none', 'compact', 'comfortable'],

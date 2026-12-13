@@ -78,30 +78,42 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     h1: ({ className, ...props }: React.ComponentProps<'h1'>) => (
       <h1
-        className={cn('text-2xl font-semibold tracking-tight text-gray-12', className)}
+        className={cn('text-2xl font-semibold tracking-tight text-neutral-12', className)}
         {...props}
       />
     ),
     h2: ({ className, ...props }: React.ComponentProps<'h2'>) => (
       <h2
-        className={cn('scroll-m-20 text-xl font-semibold tracking-tight text-gray-12', className)}
+        className={cn(
+          'scroll-m-20 text-xl font-semibold tracking-tight text-neutral-12',
+          className
+        )}
         {...props}
       />
     ),
     h3: ({ className, ...props }: React.ComponentProps<'h3'>) => (
       <h3
-        className={cn('scroll-m-20 text-lg font-medium tracking-tight text-gray-12', className)}
+        className={cn('scroll-m-20 text-lg font-medium tracking-tight text-neutral-12', className)}
         {...props}
       />
     ),
     h4: ({ className, ...props }: React.ComponentProps<'h4'>) => (
-      <h4 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
+      <h4
+        className={cn('scroll-m-20 text-base font-medium text-neutral-12', className)}
+        {...props}
+      />
     ),
     h5: ({ className, ...props }: React.ComponentProps<'h5'>) => (
-      <h5 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
+      <h5
+        className={cn('scroll-m-20 text-base font-medium text-neutral-12', className)}
+        {...props}
+      />
     ),
     h6: ({ className, ...props }: React.ComponentProps<'h6'>) => (
-      <h6 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
+      <h6
+        className={cn('scroll-m-20 text-base font-medium text-neutral-12', className)}
+        {...props}
+      />
     ),
     p: ({ className, ...props }: React.ComponentProps<'p'>) => (
       <p className={cn('leading-relaxed', className)} {...props} />
@@ -111,7 +123,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ),
     a: ({ className, ...props }: React.ComponentProps<'a'>) => (
       <a
-        className={cn('font-medium underline underline-offset-4 hover:text-gray-11', className)}
+        className={cn('font-medium underline underline-offset-4 hover:text-neutral-11', className)}
         {...props}
       />
     ),
@@ -148,7 +160,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     code: ({ className, ...props }: React.ComponentProps<'code'>) => (
       <code
         className={cn(
-          'font-mono [:not(pre)>&]:rounded-xs [:not(pre)>&]:bg-gray-a3 [:not(pre)>&]:px-[0.3rem] [:not(pre)>&]:py-[0.2rem] [:not(pre)>&]:text-sm [:not(pre)>&]:font-semibold [:not(pre)>&]:wrap-break-word',
+          'font-mono [:not(pre)>&]:rounded-xs [:not(pre)>&]:bg-neutral-a3 [:not(pre)>&]:px-[0.3rem] [:not(pre)>&]:py-[0.2rem] [:not(pre)>&]:text-sm [:not(pre)>&]:font-semibold [:not(pre)>&]:wrap-break-word',
           className
         )}
         {...props}
@@ -156,20 +168,20 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ),
     blockquote: ({ className, ...props }: React.ComponentProps<'blockquote'>) => (
       <blockquote
-        className={cn('border-l-2 border-gray-a6 pl-6 italic text-gray-11', className)}
+        className={cn('border-l-2 border-neutral-a6 pl-6 italic text-neutral-11', className)}
         {...props}
       />
     ),
     hr: ({ className, ...props }: React.ComponentProps<'hr'>) => (
-      <hr className={cn('border-gray-a6', className)} {...props} />
+      <hr className={cn('border-neutral-a6', className)} {...props} />
     ),
     table: ({ className, ...props }: React.ComponentProps<'table'>) => (
-      <div className="w-full overflow-x-auto rounded-(--radius-panel) border border-gray-a6">
+      <div className="w-full overflow-x-auto rounded-(--radius-panel) border border-neutral-a6">
         <table className={cn('relative w-full overflow-hidden text-sm', className)} {...props} />
       </div>
     ),
     tr: ({ className, ...props }: React.ComponentProps<'tr'>) => (
-      <tr className={cn('m-0 border-b border-gray-a6 p-0', className)} {...props} />
+      <tr className={cn('m-0 border-b border-neutral-a6 p-0', className)} {...props} />
     ),
     th: ({ className, ...props }: React.ComponentProps<'th'>) => (
       <th

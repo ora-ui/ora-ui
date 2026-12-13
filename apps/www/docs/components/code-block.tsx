@@ -13,7 +13,7 @@ export function CodeBlockRoot({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-(--radius-panel) border border-gray-a6 bg-gray-a2',
+        'relative overflow-hidden rounded-(--radius-panel) border border-neutral-a6 bg-neutral-a2',
         className
       )}
     >

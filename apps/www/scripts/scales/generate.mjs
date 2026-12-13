@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildRamp, oklchToHex } from './ramp.mjs';
+import { SCALES as RADIX_SCALES } from './radix-scales.mjs';
+import { buildRamp, hexToOklch, hexToRgb, oklchToHex, oklchToSrgb } from './ramp.mjs';
 
 const themeDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../registry/theme');
 const out = path.join(themeDir, 'scales.css');
@@ -19,7 +20,8 @@ const HUES = {
   yellow: hex(0.867, 0.176, 90.669),
 };
 
-const FIXED_ROLES = ['gray', 'destructive'];
+const FIXED_ROLES = ['neutral', 'destructive'];
+const COLOUR_NAMES = new Set([...Object.keys(HUES), ...Object.keys(RADIX_SCALES.light)]);
 
 const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -30,29 +32,47 @@ const ramps = Object.fromEntries(
   ])
 );
 
-const rule = (selector, lines) => `${selector} {\n${lines.map((l) => `  ${l}`).join('\n')}\n}\n`;
+const round = (v, digits) => +v.toFixed(digits);
 
-const hueScale = (appearance) =>
-  Object.entries(ramps).flatMap(([name, ramp]) => [
-    ...ramp.appearance[appearance].map((s) => `--scale-${name}-${s.step}: ${s.hex};`),
-    ...ramp.appearance[appearance].map((s) => `--scale-${name}-a${s.step}: ${s.alpha};`),
-    `--scale-${name}-contrast: ${ramp.contrast[appearance]};`,
-  ]);
+export function toOklch(hexColour) {
+  const rgb = hexColour.slice(0, 7).toLowerCase();
+  const { l, c, h } = hexToOklch(rgb);
+  const alpha = hexColour.length === 9 ? parseInt(hexColour.slice(7), 16) / 255 : 1;
+  const at = (digits) => {
+    const chroma = round(c, digits);
+    return { l: round(l, digits), c: chroma, h: chroma === 0 ? 0 : round(h, digits - 2) };
+  };
+  const bytes = hexToRgb(rgb);
+  const exact = (lch) => oklchToSrgb(lch).every((v, i) => Math.abs(v * 255 - bytes[i]) < 0.25);
+  const shortest = [3, 4, 5, 6, 7].map(at).find(exact);
+  if (!shortest) throw new Error(`${hexColour} has no exact oklch form at 7 digits`);
+  return `oklch(${shortest.l} ${shortest.c} ${shortest.h}${alpha < 1 ? ` / ${round(alpha, 3)}` : ''})`;
+}
 
-const pointAt = (name, target) => [
-  ...STEPS.flatMap((n) => [
-    `--${name}-${n}: var(--${target}-${n});`,
-    `--${name}-a${n}: var(--${target}-a${n});`,
+const rule = (selector, declarations) =>
+  `${selector} {\n${[...new Map(declarations)].map(([p, v]) => `  ${p}: ${v};`).join('\n')}\n}\n`;
+
+const hueScale = (hue, appearance) => [
+  ...ramps[hue].appearance[appearance].flatMap((s) => [
+    [`--${hue}-${s.step}`, toOklch(s.hex)],
+    [`--${hue}-a${s.step}`, toOklch(s.alpha)],
   ]),
-  `--${name}-contrast: var(--${target}-contrast);`,
-  `--${name}-11-base: var(--${target}-11${target.startsWith('scale-') ? '' : '-base'});`,
+  [`--${hue}-contrast`, toOklch(ramps[hue].contrast[appearance])],
 ];
 
-const contrastSteps = (role) => [
-  `--${role}-9: var(--${role}-12);`,
-  `--${role}-10: color-mix(in oklab, var(--${role}-12), var(--${role}-11-base));`,
-  `--${role}-11: var(--${role}-12);`,
-  `--${role}-contrast: var(--${role}-1);`,
+const pointAt = (scale, target) => [
+  ...STEPS.flatMap((n) => [
+    [`--${scale}-${n}`, `var(--${target}-${n})`],
+    [`--${scale}-a${n}`, `var(--${target}-a${n})`],
+  ]),
+  [`--${scale}-contrast`, `var(--${target}-contrast)`],
+];
+
+const contrastSteps = (scale, step11) => [
+  [`--${scale}-9`, `var(--${scale}-12)`],
+  [`--${scale}-10`, `color-mix(in oklab, var(--${scale}-12), ${step11})`],
+  [`--${scale}-11`, `var(--${scale}-12)`],
+  [`--${scale}-contrast`, `var(--${scale}-1)`],
 ];
 
 function parseConfig({ roles, contrastByDefault }) {
@@ -62,6 +82,9 @@ function parseConfig({ roles, contrastByDefault }) {
     ...names
       .filter((r) => !/^[a-z][a-z0-9-]*$/.test(r) || r === 'theme')
       .map((r) => `"${r}" can't be a role name`),
+    ...names
+      .filter((r) => COLOUR_NAMES.has(r))
+      .map((r) => `"${r}" names a colour. Name a role for its job, such as neutral or accent`),
     ...Object.entries(roles)
       .filter(([, hue]) => !(hue in HUES))
       .map(([r, hue]) => `${r}: no hue named "${hue}"`),
@@ -75,45 +98,47 @@ function parseConfig({ roles, contrastByDefault }) {
 
 export function buildCss(config) {
   const { roles, contrastByDefault } = parseConfig(config);
-  const SCALES = [...Object.keys(roles), 'theme'];
+  const scales = [...Object.keys(roles), 'theme'];
+  const hues = [...new Set(Object.values(roles))];
 
-  const highContrast = SCALES.flatMap(contrastSteps);
-
-  const themeAt = (role) => [
-    ...pointAt('theme', role),
-    ...(contrastByDefault.has(role) ? contrastSteps('theme') : []),
+  const highContrast = [
+    ...Object.entries(roles).flatMap(([role, hue]) => contrastSteps(role, `var(--${hue}-11)`)),
+    ...contrastSteps('theme', 'var(--theme-11-copy)'),
   ];
-
-  const theme = [
-    '--color-background: var(--background);',
-    '--color-panel: var(--panel);',
-    ...SCALES.flatMap((role) => [
-      ...STEPS.flatMap((n) => [
-        `--color-${role}-${n}: var(--${role}-${n});`,
-        `--color-${role}-a${n}: var(--${role}-a${n});`,
-      ]),
-      `--color-${role}-contrast: var(--${role}-contrast);`,
-    ]),
+  const pointThemeAt = (role) => [
+    ...pointAt('theme', role),
+    ['--theme-11-copy', `var(--${roles[role]}-11)`],
+    ...(contrastByDefault.has(role) ? contrastSteps('theme', 'var(--theme-11-copy)') : []),
   ];
 
   return [
     '/* Generated by scripts/scales/generate.mjs. Roles come from registry/theme/scales.config.json. Run `pnpm gen:scales` after editing either. */\n',
     rule(':root', [
-      `--background: ${backgrounds.light};`,
-      '--panel: var(--background);',
-      ...hueScale('light'),
-      ...Object.entries(roles).flatMap(([role, hue]) => pointAt(role, `scale-${hue}`)),
-      ...themeAt('gray'),
+      ['--background', toOklch(backgrounds.light)],
+      ['--panel', 'var(--background)'],
+      ...hues.flatMap((hue) => hueScale(hue, 'light')),
+      ...Object.entries(roles).flatMap(([role, hue]) => pointAt(role, hue)),
+      ...pointThemeAt('neutral'),
     ]),
     rule('.dark', [
-      `--background: ${backgrounds.dark};`,
-      '--panel: var(--scale-gray-2);',
-      ...hueScale('dark'),
+      ['--background', toOklch(backgrounds.dark)],
+      ['--panel', 'var(--neutral-2)'],
+      ...hues.flatMap((hue) => hueScale(hue, 'dark')),
     ]),
-    ...Object.keys(roles).map((role) => rule(`[data-theme='${role}']`, themeAt(role))),
+    ...Object.keys(roles).map((role) => rule(`[data-theme='${role}']`, pointThemeAt(role))),
     rule("[data-contrast='high'],\n[data-contrast='high'] [data-theme]", highContrast),
     `@media (prefers-contrast: more) {\n${rule(':root,\n[data-theme]', highContrast).replace(/^/gm, '  ')}}\n`,
-    rule('@theme inline', theme),
+    rule('@theme inline', [
+      ['--color-background', 'var(--background)'],
+      ['--color-panel', 'var(--panel)'],
+      ...scales.flatMap((role) => [
+        ...STEPS.flatMap((n) => [
+          [`--color-${role}-${n}`, `var(--${role}-${n})`],
+          [`--color-${role}-a${n}`, `var(--${role}-a${n})`],
+        ]),
+        [`--color-${role}-contrast`, `var(--${role}-contrast)`],
+      ]),
+    ]),
   ].join('\n');
 }
 

@@ -12,9 +12,9 @@ export const buttonEntry: EntrySchema = {
       default: 'solid',
     },
     theme: {
-      values: ['gray', 'accent', 'destructive'],
+      values: ['neutral', 'accent', 'destructive'],
       label: 'Theme',
-      default: 'gray',
+      default: 'neutral',
     },
   },
   content: {

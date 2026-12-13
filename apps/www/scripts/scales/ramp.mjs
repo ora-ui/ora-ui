@@ -162,6 +162,7 @@ const lchToHex = (lch) => {
   return rgbToHex((inRange(rgb, 0.000075) ? rgb : gamutMapSrgb(lch)).map((v) => v * 255));
 };
 export const oklchToHex = ({ l, c, h }) => lchToHex([l, c, h]);
+export const oklchToSrgb = ({ l, c, h }) => labToRgb(lchToLab([l, c, h]));
 export const oklchInGamut = ({ l, c, h }) => inRange(labToRgb(lchToLab([l, c, h])), 1e-5);
 
 export function formatOklch({ l, c, h }) {

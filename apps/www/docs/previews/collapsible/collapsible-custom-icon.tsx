@@ -10,12 +10,12 @@ export default function CollapsibleCustomIcon() {
         <PlusIcon
           data-slot="collapsible-trigger-icon"
           data-when="collapsed"
-          className="size-4 shrink-0 text-gray-11"
+          className="size-4 shrink-0 text-neutral-11"
         />
         <MinusIcon
           data-slot="collapsible-trigger-icon"
           data-when="expanded"
-          className="size-4 shrink-0 text-gray-11"
+          className="size-4 shrink-0 text-neutral-11"
         />
       </CollapsibleTrigger>
       <CollapsibleContent>

@@ -179,27 +179,30 @@ to allow incremental adoption without requiring consumers to adopt Ora's token s
 ### Scale
 
 Twelve steps of one hue, in light and dark, plus alpha steps and a
-`contrast` text colour (e.g. `--scale-blue-9`). Each step has a job:
-backgrounds, interactive fills, borders, solids, then text. Pure values,
-no intent. Components never read a Scale directly. They read a [[Role]]
-or the [[Theme]].
+`contrast` text colour. Each step has a job: backgrounds, interactive
+fills, borders, solids, then text. Named after its hue (e.g.
+`--blue-9`). Pure values, no intent. Components never read a Scale
+directly. They read a [[Role]] or the [[Theme]].
 
-See `docs/adr/0014-twelve-step-scales.md`.
+See `docs/adr/0014-twelve-step-scales.md` and
+`docs/adr/0015-roles-are-named-for-their-job.md`.
 
 ### Role
 
-A named Scale with a job in the interface: `gray`, `accent`, `success`,
-`warning` and `destructive` by default (e.g. `--accent-9`). A project
-picks its roles and their hues in `apps/www/registry/theme/scales.config.json`
-and can rename or add every role except `gray` and `destructive`, which
-components read by name.
+A named Scale with a job in the interface: `neutral`, `accent`,
+`success`, `warning` and `destructive` by default (e.g. `--accent-9`). A
+project picks its roles and their hues in
+`apps/www/registry/theme/scales.config.json` and can rename or add every
+role except `neutral` and `destructive`, which components read by name.
+A role is named for its job, never for a colour: the generator rejects
+`gray` or `blue` as a role name.
 
 ### Theme
 
 The Scale that components which follow the colour context read
 (`theme-*`). `data-theme="<role>"` on any ancestor points it at a
-[[Role]]. At the root it points at `gray`, with gray's solid at step 12
-for contrast.
+[[Role]]. At the root it points at `neutral`, with neutral's solid at
+step 12 for contrast.
 
 `apps/www/registry/theme/scales.css` is generated from the config by
 `pnpm gen:scales`.

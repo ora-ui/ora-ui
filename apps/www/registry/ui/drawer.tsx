@@ -74,7 +74,10 @@ function DrawerContent({ className, ...props }: DrawerPrimitive.Content.Props) {
   return (
     <DrawerPrimitive.Content
       data-slot="drawer-content"
-      className={cn('rounded-t-xl bg-panel border border-b-0 border-gray-a6 shadow-lg', className)}
+      className={cn(
+        'rounded-t-xl bg-panel border border-b-0 border-neutral-a6 shadow-lg',
+        className
+      )}
       {...props}
     />
   );
@@ -84,7 +87,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn('text-base font-semibold text-gray-12', className)}
+      className={cn('text-base font-semibold text-neutral-12', className)}
       {...props}
     />
   );
@@ -94,7 +97,7 @@ function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"
-      className={cn('text-sm text-gray-11', className)}
+      className={cn('text-sm text-neutral-11', className)}
       {...props}
     />
   );
