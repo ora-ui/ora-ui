@@ -6,6 +6,7 @@ import '@/registry/theme/globals.css';
 import './app.css';
 import { cn } from '@/registry/lib/utils';
 import { Header } from '@/header/components/header';
+import { Rail } from '@/header/components/rail';
 import { TooltipProvider } from '@/registry/ui/tooltip';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
@@ -31,11 +32,11 @@ export default function RootLayout({
         <NuqsAdapter>
           <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
             <TooltipProvider>
-              <div>
-                <div>
-                  <Header />
-                  <main>{children}</main>
-                </div>
+              <div className="mx-(--layout-gutter) flex-1 bg-background">
+                <Header />
+                <Rail className="start-(--layout-gutter)" />
+                <Rail className="end-(--layout-gutter)" />
+                <main>{children}</main>
               </div>
             </TooltipProvider>
           </ThemeProvider>
