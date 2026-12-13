@@ -23,7 +23,7 @@ export async function ComponentSource({ name }: ComponentSourceProps) {
   });
 
   return (
-    <div className="mb-5 overflow-hidden rounded-2xl border border-gray-a7 bg-gray-a2">
+    <div className="overflow-hidden rounded-(--radius-panel) border border-gray-a6 bg-gray-a2">
       <CodeCollapsibleWrapper
         lineCount={lineCount}
         commandBar={

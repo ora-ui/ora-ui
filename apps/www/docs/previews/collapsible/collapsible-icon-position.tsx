@@ -3,7 +3,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/
 export function CollapsibleEnd() {
   return (
     <Collapsible className="w-full max-w-sm">
-      <CollapsibleTrigger iconPosition="end">Show details</CollapsibleTrigger>
+      <CollapsibleTrigger iconPosition="end">End</CollapsibleTrigger>
       <CollapsibleContent>
         Your plan renews on the first of each month. You can cancel at any time.
       </CollapsibleContent>
@@ -14,7 +14,7 @@ export function CollapsibleEnd() {
 export function CollapsibleStart() {
   return (
     <Collapsible className="w-full max-w-sm">
-      <CollapsibleTrigger iconPosition="start">Show details</CollapsibleTrigger>
+      <CollapsibleTrigger iconPosition="start">Start</CollapsibleTrigger>
       <CollapsibleContent>
         Your plan renews on the first of each month. You can cancel at any time.
       </CollapsibleContent>

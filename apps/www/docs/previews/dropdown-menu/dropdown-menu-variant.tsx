@@ -10,10 +10,10 @@ import {
   DropdownMenuTrigger,
 } from '@/registry/ui/dropdown-menu';
 
-function EditMenu({ variant }: { variant: 'soft' | 'solid' }) {
+function EditMenu({ variant, children }: { variant: 'soft' | 'solid'; children: string }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline">Edit</Button>} />
+      <DropdownMenuTrigger render={<Button variant="outline">{children}</Button>} />
       <DropdownMenuContent align="start" variant={variant}>
         <DropdownMenuGroup>
           <DropdownMenuItem>Cut</DropdownMenuItem>
@@ -31,11 +31,11 @@ function EditMenu({ variant }: { variant: 'soft' | 'solid' }) {
 }
 
 export function DropdownMenuSoft() {
-  return <EditMenu variant="soft" />;
+  return <EditMenu variant="soft">Soft</EditMenu>;
 }
 
 export function DropdownMenuSolid() {
-  return <EditMenu variant="solid" />;
+  return <EditMenu variant="solid">Solid</EditMenu>;
 }
 
 export default DropdownMenuSoft;

@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="checkbox-group-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -68,37 +70,31 @@ import { CheckboxGroup } from '@/registry/ui/checkbox-group';
 </CheckboxGroup>;
 ```
 
+---
+
 ## Examples
 
 ### Default
-
-A labeled group of checkboxes with a default selection.
 
 <ComponentPreview name="checkbox-group-default" />
 
 ### Variant
 
-Two visual styles are available: `solid` fills the checkbox on check, `surface` uses a border treatment. Set `variant` on `CheckboxGroup` to apply it to all checkboxes in the group.
-
 <ComponentPreview name="checkbox-group-variant" select={['solid', 'surface']} />
 
 ### Theme
-
-Set `data-theme` to a role, such as `accent`, on the group to recolor every checkbox in it. The default is `gray`.
 
 <ComponentPreview name="checkbox-group-theme" select={['gray', 'accent']} />
 
 ### Parent checkbox
 
-Use a parent `Checkbox` with the `parent` prop alongside `allValues` to create a "select all" control that reflects indeterminate state when only some items are checked.
-
 <ComponentPreview name="checkbox-group-parent" />
 
 ### Nested parent checkbox
 
-Combine a top-level parent with nested category parents to build multi-level selection trees.
-
 <ComponentPreview name="checkbox-group-nested" />
+
+---
 
 ## API Reference
 

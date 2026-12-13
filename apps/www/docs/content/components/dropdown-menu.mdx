@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="dropdown-menu-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -76,25 +78,23 @@ import {
 </DropdownMenu>;
 ```
 
+---
+
 ## Examples
 
 ### Default
-
-A dropdown menu with groups, labels, separators, a submenu, and keyboard shortcuts.
 
 <ComponentPreview name="dropdown-menu-basic" />
 
 ### Variant
 
-The `variant` prop on `DropdownMenuContent` controls how focused items are highlighted.
-
 <ComponentPreview name="dropdown-menu-variant" select={['soft', 'solid']} />
 
 ### Theme
 
-Set `data-theme` to a role, such as `accent`, on `DropdownMenuContent` to recolor the focused item highlight. The popup renders in a portal, so a `data-theme` on an ancestor of the trigger does not reach it. Submenus inherit it.
-
 <ComponentPreview name="dropdown-menu-theme" select={['gray', 'accent']} />
+
+---
 
 ## API Reference
 

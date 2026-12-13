@@ -29,8 +29,8 @@ import * as BadgeIconOnlyModule from './badge/badge-icon-only';
 import * as BadgeThemeModule from './badge/badge-theme';
 import * as BadgeVariantsModule from './badge/badge-variants';
 import * as BadgeWithIconModule from './badge/badge-with-icon';
+import * as BoxDefaultModule from './box/box-default';
 import * as BoxHeroModule from './box/box-hero';
-import * as BoxRenderModule from './box/box-render';
 import * as ButtonHeroModule from './button/button-hero';
 import * as ButtonIconButtonModule from './button/button-icon-button';
 import * as ButtonThemeModule from './button/button-theme';
@@ -43,8 +43,8 @@ import * as ButtonGroupVerticalModule from './button-group/button-group-vertical
 import * as ButtonGroupWithIconsModule from './button-group/button-group-with-icons';
 import * as ButtonGroupWithSeparatorModule from './button-group/button-group-with-separator';
 import * as ButtonGroupWithTextModule from './button-group/button-group-with-text';
+import * as CenterDefaultModule from './center/center-default';
 import * as CenterHeroModule from './center/center-hero';
-import * as CenterRenderModule from './center/center-render';
 import * as CheckboxDefaultModule from './checkbox/checkbox-default';
 import * as CheckboxHeroModule from './checkbox/checkbox-hero';
 import * as CheckboxIndeterminateModule from './checkbox/checkbox-indeterminate';
@@ -88,12 +88,12 @@ import * as DropdownMenuBasicModule from './dropdown-menu/dropdown-menu-basic';
 import * as DropdownMenuHeroModule from './dropdown-menu/dropdown-menu-hero';
 import * as DropdownMenuThemeModule from './dropdown-menu/dropdown-menu-theme';
 import * as DropdownMenuVariantModule from './dropdown-menu/dropdown-menu-variant';
+import * as FlexDefaultModule from './flex/flex-default';
 import * as FlexHeroModule from './flex/flex-hero';
-import * as FlexRenderModule from './flex/flex-render';
 import * as FormHeroModule from './form/form-hero';
 import * as FormProductModule from './form/form-product';
+import * as GridDefaultModule from './grid/grid-default';
 import * as GridHeroModule from './grid/grid-hero';
-import * as GridRenderModule from './grid/grid-render';
 import * as InputHeroModule from './input/input-hero';
 import * as InputVariantModule from './input/input-variant';
 import * as KbdCombinationModule from './kbd/kbd-combination';
@@ -399,37 +399,46 @@ export const registry: Record<string, PreviewEntry> = {
   "badge-theme": {
     slug: "badge-theme",
     component: "badge",
-    defaultExport: { name: "BadgeGray", value: "gray", label: "Gray", component: BadgeThemeModule.BadgeGray, snippet: "export function BadgeGray() {\n  return <Badge>Badge</Badge>;\n}" },
+    defaultExport: { name: "BadgeGray", value: "gray", label: "Gray", component: BadgeThemeModule.BadgeGray, snippet: "export function BadgeGray() {\n  return <Badge>Gray</Badge>;\n}" },
     exports: [
-    { name: "BadgeGray", value: "gray", label: "Gray", component: BadgeThemeModule.BadgeGray, snippet: "export function BadgeGray() {\n  return <Badge>Badge</Badge>;\n}" },
-    { name: "BadgeAccent", value: "accent", label: "Accent", component: BadgeThemeModule.BadgeAccent, snippet: "export function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Badge</Badge>;\n}" },
-    { name: "BadgeDestructive", value: "destructive", label: "Destructive", component: BadgeThemeModule.BadgeDestructive, snippet: "export function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Badge</Badge>;\n}" },
-    { name: "BadgeWarning", value: "warning", label: "Warning", component: BadgeThemeModule.BadgeWarning, snippet: "export function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Badge</Badge>;\n}" },
-    { name: "BadgeSuccess", value: "success", label: "Success", component: BadgeThemeModule.BadgeSuccess, snippet: "export function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Badge</Badge>;\n}" },
+    { name: "BadgeGray", value: "gray", label: "Gray", component: BadgeThemeModule.BadgeGray, snippet: "export function BadgeGray() {\n  return <Badge>Gray</Badge>;\n}" },
+    { name: "BadgeAccent", value: "accent", label: "Accent", component: BadgeThemeModule.BadgeAccent, snippet: "export function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Accent</Badge>;\n}" },
+    { name: "BadgeDestructive", value: "destructive", label: "Destructive", component: BadgeThemeModule.BadgeDestructive, snippet: "export function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Destructive</Badge>;\n}" },
+    { name: "BadgeWarning", value: "warning", label: "Warning", component: BadgeThemeModule.BadgeWarning, snippet: "export function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Warning</Badge>;\n}" },
+    { name: "BadgeSuccess", value: "success", label: "Success", component: BadgeThemeModule.BadgeSuccess, snippet: "export function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Success</Badge>;\n}" },
     ],
-    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeGray() {\n  return <Badge>Badge</Badge>;\n}\n\nexport function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Badge</Badge>;\n}\n\nexport function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Badge</Badge>;\n}\n\nexport function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Badge</Badge>;\n}\n\nexport function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Badge</Badge>;\n}\n\nexport default BadgeGray;\n",
+    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeGray() {\n  return <Badge>Gray</Badge>;\n}\n\nexport function BadgeAccent() {\n  return <Badge data-theme=\"accent\">Accent</Badge>;\n}\n\nexport function BadgeDestructive() {\n  return <Badge data-theme=\"destructive\">Destructive</Badge>;\n}\n\nexport function BadgeWarning() {\n  return <Badge data-theme=\"warning\">Warning</Badge>;\n}\n\nexport function BadgeSuccess() {\n  return <Badge data-theme=\"success\">Success</Badge>;\n}\n\nexport default BadgeGray;\n",
   },
   "badge-variants": {
     slug: "badge-variants",
     component: "badge",
-    defaultExport: { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Badge</Badge>;\n}" },
+    defaultExport: { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}" },
     exports: [
-    { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Badge</Badge>;\n}" },
-    { name: "BadgeOutline", value: "outline", label: "Outline", component: BadgeVariantsModule.BadgeOutline, snippet: "export function BadgeOutline() {\n  return <Badge variant=\"outline\">Badge</Badge>;\n}" },
-    { name: "BadgeSurface", value: "surface", label: "Surface", component: BadgeVariantsModule.BadgeSurface, snippet: "export function BadgeSurface() {\n  return <Badge variant=\"surface\">Badge</Badge>;\n}" },
-    { name: "BadgeSoft", value: "soft", label: "Soft", component: BadgeVariantsModule.BadgeSoft, snippet: "export function BadgeSoft() {\n  return <Badge variant=\"soft\">Badge</Badge>;\n}" },
+    { name: "BadgeSolid", value: "solid", label: "Solid", component: BadgeVariantsModule.BadgeSolid, snippet: "export function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}" },
+    { name: "BadgeOutline", value: "outline", label: "Outline", component: BadgeVariantsModule.BadgeOutline, snippet: "export function BadgeOutline() {\n  return <Badge variant=\"outline\">Outline</Badge>;\n}" },
+    { name: "BadgeSurface", value: "surface", label: "Surface", component: BadgeVariantsModule.BadgeSurface, snippet: "export function BadgeSurface() {\n  return <Badge variant=\"surface\">Surface</Badge>;\n}" },
+    { name: "BadgeSoft", value: "soft", label: "Soft", component: BadgeVariantsModule.BadgeSoft, snippet: "export function BadgeSoft() {\n  return <Badge variant=\"soft\">Soft</Badge>;\n}" },
     ],
-    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeSolid() {\n  return <Badge variant=\"solid\">Badge</Badge>;\n}\n\nexport function BadgeOutline() {\n  return <Badge variant=\"outline\">Badge</Badge>;\n}\n\nexport function BadgeSurface() {\n  return <Badge variant=\"surface\">Badge</Badge>;\n}\n\nexport function BadgeSoft() {\n  return <Badge variant=\"soft\">Badge</Badge>;\n}\n\nexport default BadgeSolid;\n",
+    source: "import { Badge } from '@/registry/ui/badge';\n\nexport function BadgeSolid() {\n  return <Badge variant=\"solid\">Solid</Badge>;\n}\n\nexport function BadgeOutline() {\n  return <Badge variant=\"outline\">Outline</Badge>;\n}\n\nexport function BadgeSurface() {\n  return <Badge variant=\"surface\">Surface</Badge>;\n}\n\nexport function BadgeSoft() {\n  return <Badge variant=\"soft\">Soft</Badge>;\n}\n\nexport default BadgeSolid;\n",
   },
   "badge-with-icon": {
     slug: "badge-with-icon",
     component: "badge",
-    defaultExport: { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Featured\n    </Badge>\n  );\n}" },
+    defaultExport: { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}" },
     exports: [
-    { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Featured\n    </Badge>\n  );\n}" },
-    { name: "BadgeTrailing", value: "trailing", label: "Trailing", component: BadgeWithIconModule.BadgeTrailing, snippet: "export function BadgeTrailing() {\n  return (\n    <Badge>\n      Featured\n      <StarIcon />\n    </Badge>\n  );\n}" },
+    { name: "BadgeLeading", value: "leading", label: "Leading", component: BadgeWithIconModule.BadgeLeading, snippet: "export function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}" },
+    { name: "BadgeTrailing", value: "trailing", label: "Trailing", component: BadgeWithIconModule.BadgeTrailing, snippet: "export function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}" },
     ],
-    source: "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Featured\n    </Badge>\n  );\n}\n\nexport function BadgeTrailing() {\n  return (\n    <Badge>\n      Featured\n      <StarIcon />\n    </Badge>\n  );\n}\n\nexport default BadgeLeading;\n",
+    source: "import { StarIcon } from '@heroicons/react/16/solid';\nimport { Badge } from '@/registry/ui/badge';\n\nexport function BadgeLeading() {\n  return (\n    <Badge>\n      <StarIcon />\n      Leading\n    </Badge>\n  );\n}\n\nexport function BadgeTrailing() {\n  return (\n    <Badge>\n      Trailing\n      <StarIcon />\n    </Badge>\n  );\n}\n\nexport default BadgeLeading;\n",
+  },
+  "box-default": {
+    slug: "box-default",
+    component: "box",
+    defaultExport: { name: "BoxDefault", value: "default", label: "Default", component: BoxDefaultModule.default, snippet: "export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
+    exports: [
+    { name: "BoxDefault", value: "default", label: "Default", component: BoxDefaultModule.default, snippet: "export default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
+    ],
+    source: "import { Box } from '@/registry/ui/box';\n\nexport default function BoxDefault() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}\n",
   },
   "box-hero": {
     slug: "box-hero",
@@ -439,15 +448,6 @@ export const registry: Record<string, PreviewEntry> = {
     { name: "BoxHero", value: "hero", label: "Hero", component: BoxHeroModule.default, snippet: "export default function BoxHero() {\n  return (\n    <Box className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}" },
     ],
     source: "import { Box } from '@/registry/ui/box';\n\nexport default function BoxHero() {\n  return (\n    <Box className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\">\n      A Box is a div. Style it with className.\n    </Box>\n  );\n}\n",
-  },
-  "box-render": {
-    slug: "box-render",
-    component: "box",
-    defaultExport: { name: "BoxRender", value: "render", label: "Render", component: BoxRenderModule.default, snippet: "export default function BoxRender() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
-    exports: [
-    { name: "BoxRender", value: "render", label: "Render", component: BoxRenderModule.default, snippet: "export default function BoxRender() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}" },
-    ],
-    source: "import { Box } from '@/registry/ui/box';\n\nexport default function BoxRender() {\n  return (\n    <Box\n      render={<section />}\n      aria-label=\"Release notes\"\n      className=\"w-64 rounded-md border border-gray-a6 p-4 text-sm\"\n    >\n      This Box renders a section element.\n    </Box>\n  );\n}\n",
   },
   "button-hero": {
     slug: "button-hero",
@@ -470,36 +470,36 @@ export const registry: Record<string, PreviewEntry> = {
   "button-theme": {
     slug: "button-theme",
     component: "button",
-    defaultExport: { name: "ButtonGray", value: "gray", label: "Gray", component: ButtonThemeModule.ButtonGray, snippet: "export function ButtonGray() {\n  return <Button>Cancel</Button>;\n}" },
+    defaultExport: { name: "ButtonGray", value: "gray", label: "Gray", component: ButtonThemeModule.ButtonGray, snippet: "export function ButtonGray() {\n  return <Button>Gray</Button>;\n}" },
     exports: [
-    { name: "ButtonGray", value: "gray", label: "Gray", component: ButtonThemeModule.ButtonGray, snippet: "export function ButtonGray() {\n  return <Button>Cancel</Button>;\n}" },
-    { name: "ButtonAccent", value: "accent", label: "Accent", component: ButtonThemeModule.ButtonAccent, snippet: "export function ButtonAccent() {\n  return <Button data-theme=\"accent\">Cancel</Button>;\n}" },
-    { name: "ButtonDestructive", value: "destructive", label: "Destructive", component: ButtonThemeModule.ButtonDestructive, snippet: "export function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Cancel</Button>;\n}" },
+    { name: "ButtonGray", value: "gray", label: "Gray", component: ButtonThemeModule.ButtonGray, snippet: "export function ButtonGray() {\n  return <Button>Gray</Button>;\n}" },
+    { name: "ButtonAccent", value: "accent", label: "Accent", component: ButtonThemeModule.ButtonAccent, snippet: "export function ButtonAccent() {\n  return <Button data-theme=\"accent\">Accent</Button>;\n}" },
+    { name: "ButtonDestructive", value: "destructive", label: "Destructive", component: ButtonThemeModule.ButtonDestructive, snippet: "export function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Destructive</Button>;\n}" },
     ],
-    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonGray() {\n  return <Button>Cancel</Button>;\n}\n\nexport function ButtonAccent() {\n  return <Button data-theme=\"accent\">Cancel</Button>;\n}\n\nexport function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Cancel</Button>;\n}\n\nexport default ButtonGray;\n",
+    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonGray() {\n  return <Button>Gray</Button>;\n}\n\nexport function ButtonAccent() {\n  return <Button data-theme=\"accent\">Accent</Button>;\n}\n\nexport function ButtonDestructive() {\n  return <Button data-theme=\"destructive\">Destructive</Button>;\n}\n\nexport default ButtonGray;\n",
   },
   "button-variants": {
     slug: "button-variants",
     component: "button",
-    defaultExport: { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Sign up</Button>;\n}" },
+    defaultExport: { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}" },
     exports: [
-    { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Sign up</Button>;\n}" },
-    { name: "ButtonOutline", value: "outline", label: "Outline", component: ButtonVariantsModule.ButtonOutline, snippet: "export function ButtonOutline() {\n  return <Button variant=\"outline\">Sign up</Button>;\n}" },
-    { name: "ButtonSurface", value: "surface", label: "Surface", component: ButtonVariantsModule.ButtonSurface, snippet: "export function ButtonSurface() {\n  return <Button variant=\"surface\">Sign up</Button>;\n}" },
-    { name: "ButtonSoft", value: "soft", label: "Soft", component: ButtonVariantsModule.ButtonSoft, snippet: "export function ButtonSoft() {\n  return <Button variant=\"soft\">Sign up</Button>;\n}" },
-    { name: "ButtonGhost", value: "ghost", label: "Ghost", component: ButtonVariantsModule.ButtonGhost, snippet: "export function ButtonGhost() {\n  return <Button variant=\"ghost\">Sign up</Button>;\n}" },
+    { name: "ButtonSolid", value: "solid", label: "Solid", component: ButtonVariantsModule.ButtonSolid, snippet: "export function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}" },
+    { name: "ButtonOutline", value: "outline", label: "Outline", component: ButtonVariantsModule.ButtonOutline, snippet: "export function ButtonOutline() {\n  return <Button variant=\"outline\">Outline</Button>;\n}" },
+    { name: "ButtonSurface", value: "surface", label: "Surface", component: ButtonVariantsModule.ButtonSurface, snippet: "export function ButtonSurface() {\n  return <Button variant=\"surface\">Surface</Button>;\n}" },
+    { name: "ButtonSoft", value: "soft", label: "Soft", component: ButtonVariantsModule.ButtonSoft, snippet: "export function ButtonSoft() {\n  return <Button variant=\"soft\">Soft</Button>;\n}" },
+    { name: "ButtonGhost", value: "ghost", label: "Ghost", component: ButtonVariantsModule.ButtonGhost, snippet: "export function ButtonGhost() {\n  return <Button variant=\"ghost\">Ghost</Button>;\n}" },
     ],
-    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonSolid() {\n  return <Button variant=\"solid\">Sign up</Button>;\n}\n\nexport function ButtonOutline() {\n  return <Button variant=\"outline\">Sign up</Button>;\n}\n\nexport function ButtonSurface() {\n  return <Button variant=\"surface\">Sign up</Button>;\n}\n\nexport function ButtonSoft() {\n  return <Button variant=\"soft\">Sign up</Button>;\n}\n\nexport function ButtonGhost() {\n  return <Button variant=\"ghost\">Sign up</Button>;\n}\n\nexport default ButtonSolid;\n",
+    source: "import { Button } from '@/registry/ui/button';\n\nexport function ButtonSolid() {\n  return <Button variant=\"solid\">Solid</Button>;\n}\n\nexport function ButtonOutline() {\n  return <Button variant=\"outline\">Outline</Button>;\n}\n\nexport function ButtonSurface() {\n  return <Button variant=\"surface\">Surface</Button>;\n}\n\nexport function ButtonSoft() {\n  return <Button variant=\"soft\">Soft</Button>;\n}\n\nexport function ButtonGhost() {\n  return <Button variant=\"ghost\">Ghost</Button>;\n}\n\nexport default ButtonSolid;\n",
   },
   "button-with-icon": {
     slug: "button-with-icon",
     component: "button",
-    defaultExport: { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Create New\n    </Button>\n  );\n}" },
+    defaultExport: { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}" },
     exports: [
-    { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Create New\n    </Button>\n  );\n}" },
-    { name: "ButtonTrailing", value: "trailing", label: "Trailing", component: ButtonWithIconModule.ButtonTrailing, snippet: "export function ButtonTrailing() {\n  return (\n    <Button>\n      Create New\n      <PlusCircleIcon />\n    </Button>\n  );\n}" },
+    { name: "ButtonLeading", value: "leading", label: "Leading", component: ButtonWithIconModule.ButtonLeading, snippet: "export function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}" },
+    { name: "ButtonTrailing", value: "trailing", label: "Trailing", component: ButtonWithIconModule.ButtonTrailing, snippet: "export function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}" },
     ],
-    source: "import { PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { Button } from '@/registry/ui/button';\n\nexport function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Create New\n    </Button>\n  );\n}\n\nexport function ButtonTrailing() {\n  return (\n    <Button>\n      Create New\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n\nexport default ButtonLeading;\n",
+    source: "import { PlusCircleIcon } from '@heroicons/react/16/solid';\nimport { Button } from '@/registry/ui/button';\n\nexport function ButtonLeading() {\n  return (\n    <Button>\n      <PlusCircleIcon />\n      Leading\n    </Button>\n  );\n}\n\nexport function ButtonTrailing() {\n  return (\n    <Button>\n      Trailing\n      <PlusCircleIcon />\n    </Button>\n  );\n}\n\nexport default ButtonLeading;\n",
   },
   "button-group-default": {
     slug: "button-group-default",
@@ -564,6 +564,15 @@ export const registry: Record<string, PreviewEntry> = {
     ],
     source: "import { ButtonGroup, ButtonGroupText } from '@/registry/ui/button-group';\nimport { Button } from '@/registry/ui/button';\n\nexport default function ButtonGroupWithText() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText>Sort by</ButtonGroupText>\n      <Button variant=\"surface\">Name</Button>\n      <Button variant=\"surface\">Date</Button>\n      <Button variant=\"surface\">Size</Button>\n    </ButtonGroup>\n  );\n}\n",
   },
+  "center-default": {
+    slug: "center-default",
+    component: "center",
+    defaultExport: { name: "CenterDefault", value: "default", label: "Default", component: CenterDefaultModule.default, snippet: "export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
+    exports: [
+    { name: "CenterDefault", value: "default", label: "Default", component: CenterDefaultModule.default, snippet: "export default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
+    ],
+    source: "import { Center } from '@/registry/ui/center';\n\nexport default function CenterDefault() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}\n",
+  },
   "center-hero": {
     slug: "center-hero",
     component: "center",
@@ -572,15 +581,6 @@ export const registry: Record<string, PreviewEntry> = {
     { name: "CenterHero", value: "hero", label: "Hero", component: CenterHeroModule.default, snippet: "export default function CenterHero() {\n  return (\n    <Center className=\"size-40 rounded-md border border-gray-a6\">\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Centred</div>\n    </Center>\n  );\n}" },
     ],
     source: "import { Center } from '@/registry/ui/center';\n\nexport default function CenterHero() {\n  return (\n    <Center className=\"size-40 rounded-md border border-gray-a6\">\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Centred</div>\n    </Center>\n  );\n}\n",
-  },
-  "center-render": {
-    slug: "center-render",
-    component: "center",
-    defaultExport: { name: "CenterRender", value: "render", label: "Render", component: CenterRenderModule.default, snippet: "export default function CenterRender() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
-    exports: [
-    { name: "CenterRender", value: "render", label: "Render", component: CenterRenderModule.default, snippet: "export default function CenterRender() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}" },
-    ],
-    source: "import { Center } from '@/registry/ui/center';\n\nexport default function CenterRender() {\n  return (\n    <Center\n      render={<section aria-label=\"Empty state\" />}\n      className=\"size-40 rounded-md border border-gray-a6\"\n    >\n      <p className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Nothing here yet</p>\n    </Center>\n  );\n}\n",
   },
   "checkbox-default": {
     slug: "checkbox-default",
@@ -724,22 +724,22 @@ export const registry: Record<string, PreviewEntry> = {
   "collapsible-icon-position": {
     slug: "collapsible-icon-position",
     component: "collapsible",
-    defaultExport: { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    defaultExport: { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
     exports: [
-    { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
-    { name: "CollapsibleStart", value: "start", label: "Start", component: CollapsibleIconPositionModule.CollapsibleStart, snippet: "export function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleEnd", value: "end", label: "End", component: CollapsibleIconPositionModule.CollapsibleEnd, snippet: "export function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleStart", value: "start", label: "Start", component: CollapsibleIconPositionModule.CollapsibleStart, snippet: "export function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
     ],
-    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleEnd;\n",
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleEnd() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"end\">End</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleStart() {\n  return (\n    <Collapsible className=\"w-full max-w-sm\">\n      <CollapsibleTrigger iconPosition=\"start\">Start</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleEnd;\n",
   },
   "collapsible-variants": {
     slug: "collapsible-variants",
     component: "collapsible",
-    defaultExport: { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    defaultExport: { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
     exports: [
-    { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
-    { name: "CollapsibleSoft", value: "soft", label: "Soft", component: CollapsibleVariantsModule.CollapsibleSoft, snippet: "export function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleUnderline", value: "underline", label: "Underline", component: CollapsibleVariantsModule.CollapsibleUnderline, snippet: "export function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
+    { name: "CollapsibleSoft", value: "soft", label: "Soft", component: CollapsibleVariantsModule.CollapsibleSoft, snippet: "export function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}" },
     ],
-    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Show details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleUnderline;\n",
+    source: "import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/ui/collapsible';\n\nexport function CollapsibleUnderline() {\n  return (\n    <Collapsible variant=\"underline\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Underline</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport function CollapsibleSoft() {\n  return (\n    <Collapsible variant=\"soft\" className=\"w-full max-w-sm\">\n      <CollapsibleTrigger>Soft</CollapsibleTrigger>\n      <CollapsibleContent>\n        Your plan renews on the first of each month. You can cancel at any time.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n\nexport default CollapsibleUnderline;\n",
   },
   "combobox-async-search": {
     slug: "combobox-async-search",
@@ -964,22 +964,31 @@ export const registry: Record<string, PreviewEntry> = {
   "dropdown-menu-theme": {
     slug: "dropdown-menu-theme",
     component: "dropdown-menu",
-    defaultExport: { name: "DropdownMenuGray", value: "gray", label: "Gray", component: DropdownMenuThemeModule.DropdownMenuGray, snippet: "export function DropdownMenuGray() {\n  return <EditMenu />;\n}" },
+    defaultExport: { name: "DropdownMenuGray", value: "gray", label: "Gray", component: DropdownMenuThemeModule.DropdownMenuGray, snippet: "export function DropdownMenuGray() {\n  return <EditMenu>Gray</EditMenu>;\n}" },
     exports: [
-    { name: "DropdownMenuGray", value: "gray", label: "Gray", component: DropdownMenuThemeModule.DropdownMenuGray, snippet: "export function DropdownMenuGray() {\n  return <EditMenu />;\n}" },
-    { name: "DropdownMenuAccent", value: "accent", label: "Accent", component: DropdownMenuThemeModule.DropdownMenuAccent, snippet: "export function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\" />;\n}" },
+    { name: "DropdownMenuGray", value: "gray", label: "Gray", component: DropdownMenuThemeModule.DropdownMenuGray, snippet: "export function DropdownMenuGray() {\n  return <EditMenu>Gray</EditMenu>;\n}" },
+    { name: "DropdownMenuAccent", value: "accent", label: "Accent", component: DropdownMenuThemeModule.DropdownMenuAccent, snippet: "export function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\">Accent</EditMenu>;\n}" },
     ],
-    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ theme }: { theme?: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Edit</Button>} />\n      <DropdownMenuContent align=\"start\" data-theme={theme}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuGray() {\n  return <EditMenu />;\n}\n\nexport function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\" />;\n}\n\nexport default DropdownMenuGray;\n",
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ theme, children }: { theme?: string; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <DropdownMenuContent align=\"start\" data-theme={theme}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuGray() {\n  return <EditMenu>Gray</EditMenu>;\n}\n\nexport function DropdownMenuAccent() {\n  return <EditMenu theme=\"accent\">Accent</EditMenu>;\n}\n\nexport default DropdownMenuGray;\n",
   },
   "dropdown-menu-variant": {
     slug: "dropdown-menu-variant",
     component: "dropdown-menu",
-    defaultExport: { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\" />;\n}" },
+    defaultExport: { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}" },
     exports: [
-    { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\" />;\n}" },
-    { name: "DropdownMenuSolid", value: "solid", label: "Solid", component: DropdownMenuVariantModule.DropdownMenuSolid, snippet: "export function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\" />;\n}" },
+    { name: "DropdownMenuSoft", value: "soft", label: "Soft", component: DropdownMenuVariantModule.DropdownMenuSoft, snippet: "export function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}" },
+    { name: "DropdownMenuSolid", value: "solid", label: "Solid", component: DropdownMenuVariantModule.DropdownMenuSolid, snippet: "export function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\">Solid</EditMenu>;\n}" },
     ],
-    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ variant }: { variant: 'soft' | 'solid' }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">Edit</Button>} />\n      <DropdownMenuContent align=\"start\" variant={variant}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\" />;\n}\n\nexport function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\" />;\n}\n\nexport default DropdownMenuSoft;\n",
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from '@/registry/ui/dropdown-menu';\n\nfunction EditMenu({ variant, children }: { variant: 'soft' | 'solid'; children: string }) {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <DropdownMenuContent align=\"start\" variant={variant}>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Cut</DropdownMenuItem>\n          <DropdownMenuItem>Copy</DropdownMenuItem>\n          <DropdownMenuItem>Paste</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuGroup>\n          <DropdownMenuItem>Find</DropdownMenuItem>\n          <DropdownMenuItem>Select all</DropdownMenuItem>\n        </DropdownMenuGroup>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport function DropdownMenuSoft() {\n  return <EditMenu variant=\"soft\">Soft</EditMenu>;\n}\n\nexport function DropdownMenuSolid() {\n  return <EditMenu variant=\"solid\">Solid</EditMenu>;\n}\n\nexport default DropdownMenuSoft;\n",
+  },
+  "flex-default": {
+    slug: "flex-default",
+    component: "flex",
+    defaultExport: { name: "FlexDefault", value: "default", label: "Default", component: FlexDefaultModule.default, snippet: "export default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
+    exports: [
+    { name: "FlexDefault", value: "default", label: "Default", component: FlexDefaultModule.default, snippet: "export default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
+    ],
+    source: "import { Flex } from '@/registry/ui/flex';\n\nexport default function FlexDefault() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}\n",
   },
   "flex-hero": {
     slug: "flex-hero",
@@ -989,15 +998,6 @@ export const registry: Record<string, PreviewEntry> = {
     { name: "FlexHero", value: "hero", label: "Hero", component: FlexHeroModule.default, snippet: "export default function FlexHero() {\n  return (\n    <Flex className=\"items-center gap-3\">\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</div>\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</div>\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</div>\n    </Flex>\n  );\n}" },
     ],
     source: "import { Flex } from '@/registry/ui/flex';\n\nexport default function FlexHero() {\n  return (\n    <Flex className=\"items-center gap-3\">\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</div>\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</div>\n      <div className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</div>\n    </Flex>\n  );\n}\n",
-  },
-  "flex-render": {
-    slug: "flex-render",
-    component: "flex",
-    defaultExport: { name: "FlexRender", value: "render", label: "Render", component: FlexRenderModule.default, snippet: "export default function FlexRender() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
-    exports: [
-    { name: "FlexRender", value: "render", label: "Render", component: FlexRenderModule.default, snippet: "export default function FlexRender() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}" },
-    ],
-    source: "import { Flex } from '@/registry/ui/flex';\n\nexport default function FlexRender() {\n  return (\n    <Flex render={<ul role=\"list\" />} className=\"flex-col gap-2\">\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">One</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Two</li>\n      <li className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">Three</li>\n    </Flex>\n  );\n}\n",
   },
   "form-hero": {
     slug: "form-hero",
@@ -1017,6 +1017,15 @@ export const registry: Record<string, PreviewEntry> = {
     ],
     source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport { Checkbox } from '@/registry/ui/checkbox';\nimport {\n  Field,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n  Fieldset,\n  FieldsetLegend,\n  Form,\n} from '@/registry/ui/form';\nimport { Input } from '@/registry/ui/input';\nimport { RadioGroup, RadioGroupItem } from '@/registry/ui/radio-group';\n\nconst NOTIFICATION_OPTIONS = [\n  { value: 'comments', label: 'New comments' },\n  { value: 'mentions', label: 'Mentions & replies' },\n  { value: 'updates', label: 'Product updates' },\n];\n\nconst FREQUENCY_OPTIONS = [\n  { value: 'realtime', label: 'Real-time' },\n  { value: 'daily', label: 'Daily digest' },\n  { value: 'weekly', label: 'Weekly summary' },\n];\n\nexport default function FormProduct() {\n  return (\n    <Form className=\"flex w-96 flex-col gap-8\">\n      <Fieldset>\n        <FieldsetLegend>Profile</FieldsetLegend>\n        <Field name=\"name\">\n          <FieldLabel>Display name</FieldLabel>\n          <Input placeholder=\"Jane Smith\" />\n          <FieldError />\n        </Field>\n        <Field name=\"email\">\n          <FieldLabel>Email</FieldLabel>\n          <Input type=\"email\" placeholder=\"jane@company.com\" />\n          <FieldDescription>Used for notifications and sign-in.</FieldDescription>\n          <FieldError />\n        </Field>\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Notifications</FieldsetLegend>\n        {NOTIFICATION_OPTIONS.map(({ value, label }) => (\n          <label\n            key={value}\n            className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\"\n          >\n            <Checkbox name={value} />\n            {label}\n          </label>\n        ))}\n      </Fieldset>\n      <Fieldset>\n        <FieldsetLegend>Delivery frequency</FieldsetLegend>\n        <RadioGroup defaultValue=\"daily\" className=\"gap-2\">\n          {FREQUENCY_OPTIONS.map(({ value, label }) => (\n            <label\n              key={value}\n              className=\"flex cursor-pointer items-center gap-2 text-sm text-gray-12\"\n            >\n              <RadioGroupItem value={value} />\n              {label}\n            </label>\n          ))}\n        </RadioGroup>\n      </Fieldset>\n      <Button type=\"submit\">Save changes</Button>\n    </Form>\n  );\n}\n",
   },
+  "grid-default": {
+    slug: "grid-default",
+    component: "grid",
+    defaultExport: { name: "GridDefault", value: "default", label: "Default", component: GridDefaultModule.default, snippet: "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
+    exports: [
+    { name: "GridDefault", value: "default", label: "Default", component: GridDefaultModule.default, snippet: "export default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
+    ],
+    source: "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridDefault() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}\n",
+  },
   "grid-hero": {
     slug: "grid-hero",
     component: "grid",
@@ -1025,15 +1034,6 @@ export const registry: Record<string, PreviewEntry> = {
     { name: "GridHero", value: "hero", label: "Hero", component: GridHeroModule.default, snippet: "export default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}" },
     ],
     source: "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridHero() {\n  return (\n    <Grid className=\"w-72 grid-cols-3 gap-3\">\n      {['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label) => (\n        <div key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </div>\n      ))}\n    </Grid>\n  );\n}\n",
-  },
-  "grid-render": {
-    slug: "grid-render",
-    component: "grid",
-    defaultExport: { name: "GridRender", value: "render", label: "Render", component: GridRenderModule.default, snippet: "export default function GridRender() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
-    exports: [
-    { name: "GridRender", value: "render", label: "Render", component: GridRenderModule.default, snippet: "export default function GridRender() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}" },
-    ],
-    source: "import { Grid } from '@/registry/ui/grid';\n\nexport default function GridRender() {\n  return (\n    <Grid render={<ul role=\"list\" />} className=\"w-72 grid-cols-2 gap-3\">\n      {['One', 'Two', 'Three', 'Four'].map((label) => (\n        <li key={label} className=\"rounded-sm bg-gray-a3 px-4 py-3 text-sm\">\n          {label}\n        </li>\n      ))}\n    </Grid>\n  );\n}\n",
   },
   "input-hero": {
     slug: "input-hero",
@@ -1316,14 +1316,14 @@ export const registry: Record<string, PreviewEntry> = {
   "popover-placement": {
     slug: "popover-placement",
     component: "popover",
-    defaultExport: { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\" />;\n}" },
+    defaultExport: { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}" },
     exports: [
-    { name: "PopoverTop", value: "top", label: "Top", component: PopoverPlacementModule.PopoverTop, snippet: "export function PopoverTop() {\n  return <PopoverOnSide side=\"top\" />;\n}" },
-    { name: "PopoverRight", value: "right", label: "Right", component: PopoverPlacementModule.PopoverRight, snippet: "export function PopoverRight() {\n  return <PopoverOnSide side=\"right\" />;\n}" },
-    { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\" />;\n}" },
-    { name: "PopoverLeft", value: "left", label: "Left", component: PopoverPlacementModule.PopoverLeft, snippet: "export function PopoverLeft() {\n  return <PopoverOnSide side=\"left\" />;\n}" },
+    { name: "PopoverTop", value: "top", label: "Top", component: PopoverPlacementModule.PopoverTop, snippet: "export function PopoverTop() {\n  return <PopoverOnSide side=\"top\">Top</PopoverOnSide>;\n}" },
+    { name: "PopoverRight", value: "right", label: "Right", component: PopoverPlacementModule.PopoverRight, snippet: "export function PopoverRight() {\n  return <PopoverOnSide side=\"right\">Right</PopoverOnSide>;\n}" },
+    { name: "PopoverBottom", value: "bottom", label: "Bottom", component: PopoverPlacementModule.PopoverBottom, snippet: "export function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}" },
+    { name: "PopoverLeft", value: "left", label: "Left", component: PopoverPlacementModule.PopoverLeft, snippet: "export function PopoverLeft() {\n  return <PopoverOnSide side=\"left\">Left</PopoverOnSide>;\n}" },
     ],
-    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PopoverOnSide({ side }: { side: Side }) {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">Notifications</Button>} />\n      <PopoverContent side={side}>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n\nexport function PopoverTop() {\n  return <PopoverOnSide side=\"top\" />;\n}\n\nexport function PopoverRight() {\n  return <PopoverOnSide side=\"right\" />;\n}\n\nexport function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\" />;\n}\n\nexport function PopoverLeft() {\n  return <PopoverOnSide side=\"left\" />;\n}\n\nexport default PopoverBottom;\n",
+    source: "'use client';\n\nimport { Button } from '@/registry/ui/button';\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from '@/registry/ui/popover';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PopoverOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant=\"outline\">{children}</Button>} />\n      <PopoverContent side={side}>\n        <PopoverHeader>\n          <PopoverTitle>Notifications</PopoverTitle>\n          <PopoverDescription>You are all caught up.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n\nexport function PopoverTop() {\n  return <PopoverOnSide side=\"top\">Top</PopoverOnSide>;\n}\n\nexport function PopoverRight() {\n  return <PopoverOnSide side=\"right\">Right</PopoverOnSide>;\n}\n\nexport function PopoverBottom() {\n  return <PopoverOnSide side=\"bottom\">Bottom</PopoverOnSide>;\n}\n\nexport function PopoverLeft() {\n  return <PopoverOnSide side=\"left\">Left</PopoverOnSide>;\n}\n\nexport default PopoverBottom;\n",
   },
   "preview-card-delay": {
     slug: "preview-card-delay",
@@ -1355,14 +1355,14 @@ export const registry: Record<string, PreviewEntry> = {
   "preview-card-placement": {
     slug: "preview-card-placement",
     component: "preview-card",
-    defaultExport: { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\" />;\n}" },
+    defaultExport: { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}" },
     exports: [
-    { name: "PreviewCardTop", value: "top", label: "Top", component: PreviewCardPlacementModule.PreviewCardTop, snippet: "export function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\" />;\n}" },
-    { name: "PreviewCardRight", value: "right", label: "Right", component: PreviewCardPlacementModule.PreviewCardRight, snippet: "export function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\" />;\n}" },
-    { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\" />;\n}" },
-    { name: "PreviewCardLeft", value: "left", label: "Left", component: PreviewCardPlacementModule.PreviewCardLeft, snippet: "export function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\" />;\n}" },
+    { name: "PreviewCardTop", value: "top", label: "Top", component: PreviewCardPlacementModule.PreviewCardTop, snippet: "export function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\">Top</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardRight", value: "right", label: "Right", component: PreviewCardPlacementModule.PreviewCardRight, snippet: "export function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\">Right</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardBottom", value: "bottom", label: "Bottom", component: PreviewCardPlacementModule.PreviewCardBottom, snippet: "export function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}" },
+    { name: "PreviewCardLeft", value: "left", label: "Left", component: PreviewCardPlacementModule.PreviewCardLeft, snippet: "export function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\">Left</PreviewCardOnSide>;\n}" },
     ],
-    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PreviewCardOnSide({ side }: { side: Side }) {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        Ora UI\n      </PreviewCardTrigger>\n      <PreviewCardContent side={side} className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-gray-11\">\n          Styled primitives and composable patterns for building accessible interfaces.\n        </p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n\nexport function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\" />;\n}\n\nexport function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\" />;\n}\n\nexport function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\" />;\n}\n\nexport function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\" />;\n}\n\nexport default PreviewCardBottom;\n",
+    source: "'use client';\n\nimport { Link } from '@/registry/ui/link';\nimport { PreviewCard, PreviewCardContent, PreviewCardTrigger } from '@/registry/ui/preview-card';\n\ntype Side = 'top' | 'right' | 'bottom' | 'left';\n\nfunction PreviewCardOnSide({ side, children }: { side: Side; children: string }) {\n  return (\n    <PreviewCard>\n      <PreviewCardTrigger render={<Link href=\"https://ora-ui.com\" underline=\"always\" />}>\n        {children}\n      </PreviewCardTrigger>\n      <PreviewCardContent side={side} className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">Ora UI</p>\n        <p className=\"text-gray-11\">\n          Styled primitives and composable patterns for building accessible interfaces.\n        </p>\n      </PreviewCardContent>\n    </PreviewCard>\n  );\n}\n\nexport function PreviewCardTop() {\n  return <PreviewCardOnSide side=\"top\">Top</PreviewCardOnSide>;\n}\n\nexport function PreviewCardRight() {\n  return <PreviewCardOnSide side=\"right\">Right</PreviewCardOnSide>;\n}\n\nexport function PreviewCardBottom() {\n  return <PreviewCardOnSide side=\"bottom\">Bottom</PreviewCardOnSide>;\n}\n\nexport function PreviewCardLeft() {\n  return <PreviewCardOnSide side=\"left\">Left</PreviewCardOnSide>;\n}\n\nexport default PreviewCardBottom;\n",
   },
   "radio-group-hero": {
     slug: "radio-group-hero",

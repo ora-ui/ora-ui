@@ -5,6 +5,8 @@ description: A small status indicator for labelling and categorising content.
 
 <ComponentPreview name="badge-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -55,17 +57,15 @@ import { Badge } from '@/registry/ui/badge';
 <Badge>Badge</Badge>;
 ```
 
+---
+
 ## Examples
 
 ### Variants
 
-The `variant` prop controls the visual style of the badge.
-
 <ComponentPreview name="badge-variants" select={['solid', 'outline', 'surface', 'soft']} />
 
 ### Theme
-
-Set `data-theme` to a role, such as `accent` or `destructive`, to recolor every variant. The default is `gray`. An ancestor's `data-theme` works too.
 
 <ComponentPreview
   name="badge-theme"
@@ -73,8 +73,6 @@ Set `data-theme` to a role, such as `accent` or `destructive`, to recolor every 
 />
 
 ### With icon
-
-Icons can be placed inline alongside a label.
 
 <ComponentPreview
   name="badge-with-icon"
@@ -86,15 +84,13 @@ Icons can be placed inline alongside a label.
 
 ### Icon only
 
-Use `size="icon"` for compact status indicators where space is limited.
-
 <ComponentPreview name="badge-icon-only" />
 
 ### As a link
 
-Pass `render={<a />}` to render the badge as an anchor element.
-
 <ComponentPreview name="badge-as-link" />
+
+---
 
 ## API Reference
 

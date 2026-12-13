@@ -1,6 +1,6 @@
 import { Box } from '@/registry/ui/box';
 
-export default function BoxRender() {
+export default function BoxDefault() {
   return (
     <Box
       render={<section />}

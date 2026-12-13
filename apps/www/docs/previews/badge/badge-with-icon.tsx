@@ -5,7 +5,7 @@ export function BadgeLeading() {
   return (
     <Badge>
       <StarIcon />
-      Featured
+      Leading
     </Badge>
   );
 }
@@ -13,7 +13,7 @@ export function BadgeLeading() {
 export function BadgeTrailing() {
   return (
     <Badge>
-      Featured
+      Trailing
       <StarIcon />
     </Badge>
   );
