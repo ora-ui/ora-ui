@@ -78,57 +78,33 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     h1: ({ className, ...props }: React.ComponentProps<'h1'>) => (
       <h1
-        className={cn('text-3xl font-semibold tracking-tight text-gray-12', className)}
+        className={cn('text-2xl font-semibold tracking-tight text-gray-12', className)}
         {...props}
       />
     ),
     h2: ({ className, ...props }: React.ComponentProps<'h2'>) => (
       <h2
-        className={cn(
-          'mt-10 mb-2 scroll-m-20 text-2xl font-semibold tracking-tight text-gray-12',
-          '[&+h3]:mt-4 [&+p]:mt-3',
-          className
-        )}
+        className={cn('scroll-m-20 text-xl font-semibold tracking-tight text-gray-12', className)}
         {...props}
       />
     ),
     h3: ({ className, ...props }: React.ComponentProps<'h3'>) => (
       <h3
-        className={cn(
-          'mt-8 scroll-m-20 text-xl font-medium tracking-tight text-gray-12',
-          '[&+p]:mt-2',
-          className
-        )}
+        className={cn('scroll-m-20 text-lg font-medium tracking-tight text-gray-12', className)}
         {...props}
       />
     ),
     h4: ({ className, ...props }: React.ComponentProps<'h4'>) => (
-      <h4
-        className={cn('mt-6 scroll-m-20 text-lg font-medium text-gray-12', className)}
-        {...props}
-      />
+      <h4 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
     ),
     h5: ({ className, ...props }: React.ComponentProps<'h5'>) => (
-      <h5
-        className={cn('mt-4 scroll-m-20 text-base font-medium text-gray-12', className)}
-        {...props}
-      />
+      <h5 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
     ),
     h6: ({ className, ...props }: React.ComponentProps<'h6'>) => (
-      <h6
-        className={cn('mt-4 scroll-m-20 text-base font-medium text-gray-12', className)}
-        {...props}
-      />
+      <h6 className={cn('scroll-m-20 text-base font-medium text-gray-12', className)} {...props} />
     ),
     p: ({ className, ...props }: React.ComponentProps<'p'>) => (
-      <p
-        className={cn(
-          'leading-relaxed not-first:mt-3',
-          '[&>code]:rounded-xs [&>code]:border [&>code]:border-dotted [&>code]:border-gray-a6 [&>code]:bg-gray-a3 [&>code]:px-1 [&>code]:py-0.5',
-          className
-        )}
-        {...props}
-      />
+      <p className={cn('leading-relaxed', className)} {...props} />
     ),
     strong: ({ className, ...props }: React.ComponentProps<'strong'>) => (
       <strong className={cn('font-semibold', className)} {...props} />
@@ -140,16 +116,16 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       />
     ),
     ul: ({ className, ...props }: React.ComponentProps<'ul'>) => (
-      <ul className={cn('my-6 ml-6 list-disc', className)} {...props} />
+      <ul className={cn('ml-6 list-disc', className)} {...props} />
     ),
     ol: ({ className, ...props }: React.ComponentProps<'ol'>) => (
-      <ol className={cn('my-6 ml-6 list-decimal', className)} {...props} />
+      <ol className={cn('ml-6 list-decimal', className)} {...props} />
     ),
     li: ({ className, ...props }: React.ComponentProps<'li'>) => (
       <li className={cn('mt-2', className)} {...props} />
     ),
     img: ({ className, alt, src, width, height, ...props }: React.ComponentProps<'img'>) => (
-      <span className="my-6 block overflow-hidden rounded-md">
+      <span className="block overflow-hidden rounded-md">
         <NextImage
           className={cn('w-full', className)}
           alt={alt ?? ''}
@@ -169,25 +145,26 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
         </CodeBlockRoot>
       );
     },
-    code: ({ className, ...props }: React.ComponentProps<'code'>) => {
-      if (className?.includes('language-')) {
-        return <code className={cn('font-mono', className)} {...props} />;
-      }
-      return (
-        <code className={cn('font-mono text-[0.8rem] wrap-break-word', className)} {...props} />
-      );
-    },
+    code: ({ className, ...props }: React.ComponentProps<'code'>) => (
+      <code
+        className={cn(
+          'font-mono [:not(pre)>&]:rounded-xs [:not(pre)>&]:bg-gray-a3 [:not(pre)>&]:px-[0.3rem] [:not(pre)>&]:py-[0.2rem] [:not(pre)>&]:text-sm [:not(pre)>&]:font-semibold [:not(pre)>&]:wrap-break-word',
+          className
+        )}
+        {...props}
+      />
+    ),
     blockquote: ({ className, ...props }: React.ComponentProps<'blockquote'>) => (
       <blockquote
-        className={cn('mt-6 border-l-2 border-gray-a6 pl-6 italic text-gray-11', className)}
+        className={cn('border-l-2 border-gray-a6 pl-6 italic text-gray-11', className)}
         {...props}
       />
     ),
     hr: ({ className, ...props }: React.ComponentProps<'hr'>) => (
-      <hr className={cn('my-8 border-gray-a6', className)} {...props} />
+      <hr className={cn('border-gray-a6', className)} {...props} />
     ),
     table: ({ className, ...props }: React.ComponentProps<'table'>) => (
-      <div className="my-6 w-full overflow-x-auto rounded-xl border border-gray-a6">
+      <div className="w-full overflow-x-auto rounded-(--radius-panel) border border-gray-a6">
         <table className={cn('relative w-full overflow-hidden text-sm', className)} {...props} />
       </div>
     ),
@@ -232,10 +209,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ToggleGroup,
     ToggleGroupItem,
     Separator,
-    Tabs,
+    Tabs: ({ className, ...props }: React.ComponentProps<typeof Tabs>) => (
+      <Tabs className={cn('gap-3', className)} {...props} />
+    ),
     TabsList,
     TabsTab,
-    TabsPanel,
+    TabsPanel: ({ className, ...props }: React.ComponentProps<typeof TabsPanel>) => (
+      <TabsPanel className={cn('flow', className)} {...props} />
+    ),
     TabsSurface,
     DropdownMenu,
     DropdownMenuPortal,

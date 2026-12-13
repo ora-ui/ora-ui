@@ -5,6 +5,8 @@ description: Triggers an action or event, such as submitting a form or opening a
 
 <ComponentPreview name="button-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -55,11 +57,11 @@ import { Button } from '@/registry/ui/button';
 <Button>Button</Button>;
 ```
 
+---
+
 ## Examples
 
 ### Variants
-
-The `variant` prop controls the visual style of the button.
 
 <ComponentPreview
   name="button-variants"
@@ -68,13 +70,9 @@ The `variant` prop controls the visual style of the button.
 
 ### Theme
 
-Set `data-theme` to a role, such as `accent` or `destructive`, to recolor every variant. The default is `gray`. An ancestor's `data-theme` works too.
-
 <ComponentPreview name="button-theme" select={['gray', 'accent', 'destructive']} />
 
 ### With icon
-
-Icons can be placed alongside button text. The button handles icon sizing automatically.
 
 <ComponentPreview
   name="button-with-icon"
@@ -86,14 +84,14 @@ Icons can be placed alongside button text. The button handles icon sizing automa
 
 ### Icon button
 
-Use `size="icon"` for icon-only buttons.
-
 <Callout variant="warning" title="Accessibility">
   Always provide an `aria-label` on icon-only buttons. Without visible text, screen readers have no
   way to describe the button's purpose.
 </Callout>
 
 <ComponentPreview name="button-icon-button" />
+
+---
 
 ## Props
 

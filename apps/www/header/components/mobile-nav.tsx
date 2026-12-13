@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { XMarkIcon } from '@heroicons/react/16/solid';
 
 import { source } from '@/docs';
+import { toSections } from '@/docs/lib/sections';
 import { primaryLinks } from '../lib/primary-links';
 import { Button } from '@/registry/ui/button';
 import {
@@ -39,7 +40,7 @@ function MenuIcon() {
 export function MobileNav() {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
-  const tree = source.pageTree;
+  const sections = toSections(source.pageTree);
 
   return (
     <Drawer open={open} onOpenChange={setOpen} swipeDirection="down">
@@ -88,47 +89,23 @@ export function MobileNav() {
                       ))}
                     </SidebarGroupContent>
                   </SidebarGroup>
-                  {tree.children.map((item) => {
-                    if (item.type === 'folder') {
-                      return (
-                        <SidebarGroup key={item.$id}>
-                          <SidebarGroupLabel>{item.name}</SidebarGroupLabel>
-                          <SidebarGroupContent>
-                            {item.children.map((page) => {
-                              if (page.type === 'page') {
-                                return (
-                                  <SidebarItem
-                                    key={page.url}
-                                    asChild
-                                    active={pathname === page.url}
-                                    onClick={() => setOpen(false)}
-                                  >
-                                    <Link href={page.url}>{page.name}</Link>
-                                  </SidebarItem>
-                                );
-                              }
-                              return null;
-                            })}
-                          </SidebarGroupContent>
-                        </SidebarGroup>
-                      );
-                    }
-
-                    if (item.type === 'page') {
-                      return (
-                        <SidebarItem
-                          key={item.url}
-                          asChild
-                          active={pathname === item.url}
-                          onClick={() => setOpen(false)}
-                        >
-                          <Link href={item.url}>{item.name}</Link>
-                        </SidebarItem>
-                      );
-                    }
-
-                    return null;
-                  })}
+                  {sections.map((section) => (
+                    <SidebarGroup key={section.title}>
+                      <SidebarGroupLabel>{section.title}</SidebarGroupLabel>
+                      <SidebarGroupContent>
+                        {section.pages.map((page) => (
+                          <SidebarItem
+                            key={page.url}
+                            asChild
+                            active={pathname === page.url}
+                            onClick={() => setOpen(false)}
+                          >
+                            <Link href={page.url}>{page.name}</Link>
+                          </SidebarItem>
+                        ))}
+                      </SidebarGroupContent>
+                    </SidebarGroup>
+                  ))}
                 </SidebarContent>
               </div>
             </DrawerContent>

@@ -8,6 +8,8 @@ links:
 
 <ComponentPreview name="number-field-hero" />
 
+---
+
 ## Installation
 
 <Tabs defaultValue="cli">
@@ -70,49 +72,39 @@ import {
 </NumberField>;
 ```
 
+---
+
 ## Examples
 
 ### Variants
-
-The `variant` prop controls the visual style of the field. It matches the variants of [Input](/docs/components/input).
 
 <ComponentPreview name="number-field-variants" select={['surface', 'outline', 'soft']} />
 
 ### Range
 
-Set `min` and `max` to limit the value. The buttons disable at the limits.
-
 <ComponentPreview name="number-field-range" />
 
 ### Step
-
-Set `step` to change how far each press moves the value. Hold Shift for `largeStep` and Alt for `smallStep`.
 
 <ComponentPreview name="number-field-step" />
 
 ### Format
 
-Pass `format` with `Intl.NumberFormat` options, and `locale` to pick the locale.
-
 <ComponentPreview name="number-field-format" />
 
 ### Scrub
-
-Wrap a label in `NumberFieldScrubArea` so that dragging it changes the value. `NumberFieldScrubAreaCursor` replaces the pointer while dragging.
 
 <ComponentPreview name="number-field-scrub" />
 
 ### Field
 
-Use the field inside `Field` to get a label, a description and an error message. The group shows the invalid state.
-
 <ComponentPreview name="number-field-field" />
 
 ### Disabled
 
-Set `disabled` to stop all interaction.
-
 <ComponentPreview name="number-field-disabled" />
+
+---
 
 ## API Reference
 
