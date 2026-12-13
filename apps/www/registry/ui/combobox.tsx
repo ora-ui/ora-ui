@@ -9,7 +9,7 @@ import { cn } from '@/registry/lib/utils';
 import { InputGroup, InputGroupButton } from '@/registry/ui/input-group';
 import { inputVariants } from '@/registry/ui/input';
 
-type ComboboxVariant = 'soft' | 'solid';
+type ComboboxVariant = 'soft' | 'surface' | 'solid';
 type ComboboxDensity = 'none' | 'compact' | 'comfortable';
 
 interface ComboboxContextValue {
@@ -226,6 +226,14 @@ function ComboboxList({
   );
 }
 
+const itemHighlight: Record<ComboboxVariant, string> = {
+  soft: 'data-highlighted:bg-theme-a3 data-highlighted:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)]',
+  surface:
+    'data-highlighted:bg-theme-a2 data-highlighted:inset-ring data-highlighted:inset-ring-theme-a6 data-highlighted:text-theme-11',
+  solid:
+    'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast',
+};
+
 function ComboboxItem({
   className,
   children,
@@ -242,9 +250,7 @@ function ComboboxItem({
       className={cn(
         'relative flex h-7 w-full cursor-default items-center gap-1.5 pr-8 pl-1.5 text-sm text-neutral-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
-        variant === 'solid'
-          ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
-          : 'data-highlighted:bg-theme-a2 data-highlighted:text-theme-11',
+        itemHighlight[variant],
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className

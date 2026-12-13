@@ -23,7 +23,7 @@ export const contextMenuEntry: EntrySchema = {
   name: 'Context Menu',
   variants: {
     variant: {
-      values: ['soft', 'solid'],
+      values: ['soft', 'surface', 'solid'],
       label: 'Variant',
       default: 'soft',
     },
@@ -88,7 +88,7 @@ export const contextMenuEntry: EntrySchema = {
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent
-          variant={variants.variant as 'soft' | 'solid'}
+          variant={variants.variant as 'soft' | 'surface' | 'solid'}
           data-theme={variants.theme as string}
         >
           <ContextMenuGroup>
