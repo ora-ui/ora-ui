@@ -19,17 +19,19 @@ for (const [step, radius] of Object.entries(MARKER_RADIUS)) {
   });
 }
 
-test('the sidebar rail sits on the sidebar edge', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/playground/button');
+for (const path of ['/components/box', '/playground/button']) {
+  test(`the sidebar rail sits on the sidebar edge on ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
 
-  const nav = await page
-    .locator('nav', { has: page.getByRole('link', { name: 'Accordion' }) })
-    .boundingBox();
-  const rails = await page
-    .locator('[data-slot="rail"]')
-    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().x));
+    const nav = await page
+      .locator('nav', { has: page.getByRole('link', { name: 'Accordion' }) })
+      .boundingBox();
+    const rails = await page
+      .locator('[data-slot="rail"]')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().x));
 
-  expect(nav).not.toBeNull();
-  expect(rails).toContain(nav!.x + nav!.width);
-});
+    expect(nav).not.toBeNull();
+    expect(rails).toContain(nav!.x + nav!.width);
+  });
+}
