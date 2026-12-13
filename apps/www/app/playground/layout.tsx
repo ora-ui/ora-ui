@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
-import { PLAYGROUND_ENABLED } from '@/playground/lib/enabled';
+import { DEV_PAGES_ENABLED } from '@/lib/dev-pages';
 import { RADIUS_INIT_SCRIPT } from '@/playground/lib/radius';
 import { NavSidebar } from '@/playground/components/nav-sidebar';
 
 export default function PlaygroundLayout({ children }: { children: React.ReactNode }) {
-  if (!PLAYGROUND_ENABLED) notFound();
+  if (!DEV_PAGES_ENABLED) notFound();
 
   return (
     <div className="flex h-[calc(100vh-var(--header-height))] w-full overflow-hidden overscroll-none sm:px-5 lg:px-0">
