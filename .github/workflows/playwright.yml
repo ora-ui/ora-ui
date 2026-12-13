@@ -7,6 +7,8 @@ on:
       - 'apps/www/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.npmrc'
       - '.github/workflows/playwright.yml'
   workflow_dispatch:
 

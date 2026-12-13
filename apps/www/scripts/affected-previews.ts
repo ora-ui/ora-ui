@@ -26,6 +26,8 @@ const GLOBAL: ReadonlyArray<{ path: string; reason: string }> = [
   { path: `${WWW}/app/app.css`, reason: 'global css' },
   { path: `${WWW}/tests/previews.spec.ts`, reason: 'the preview spec' },
   { path: `${WWW}/scripts/gen-registry.ts`, reason: 'how previews are discovered' },
+  { path: `${WWW}/scripts/gen-registry.cli.ts`, reason: 'how previews are discovered' },
+  { path: `${WWW}/public/`, reason: 'static assets, which previews load by url' },
   { path: `${WWW}/playwright.config.ts`, reason: 'the Playwright config' },
   { path: `${WWW}/next.config.mjs`, reason: 'the Next.js config' },
   { path: `${WWW}/tailwind.config.ts`, reason: 'the Tailwind config' },
@@ -34,27 +36,31 @@ const GLOBAL: ReadonlyArray<{ path: string; reason: string }> = [
   { path: `${WWW}/package.json`, reason: 'the www dependencies' },
   { path: 'package.json', reason: 'the root dependencies' },
   { path: 'pnpm-lock.yaml', reason: 'the lockfile' },
+  { path: 'pnpm-workspace.yaml', reason: 'the workspace config' },
+  { path: '.npmrc', reason: 'the package manager config' },
   { path: '.github/workflows/playwright.yml', reason: 'the Playwright workflow' },
 ];
 
 /*
- * The header renders on every preview page, so its own files count, but axe
- * skips it, so the components it imports (button, say) do not.
+ * The header renders on every preview page, so its own files count. The
+ * registry components it imports (button, say) do not: a change to one still
+ * selects that component's own previews, which render the header too.
  */
 const LAYOUT_ROOTS = [`${WWW}/app/layout.tsx`, `${WWW}/lib/dev-pages.ts`];
-const LAYOUT_STOP = `${WWW}/header/`;
+const HEADER = `${WWW}/header/`;
 
 function previewSlug(file: string): string | null {
   const m = /^apps\/www\/docs\/previews\/[^/]+\/([^/]+)\.tsx$/.exec(file);
   return m ? m[1] : null;
 }
 
-function reachable(roots: string[], graph: Graph, stopAt: string): Set<string> {
-  const seen = new Set(roots);
-  const queue = [...roots];
+function layoutClosure(graph: Graph): Set<string> {
+  const seen = new Set(LAYOUT_ROOTS);
+  const queue = [...LAYOUT_ROOTS];
   for (let file = queue.pop(); file !== undefined; file = queue.pop()) {
-    if (file.startsWith(stopAt)) continue;
+    const inHeader = file.startsWith(HEADER);
     for (const dep of graph[file] ?? []) {
+      if (inHeader && !dep.startsWith(HEADER)) continue;
       if (!seen.has(dep)) {
         seen.add(dep);
         queue.push(dep);
@@ -70,7 +76,7 @@ export function affectedPreviews(
   graph: Graph,
   baselineIds: string[] = []
 ): Result {
-  const layoutFiles = reachable(LAYOUT_ROOTS, graph, LAYOUT_STOP);
+  const layoutFiles = layoutClosure(graph);
   for (const file of changed) {
     const hit = GLOBAL.find((g) =>
       g.path.endsWith('/') ? file.startsWith(g.path) : file === g.path

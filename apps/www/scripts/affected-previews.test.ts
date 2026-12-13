@@ -19,6 +19,9 @@ describe('affectedPreviews', () => {
     'pnpm-lock.yaml',
     '.github/workflows/playwright.yml',
     'apps/www/registry/ui/tooltip.tsx',
+    'apps/www/header/components/mode-switcher.tsx',
+    'apps/www/scripts/gen-registry.cli.ts',
+    'apps/www/public/ora-ui_logo.png',
   ])('selects every preview when %s changes', (file) => {
     expect(affectedPreviews([file], graph).kind).toBe('all');
   });
