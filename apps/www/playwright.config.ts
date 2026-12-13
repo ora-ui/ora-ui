@@ -23,7 +23,7 @@ export default defineConfig({
   use: {
     baseURL,
 
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
   },
 
   projects: [
@@ -34,7 +34,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: `pnpm build && pnpm exec next start -p ${port}`,
+    command: `pnpm gen:registry && pnpm build && pnpm exec next start -p ${port}`,
     url: baseURL,
     env: { NEXT_DIST_DIR: '.next-e2e', NEXT_PUBLIC_ORA_E2E: '1' },
     reuseExistingServer: false,
