@@ -13,9 +13,10 @@ const MIN_RATIO = 4.5;
 const roles = Object.keys(config.roles);
 
 /*
- * Each context lists the selector blocks of scales.css that apply, in cascade
- * order. The prefers-contrast media block repeats the high-contrast
- * declarations, so it is not a context of its own.
+ * Each context lists the selector blocks of scales.css that apply. They are
+ * merged in source order, which is the cascade order for these selectors.
+ * The prefers-contrast media block repeats the high-contrast declarations,
+ * so it is not a context of its own.
  */
 const HIGH = /^\[data-contrast=['"]high['"]\]/;
 const blocks = {
@@ -83,9 +84,9 @@ const parsed = parseBlocks(css);
 
 function mergeContext(matchers: ((s: string) => boolean)[]): Decls {
   const merged: Decls = new Map();
-  for (const match of matchers)
-    for (const block of parsed)
-      if (match(block.selector)) for (const [k, v] of block.decls) merged.set(k, v);
+  for (const block of parsed)
+    if (matchers.some((match) => match(block.selector)))
+      for (const [k, v] of block.decls) merged.set(k, v);
   return merged;
 }
 
@@ -196,14 +197,9 @@ const subjects = [
   })),
 ];
 
-const results = Object.entries(contexts).flatMap(([name, [base, ...rest]]) =>
+const results = Object.entries(contexts).flatMap(([name, matchers]) =>
   subjects.flatMap(({ role, label, extra }) => {
-    const decls = mergeContext([
-      base,
-      ...rest.filter((m) => m === blocks.dark),
-      ...extra,
-      ...rest.filter((m) => m === blocks.high),
-    ]);
+    const decls = mergeContext([...matchers, ...extra]);
     return PAIRS.flatMap((row) =>
       expand(row.fg, role).flatMap((fg) =>
         expand(row.bg, role).flatMap((bg) =>
