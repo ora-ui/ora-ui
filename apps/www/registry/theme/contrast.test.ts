@@ -14,8 +14,8 @@ const roles = Object.keys(config.roles);
 
 /*
  * Each context lists the selector blocks of scales.css that apply, in cascade
- * order. [data-theme] blocks only alias --theme-* to a role, and the
- * prefers-contrast media block repeats the high-contrast declarations.
+ * order. The prefers-contrast media block repeats the high-contrast
+ * declarations, so it is not a context of its own.
  */
 const HIGH = /^\[data-contrast=['"]high['"]\]/;
 const blocks = {
@@ -152,18 +152,21 @@ function resolve(value: string, decls: Decls, trail: string[] = []): Rgba {
 const rgbHex = ({ rgb }: Rgba) =>
   `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')}`;
 
-/* An alpha fill is checked where components put it, over the page background. */
-function opaque(token: string, decls: Decls) {
+function opaque(token: string, decls: Decls, surface = 'background') {
   const { rgb, alpha } = resolve(`var(--${token})`, decls);
   if (alpha === 1) return rgb;
-  const under = resolve('var(--background)', decls).rgb;
+  const under = resolve(`var(--${surface})`, decls).rgb;
   return rgb.map((c, i) => c * alpha + under[i] * (1 - alpha));
 }
+
+/* Alpha fills sit on the page and inside popovers and cards, so each is checked over both. */
+const SURFACES = ['background', 'panel'];
+const isAlpha = (token: string) => /-a\d+$/.test(token);
 
 function luminance(rgb: number[]) {
   const [r, g, b] = rgb.map((c) => {
     const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
@@ -175,22 +178,48 @@ function ratio(a: number[], b: number[]) {
 
 const expand = (names: string[], role: string) => names.map((n) => n.replace('{r}', role));
 
-const results = Object.entries(contexts).flatMap(([name, matchers]) => {
-  const decls = mergeContext(matchers);
-  return roles.flatMap((role) =>
-    PAIRS.flatMap((row) =>
+/*
+ * Components render through --theme-*, which each [data-theme] block points
+ * at a role, and which some roles remap to their high-contrast steps by
+ * default. So --theme-* is checked under every [data-theme] block as well as
+ * each role's own tokens.
+ */
+const themeNames = parsed.flatMap(
+  ({ selector }) => selector.match(/^\[data-theme=['"]([\w-]+)['"]\]$/)?.[1] ?? []
+);
+const subjects = [
+  ...roles.map((role) => ({ role, label: '', extra: [] as ((s: string) => boolean)[] })),
+  ...themeNames.map((name) => ({
+    role: 'theme',
+    label: `[data-theme=${name}] `,
+    extra: [(s: string) => s.replace(/"/g, "'") === `[data-theme='${name}']`],
+  })),
+];
+
+const results = Object.entries(contexts).flatMap(([name, [base, ...rest]]) =>
+  subjects.flatMap(({ role, label, extra }) => {
+    const decls = mergeContext([
+      base,
+      ...rest.filter((m) => m === blocks.dark),
+      ...extra,
+      ...rest.filter((m) => m === blocks.high),
+    ]);
+    return PAIRS.flatMap((row) =>
       expand(row.fg, role).flatMap((fg) =>
-        expand(row.bg, role).map((bg) => ({
-          id: `${name}/${fg} on ${bg}`,
-          ratio: ratio(opaque(fg, decls), opaque(bg, decls)),
-        }))
+        expand(row.bg, role).flatMap((bg) =>
+          (isAlpha(bg) ? SURFACES : [undefined]).map((surface) => ({
+            id: `${name}/${label}${fg} on ${bg}${surface ? ` over ${surface}` : ''}`,
+            ratio: ratio(opaque(fg, decls), opaque(bg, decls, surface)),
+          }))
+        )
       )
-    )
-  );
-});
+    );
+  })
+);
 
 describe('token contrast', () => {
   it('checks every pair in every context', () => {
+    expect(themeNames.length).toBeGreaterThan(0);
     expect(results.length).toBeGreaterThan(0);
     expect(new Set(results.map((r) => r.id)).size).toBe(results.length);
   });
@@ -202,7 +231,9 @@ describe('token contrast', () => {
       .filter((r) => !baseline.includes(r.id))
       .map((r) => `  ${r.id}: ${r.ratio.toFixed(2)}:1`);
     const fixed = baseline.filter((id) => !ids.has(id)).map((id) => `  ${id}`);
-    expect(fresh, `pairs below ${MIN_RATIO}:1 that are not in contrast.baseline.json`).toEqual([]);
-    expect(fixed, 'baselined pairs that now pass or no longer exist: remove them').toEqual([]);
+    expect(
+      { fresh, fixed },
+      `fresh: pairs below ${MIN_RATIO}:1 missing from contrast.baseline.json. fixed: baselined pairs that now pass or no longer exist`
+    ).toEqual({ fresh: [], fixed: [] });
   });
 });

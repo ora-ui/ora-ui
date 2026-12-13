@@ -5,10 +5,11 @@ import { expect, test } from '@playwright/test';
 import { parsePreviewsDir } from '../scripts/gen-registry';
 
 /*
- * Axe runs in light only. Token contrast in every theme is covered by
- * registry/theme/contrast.test.ts, so a second theme here would only repeat
- * it. A preview passes only when its axe rule ids match its entry exactly, so
- * a fix fails the run until the entry is removed.
+ * Axe runs in light only. registry/theme/contrast.test.ts checks token
+ * contrast in every theme, but nothing here checks colours a component sets
+ * with dark: variants or opacity modifiers in dark. A preview passes only when
+ * its axe rule ids match its entry exactly, so a fix fails the run until the
+ * entry is removed.
  */
 const baselinePath = path.join(__dirname, 'previews.a11y-baseline.json');
 const baseline: Record<string, string[]> = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'));
