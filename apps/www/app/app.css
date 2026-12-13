@@ -13,6 +13,7 @@
 
   --layout-gutter: 0px;
   --rail-color: var(--neutral-a4);
+  --hatch-color: var(--neutral-a2);
   /* Rail markers are 8px, so the 4px cap turns the Full radius into a circle. */
   --rail-marker-radius: min(calc(var(--radius) / 4), 4px);
 
@@ -32,7 +33,12 @@
 
 /* The page column covers the body, so the hatching shows only in the gutters. */
 body {
-  background-image: repeating-linear-gradient(-45deg, var(--rail-color) 0 1px, transparent 1px 6px);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-color) 0 1px,
+    transparent 1px 6px
+  );
+  background-attachment: fixed;
 }
 
 /*
