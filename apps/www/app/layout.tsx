@@ -6,7 +6,7 @@ import '@/registry/theme/globals.css';
 import './app.css';
 import { cn } from '@/registry/lib/utils';
 import { Header } from '@/header/components/header';
-import { Rail } from '@/header/components/rail';
+import { Rail } from '@/layout/components/rail';
 import { TooltipProvider } from '@/registry/ui/tooltip';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });

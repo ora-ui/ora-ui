@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { PLAYGROUND_ENABLED } from '@/playground/lib/enabled';
 import { RADIUS_INIT_SCRIPT } from '@/playground/lib/radius';
 import { NavSidebar } from '@/playground/components/nav-sidebar';
-import { Rail } from '@/header/components/rail';
+import { Rail } from '@/layout/components/rail';
 
 export default function PlaygroundLayout({ children }: { children: React.ReactNode }) {
   if (!PLAYGROUND_ENABLED) notFound();

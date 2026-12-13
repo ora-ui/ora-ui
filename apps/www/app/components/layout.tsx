@@ -1,7 +1,7 @@
 import { source } from '@/docs/lib/source';
 import type { ReactNode } from 'react';
 import { DocsSidebar } from '@/docs/components/docs-sidebar';
-import { Rail } from '@/header/components/rail';
+import { Rail } from '@/layout/components/rail';
 
 export default function ComponentsLayout({ children }: { children: ReactNode }) {
   return (
