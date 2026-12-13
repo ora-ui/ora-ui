@@ -15,7 +15,7 @@ export function CodeBlockCommandBar({
   return (
     <div
       className={cn(
-        'flex h-10 items-center justify-end gap-1 border-b border-neutral-a7 bg-neutral-a2 p-1',
+        'flex h-10 items-center justify-end gap-1 border-b border-neutral-a6 bg-neutral-a2 p-1',
         className
       )}
     >
