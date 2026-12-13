@@ -28,17 +28,12 @@ const densityPad: Record<SelectDensity, string> = {
   comfortable: 'p-1',
 };
 
-// alignItemWithTrigger aligns ItemText.left with SelectValue.left. Total item
-// text offset = popup_pad + group_pad + item_pl. Trigger value offset =
-// button px (12). Density shifts that balance; compensate on positioner.
 const iconStartPositionerShift: Record<SelectDensity, string> = {
   none: '',
   compact: 'translate-x-1',
   comfortable: 'translate-x-2',
 };
 
-// For iconEnd, item pl-1.5 (6) vs trigger px-3 (12) leaves a -6 base
-// difference. Density adds to text offset symmetrically around compact.
 const iconEndPositionerShift: Record<SelectDensity, string> = {
   none: '-translate-x-1',
   compact: '',

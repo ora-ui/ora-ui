@@ -78,10 +78,6 @@ function AccordionTrigger({
           'data-[icon-position=end]:justify-between data-[icon-position=start]:flex-row-reverse data-[icon-position=start]:justify-end',
           'in-data-[variant=underline]:hover:underline in-data-[variant=underline]:hover:decoration-1 in-data-[variant=underline]:underline-offset-2 in-data-[variant=underline]:decoration-neutral-11',
           'in-data-[variant=soft]:hover:bg-neutral-a3 in-data-[variant=soft]:aria-expanded:bg-neutral-a4',
-          // soft variant paints a square bg into the bordered root's rounded
-          // corners; round the trigger to inscribe inside the outline. last item's
-          // bottom only rounds while collapsed (open, the panel is the bottom edge).
-          // --radius-md lives in @theme inline (not emitted), so recompute from --radius.
           'in-data-bordered:group-first/accordion-item:rounded-t-[calc(min(var(--radius),10px)-1px)]',
           'in-data-bordered:group-last/accordion-item:not-aria-expanded:rounded-b-[calc(min(var(--radius),10px)-1px)]',
           'has-data-[slot=accordion-trigger-icon]:**:data-[slot=accordion-trigger-icon-default]:hidden',
