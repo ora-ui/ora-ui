@@ -1,7 +1,3 @@
-/**
- * Slots: kbd, kbd-group
- */
-
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/registry/lib/utils';

@@ -28,7 +28,7 @@ export const selectEntry: EntrySchema = {
   name: 'Select',
   variants: {
     variant: {
-      values: ['soft', 'solid'],
+      values: ['soft', 'surface', 'solid'],
       label: 'Variant',
       default: 'soft',
     },
@@ -84,7 +84,7 @@ export const selectEntry: EntrySchema = {
     },
   },
   render: function SelectRender({ variants, behavior, inputs }) {
-    const variant = variants.variant as 'soft' | 'solid';
+    const variant = variants.variant as 'soft' | 'surface' | 'solid';
     const triggerVariant = variants.triggerVariant as
       | 'soft'
       | 'outline'

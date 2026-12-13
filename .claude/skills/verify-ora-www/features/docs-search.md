@@ -2,6 +2,8 @@
 
 Docs search lets a user find documentation pages and headings from a dialog opened in the header, move through results with the keyboard, and open one. It shows a distinct empty state when nothing matches.
 
+Hidden for now: the header trigger and ⌘K are removed until the trigger and the dialog are restyled, so this journey fails until they return. `/api/search` still answers, and `header/components/search-dialog.tsx` is kept for the rework.
+
 ## Sub-features
 
 - `search-scope` the Search button and ⌘K exist only on `/docs` routes.

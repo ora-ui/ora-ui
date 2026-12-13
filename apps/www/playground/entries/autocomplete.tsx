@@ -29,7 +29,7 @@ export const autocompleteEntry: EntrySchema = {
   name: 'Autocomplete',
   variants: {
     variant: {
-      values: ['soft', 'solid'],
+      values: ['soft', 'surface', 'solid'],
       label: 'Variant',
       default: 'soft',
     },
@@ -73,7 +73,7 @@ export const autocompleteEntry: EntrySchema = {
     },
   },
   render: function AutocompleteRender({ variants, behavior, inputs }) {
-    const variant = variants.variant as 'soft' | 'solid';
+    const variant = variants.variant as 'soft' | 'surface' | 'solid';
     const theme = variants.theme as string;
     const density = variants.density as 'none' | 'compact' | 'comfortable';
     const mode = behavior.mode as 'list' | 'both' | 'inline' | 'none';

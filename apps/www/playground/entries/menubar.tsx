@@ -13,7 +13,7 @@ export const menubarEntry: EntrySchema = {
   name: 'Menubar',
   variants: {
     variant: {
-      values: ['soft', 'solid'],
+      values: ['soft', 'surface', 'solid'],
       label: 'Variant',
       default: 'soft',
     },
@@ -69,7 +69,7 @@ export const menubarEntry: EntrySchema = {
     return (
       <Menubar
         key={`${behavior.modal}-${behavior.loopFocus}-${variants.orientation}`}
-        variant={variants.variant as 'soft' | 'solid'}
+        variant={variants.variant as 'soft' | 'surface' | 'solid'}
         data-theme={variants.theme as string}
         orientation={vertical ? 'vertical' : 'horizontal'}
         modal={behavior.modal === 'true'}

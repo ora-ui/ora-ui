@@ -1,14 +1,5 @@
 'use client';
 
-/**
- * CSS custom properties:
- * --backdrop-opacity    Backdrop darkness at rest (default: 0.4)
- *
- * Slots: drawer, drawer-trigger, drawer-portal, drawer-backdrop,
- *        drawer-viewport, drawer-popup, drawer-content,
- *        drawer-title, drawer-description, drawer-close
- */
-
 import * as React from 'react';
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 

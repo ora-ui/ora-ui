@@ -11,9 +11,6 @@ interface CheckboxGroupContextValue {
 
 const CheckboxGroupContext = React.createContext<CheckboxGroupContextValue>({});
 
-/**
- * Slots: checkbox-group
- */
 function CheckboxGroup({
   className,
   variant,

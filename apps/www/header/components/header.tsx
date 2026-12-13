@@ -1,28 +1,15 @@
 'use client';
 
-import * as React from 'react';
 import NextLink from 'next/link';
-import { usePathname } from 'next/navigation';
-import { SearchDialog } from './search-dialog';
 
 import { Logo } from '../assets/logo';
 import { cn } from '@/registry/lib/utils';
 import { buttonVariants } from '@/registry/ui/button';
-import { Kbd } from '@/registry/ui/kbd';
 import { Link } from '@/registry/ui/link';
 import { Separator } from '@/registry/ui/separator';
 import { MobileNav } from './mobile-nav';
 import { ModeSwitcher } from './mode-switcher';
 import { primaryLinks } from '../lib/primary-links';
-
-function SearchIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 function GitHubIcon() {
   return (
@@ -32,26 +19,9 @@ function GitHubIcon() {
   );
 }
 
-interface HeaderActionsProps {
-  onSearchOpen: () => void;
-  showSearch: boolean;
-}
-
-function HeaderDesktopActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
+function HeaderDesktopActions() {
   return (
     <div className="hidden lg:flex items-center gap-2 pr-6">
-      {showSearch && (
-        <button
-          type="button"
-          onClick={onSearchOpen}
-          className={cn(buttonVariants({ variant: 'surface', className: 'mr-3' }))}
-          aria-label="Search"
-        >
-          <SearchIcon />
-          Search
-          <Kbd>⌘K</Kbd>
-        </button>
-      )}
       <a
         href="https://github.com/ora-ui/ora-ui"
         target="_blank"
@@ -73,19 +43,9 @@ function HeaderDesktopActions({ onSearchOpen, showSearch }: HeaderActionsProps) 
   );
 }
 
-function HeaderMobileActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
+function HeaderMobileActions() {
   return (
     <div className="flex lg:hidden items-center gap-1 pr-4">
-      {showSearch && (
-        <button
-          type="button"
-          onClick={onSearchOpen}
-          className="flex items-center justify-center rounded-md p-2 text-neutral-11 hover:text-neutral-12 transition-colors"
-          aria-label="Search"
-        >
-          <SearchIcon />
-        </button>
-      )}
       <MobileNav />
       <ModeSwitcher />
     </div>
@@ -93,22 +53,6 @@ function HeaderMobileActions({ onSearchOpen, showSearch }: HeaderActionsProps) {
 }
 
 export function Header() {
-  const [searchOpen, setSearchOpen] = React.useState(false);
-  const pathname = usePathname();
-  const showSearch = pathname.startsWith('/components');
-
-  React.useEffect(() => {
-    if (!showSearch) return;
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [showSearch]);
-
   return (
     <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-dashed border-neutral-a6/50">
       <NextLink href="/">
@@ -122,10 +66,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <HeaderDesktopActions onSearchOpen={() => setSearchOpen(true)} showSearch={showSearch} />
+        <HeaderDesktopActions />
       </div>
-      <HeaderMobileActions onSearchOpen={() => setSearchOpen(true)} showSearch={showSearch} />
-      {showSearch && <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />}
+      <HeaderMobileActions />
     </header>
   );
 }

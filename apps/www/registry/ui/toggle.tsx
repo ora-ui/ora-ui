@@ -24,8 +24,6 @@ const toggleVariants = cva(
           'bg-transparent text-neutral-11 hover:text-neutral-12 aria-pressed:bg-transparent aria-pressed:text-theme-12',
         solid:
           'bg-transparent text-neutral-11 hover:bg-neutral-a3 hover:text-neutral-12 aria-pressed:bg-theme-9 aria-pressed:text-theme-contrast aria-pressed:focus-visible:outline-theme-8 aria-pressed:focus-visible:outline-offset-2 in-data-[slot=toggle-group]:hover:bg-transparent',
-        // For items sitting inside a filled container (e.g. a ToggleGroup with
-        // a bg). Unpressed reads against the container; pressed reveals page bg.
         'on-solid':
           'bg-transparent text-neutral-11 hover:text-neutral-12 aria-pressed:bg-background aria-pressed:text-theme-12 aria-pressed:shadow-xs aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-theme-8/30 group-data-[variant=solid]/toggle-group:text-neutral-1/70 group-data-[variant=solid]/toggle-group:not-aria-pressed:hover:text-neutral-1',
       },

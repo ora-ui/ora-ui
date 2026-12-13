@@ -125,7 +125,9 @@ Order: hero preview (no heading) → `## Installation` → `## Usage` →
   is `<ComponentSource name="<name>" />`, never pasted source.
 - **Usage**: code only, no prose.
 - **`<ComponentPreview>`** never has children; the preview file renders.
-- **API Reference**:
+- **API Reference**: keep writing it, though the site hides it for now.
+  `remarkHidePropTables` in `apps/www/source.config.ts` drops the section
+  from every page until the prop tables are reworked.
   - **Thin Base UI wrapper with no own props**: one line linking to the
     Base UI API Reference instead of a table.
   - **Own props**: a `###` section per part with own props, a
