@@ -184,7 +184,8 @@ fills, borders, solids, then text. A Scale exists only in the generator.
 The CSS carries no variable named after a hue. Components read a [[Role]]
 or the [[Theme]].
 
-See `docs/adr/0014-twelve-step-scales.md`.
+See `docs/adr/0014-twelve-step-scales.md` and
+`docs/adr/0015-roles-carry-their-own-values.md`.
 
 ### Role
 
