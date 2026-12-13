@@ -4,6 +4,7 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { cn } from '@/registry/lib/utils';
+import { Button } from '@/registry/ui/button';
 
 interface CodeCollapsibleWrapperProps {
   lineCount: number;
@@ -11,7 +12,6 @@ interface CodeCollapsibleWrapperProps {
   children: React.ReactNode;
   commandBar?: React.ReactNode;
   className?: string;
-  triggerClassName?: string;
 }
 
 export function CodeCollapsibleWrapper({
@@ -20,7 +20,6 @@ export function CodeCollapsibleWrapper({
   children,
   commandBar,
   className,
-  triggerClassName,
 }: CodeCollapsibleWrapperProps) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLDivElement>(null);
@@ -72,15 +71,18 @@ export function CodeCollapsibleWrapper({
             {children}
           </div>
           {!open && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-surface to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-neutral-2 to-transparent" />
           )}
         </div>
-        <div ref={triggerRef} className={cn('bottom-0 z-10', open && 'sticky')}>
+        <div
+          ref={triggerRef}
+          className={cn(
+            'pointer-events-none z-10 flex h-11 items-center justify-center',
+            open ? 'sticky bottom-0' : 'relative -mt-11'
+          )}
+        >
           <Collapsible.Trigger
-            className={cn(
-              'w-full h-9 cursor-pointer rounded-b-[calc(var(--radius-panel)-1px)] border-t border-neutral-a6 bg-background text-sm text-neutral-11 transition-colors hover:text-neutral-12',
-              triggerClassName
-            )}
+            render={<Button variant="solid" size="sm" className="pointer-events-auto shadow-sm" />}
           >
             {open ? 'Show less' : 'Show more'}
           </Collapsible.Trigger>

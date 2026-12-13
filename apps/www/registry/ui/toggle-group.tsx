@@ -7,8 +7,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 import { Toggle, toggleVariants } from '@/registry/ui/toggle';
 
-// --item-radius is set inline on the parent (see ToggleGroup body) since
-// conditional Tailwind selectors compete with the item's base radius.
 const toggleGroupVariants = cva(['group/toggle-group flex w-fit'], {
   variants: {
     variant: {
@@ -33,8 +31,6 @@ const toggleGroupVariants = cva(['group/toggle-group flex w-fit'], {
     },
   },
   compoundVariants: [
-    // density=none has no padding, but bordered containers still need a
-    // 1px cut so items inscribe inside the container border.
     { variant: ['outline', 'surface'], density: 'none', class: '[--item-rad-cut:1px]' },
     { density: ['compact', 'comfortable'], attached: true, class: 'p-0' },
   ],
@@ -121,11 +117,7 @@ function ToggleGroupItem({
       size={resolvedSize}
       className={cn(
         'shrink-0 focus:z-10 focus-visible:z-10',
-        // --item-radius is set by the parent (see ToggleGroup body).
-        // ! ensures we override Toggle's base rounded-dynamic.
         'rounded-(--item-radius)!',
-        // Attached: middle items lose their inner-side radius so they butt
-        // up against neighbors; first/last keep --item-radius on outer corners.
         'group-data-[attached=true]/toggle-group:group-data-horizontal/toggle-group:not-first:rounded-l-none!',
         'group-data-[attached=true]/toggle-group:group-data-horizontal/toggle-group:not-last:rounded-r-none!',
         'group-data-[attached=true]/toggle-group:group-data-vertical/toggle-group:not-first:rounded-t-none!',

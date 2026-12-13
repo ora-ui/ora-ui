@@ -10,7 +10,6 @@ export default function PreviewCardHero() {
         Ora UI
       </PreviewCardTrigger>
       <PreviewCardContent className="flex flex-col gap-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/ora-ui_logo.png" alt="" className="h-24 w-full rounded-sm object-contain" />
         <div className="flex flex-col gap-1">
           <p className="font-medium">Ora UI</p>

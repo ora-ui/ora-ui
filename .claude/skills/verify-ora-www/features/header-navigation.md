@@ -13,8 +13,8 @@ The sticky site header gives every page a logo link home, a Documentation link, 
 ## How to get to it (user POV)
 
 - Visible at the top of every page except the full-screen splash `/`.
-- Desktop (≥1024px): Documentation link, GitHub, separator, theme toggle (plus Search on /docs).
-- Mobile (<1024px): Search icon (on /docs), menu button, theme toggle.
+- Desktop (≥1024px): Documentation link, GitHub, separator, theme toggle.
+- Mobile (<1024px): menu button, theme toggle.
 
 ## Driving it with drive.mjs
 

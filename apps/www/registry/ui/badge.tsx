@@ -4,9 +4,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/registry/lib/utils';
 
-/**
- * Slots: badge
- */
 const badgeVariants = cva(
   "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[min(var(--radius),max(8px,calc(var(--radius)-10px)))] border border-transparent whitespace-nowrap font-medium text-theme-11 focus-visible:outline-2 focus-visible:outline-neutral-8 [&>svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
   {

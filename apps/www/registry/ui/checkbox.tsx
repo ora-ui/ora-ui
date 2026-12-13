@@ -8,9 +8,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/registry/lib/utils';
 import { CheckboxGroupContext } from './checkbox-group';
 
-/**
- * Slots: checkbox, checkbox-indicator
- */
 const checkboxVariants = cva(
   'group/checkbox relative flex size-4 shrink-0 items-center justify-center rounded-sm border transition-colors',
   {

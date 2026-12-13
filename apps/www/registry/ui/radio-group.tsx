@@ -1,7 +1,3 @@
-/**
- * Slots: radio-group, radio-group-item, radio-group-indicator
- */
-
 'use client';
 
 import * as React from 'react';

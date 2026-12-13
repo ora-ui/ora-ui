@@ -17,6 +17,12 @@ const eslintConfig = defineConfig([
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },
+  {
+    files: ['docs/previews/**'],
+    rules: {
+      '@next/next/no-img-element': 'off',
+    },
+  },
   globalIgnores([
     '.next/**',
     '.next-verify/**',

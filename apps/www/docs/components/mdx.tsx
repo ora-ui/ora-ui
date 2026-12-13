@@ -224,7 +224,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     Tabs: ({ className, ...props }: React.ComponentProps<typeof Tabs>) => (
       <Tabs className={cn('gap-3', className)} {...props} />
     ),
-    TabsList,
+    TabsList: (props: React.ComponentProps<typeof TabsList>) => <TabsList transition {...props} />,
     TabsTab,
     TabsPanel: ({ className, ...props }: React.ComponentProps<typeof TabsPanel>) => (
       <TabsPanel className={cn('flow', className)} {...props} />

@@ -6,7 +6,7 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import { cn } from '@/registry/lib/utils';
 import { CheckIcon, CaretRightIcon as ChevronRightIcon } from '@phosphor-icons/react';
 
-type ContextMenuVariant = 'soft' | 'solid';
+type ContextMenuVariant = 'soft' | 'surface' | 'solid';
 
 interface ContextMenuContextValue {
   variant: ContextMenuVariant;
@@ -26,8 +26,16 @@ const menuContentBaseStyles = [
 
 const itemHighlight = {
   soft: {
-    default: 'focus:bg-theme-a4 focus:text-theme-12 focus:**:text-theme-12',
-    destructive: 'focus:bg-destructive-a4 focus:text-destructive-12 focus:**:text-destructive-12',
+    default:
+      'focus:bg-theme-a3 focus:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)] focus:**:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)]',
+    destructive:
+      'focus:bg-destructive-a3 focus:text-[color:color-mix(in_oklab,var(--destructive-11),var(--destructive-12)_15%)] focus:**:text-[color:color-mix(in_oklab,var(--destructive-11),var(--destructive-12)_15%)]',
+  },
+  surface: {
+    default:
+      'focus:bg-theme-a2 focus:inset-ring focus:inset-ring-theme-a6 focus:text-theme-11 focus:**:text-theme-11',
+    destructive:
+      'focus:bg-destructive-a2 focus:inset-ring focus:inset-ring-destructive-a6 focus:text-destructive-11 focus:**:text-destructive-11',
   },
   solid: {
     default: 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast',
@@ -35,6 +43,14 @@ const itemHighlight = {
       'focus:bg-destructive-9 focus:text-destructive-contrast focus:**:text-destructive-contrast',
   },
 } as const;
+
+const subTriggerHighlight: Record<ContextMenuVariant, string> = {
+  soft: 'focus:bg-theme-a3 focus:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)] data-popup-open:bg-theme-a3 data-popup-open:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)] data-open:bg-theme-a3 data-open:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)]',
+  surface:
+    'focus:bg-theme-a2 focus:inset-ring focus:inset-ring-theme-a6 focus:text-theme-11 data-popup-open:bg-theme-a2 data-popup-open:inset-ring data-popup-open:inset-ring-theme-a6 data-popup-open:text-theme-11 data-open:bg-theme-a2 data-open:inset-ring data-open:inset-ring-theme-a6 data-open:text-theme-11',
+  solid:
+    'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast',
+};
 
 const menuItemBaseStyles = [
   'relative flex cursor-default items-center gap-1.5 rounded-(--menu-item-radius) px-3 py-0.75 text-sm text-neutral-12 outline-hidden select-none',
@@ -150,13 +166,7 @@ function ContextMenuSubTrigger({
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      className={cn(
-        menuItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-theme-9 focus:text-theme-contrast data-popup-open:bg-theme-9 data-popup-open:text-theme-contrast data-open:bg-theme-9 data-open:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 data-popup-open:bg-theme-a5 data-popup-open:text-theme-12 data-open:bg-theme-a5 data-open:text-theme-12',
-        className
-      )}
+      className={cn(menuItemBaseStyles, subTriggerHighlight[menuVariant], className)}
       {...props}
     >
       {children}
@@ -202,13 +212,7 @@ function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
-      className={cn(
-        menuIndicatorItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
-        className
-      )}
+      className={cn(menuIndicatorItemBaseStyles, itemHighlight[menuVariant].default, className)}
       checked={checked}
       {...props}
     >
@@ -241,13 +245,7 @@ function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       data-inset={inset}
-      className={cn(
-        menuIndicatorItemBaseStyles,
-        menuVariant === 'solid'
-          ? 'focus:bg-theme-9 focus:text-theme-contrast focus:**:text-theme-contrast'
-          : 'focus:bg-theme-a5 focus:text-theme-12 focus:**:text-theme-12',
-        className
-      )}
+      className={cn(menuIndicatorItemBaseStyles, itemHighlight[menuVariant].default, className)}
       {...props}
     >
       <span

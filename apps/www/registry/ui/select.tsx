@@ -6,7 +6,7 @@ import { CheckIcon, CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react';
 
 import { cn } from '@/registry/lib/utils';
 
-type SelectVariant = 'soft' | 'solid';
+type SelectVariant = 'soft' | 'surface' | 'solid';
 type SelectIconPosition = 'start' | 'end';
 type SelectDensity = 'none' | 'compact' | 'comfortable';
 
@@ -28,17 +28,12 @@ const densityPad: Record<SelectDensity, string> = {
   comfortable: 'p-1',
 };
 
-// alignItemWithTrigger aligns ItemText.left with SelectValue.left. Total item
-// text offset = popup_pad + group_pad + item_pl. Trigger value offset =
-// button px (12). Density shifts that balance; compensate on positioner.
 const iconStartPositionerShift: Record<SelectDensity, string> = {
   none: '',
   compact: 'translate-x-1',
   comfortable: 'translate-x-2',
 };
 
-// For iconEnd, item pl-1.5 (6) vs trigger px-3 (12) leaves a -6 base
-// difference. Density adds to text offset symmetrically around compact.
 const iconEndPositionerShift: Record<SelectDensity, string> = {
   none: '-translate-x-1',
   compact: '',
@@ -154,6 +149,14 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
   );
 }
 
+const itemHighlight: Record<SelectVariant, string> = {
+  soft: 'data-highlighted:bg-theme-a3 data-highlighted:text-[color:color-mix(in_oklab,var(--theme-11),var(--theme-12)_15%)]',
+  surface:
+    'data-highlighted:bg-theme-a2 data-highlighted:inset-ring data-highlighted:inset-ring-theme-a6 data-highlighted:text-theme-11',
+  solid:
+    'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast',
+};
+
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
   const { variant, iconPosition } = React.useContext(SelectContext);
   const iconStart = iconPosition === 'start';
@@ -165,9 +168,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         'relative flex w-full cursor-default items-center gap-1.5 h-7 text-sm text-neutral-12 outline-hidden select-none',
         'rounded-(--menu-item-radius)',
         iconStart ? 'pl-7 pr-2' : 'pl-1.5 pr-8',
-        variant === 'solid'
-          ? 'data-highlighted:bg-theme-9 data-highlighted:text-theme-contrast data-highlighted:**:text-theme-contrast'
-          : 'data-highlighted:bg-theme-a4 data-highlighted:text-theme-12',
+        itemHighlight[variant],
         'data-disabled:pointer-events-none data-disabled:opacity-50',
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className

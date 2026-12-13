@@ -93,7 +93,8 @@ test('the mobile drawer shows Components and no Documentation link', async ({ pa
   await expect(drawer.getByRole('link', { name: 'Documentation' })).toHaveCount(0);
 });
 
-test('searching "Button" from a component page opens /components/button', async ({ page }) => {
+// The header search is hidden until its trigger and dialog are restyled.
+test.skip('searching "Button" from a component page opens /components/button', async ({ page }) => {
   await page.goto('/components/dialog');
 
   await page.getByRole('banner').getByRole('button', { name: 'Search' }).click();
