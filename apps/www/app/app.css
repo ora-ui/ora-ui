@@ -4,4 +4,55 @@
   --header-height: 48px;
   --breakpoint-max-layout-width: 89rem;
   --root-layout-padding: 3rem;
+  /*
+   * Docs panels sit 4px outside the controls inside them, so their radius is
+   * the control radius plus that inset. Radius none stays square, and Full
+   * caps at 14px instead of a pill.
+   */
+  --radius-panel: calc(min(var(--radius), 10px) + min(var(--radius), 4px));
+
+  --flow-block: 16px;
+  --flow-text: 12px;
+  --flow-after-heading: 12px;
+  --flow-h2: 40px;
+  --flow-h3: 48px;
+  --flow-h4: 24px;
+  --flow-after-h2: 20px;
+  --flow-rule: 80px;
+}
+
+/*
+ * A flow container owns the space between its direct children. Each child
+ * gets a top margin picked by what sits before it, and none of its own, so
+ * margins never collapse into each other. Later rules win their ties.
+ */
+@layer components {
+  .flow > * {
+    margin-block: 0;
+  }
+  .flow > * + * {
+    margin-top: var(--flow-block);
+  }
+  .flow > :is(p, ul, ol, blockquote) + :is(p, ul, ol, blockquote) {
+    margin-top: var(--flow-text);
+  }
+  .flow > :is(h2, h3, h4, h5, h6) + * {
+    margin-top: var(--flow-after-heading);
+  }
+  .flow > * + h2 {
+    margin-top: var(--flow-h2);
+  }
+  .flow > * + h3 {
+    margin-top: var(--flow-h3);
+  }
+  .flow > * + :is(h4, h5, h6) {
+    margin-top: var(--flow-h4);
+  }
+  .flow > h2 + * {
+    margin-top: var(--flow-after-h2);
+  }
+  .flow > hr,
+  .flow > hr + * {
+    margin-top: var(--flow-rule);
+  }
 }

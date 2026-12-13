@@ -65,8 +65,29 @@ function renderEntries(slugs: string[], dir: string): string {
   ].join('\n');
 }
 
+/*
+ * Sidebar sections in order. A page not named here lands in Components, the
+ * last section.
+ */
+const SECTIONS: [title: string, slugs: ReadonlySet<string>][] = [
+  ['Getting Started', new Set(['introduction'])],
+  ['Layout', new Set(['box', 'center', 'flex', 'grid'])],
+  ['Typography', new Set(['typography'])],
+];
+
 function renderMeta(slugs: string[]): string {
-  return JSON.stringify({ title: 'Components', pages: slugs }, null, 2) + '\n';
+  const named = (slug: string) => SECTIONS.some(([, members]) => members.has(slug));
+  const sections: [string, string[]][] = [
+    ...SECTIONS.map(([title, members]): [string, string[]] => [
+      title,
+      slugs.filter((slug) => members.has(slug)),
+    ]),
+    ['Components', slugs.filter((slug) => !named(slug))],
+  ];
+  const pages = sections.flatMap(([title, members]) =>
+    members.length > 0 ? [`---${title}---`, ...members] : []
+  );
+  return JSON.stringify({ title: 'Components', pages }, null, 2) + '\n';
 }
 
 export function createSpecs(wwwRoot: string): ListSpec[] {

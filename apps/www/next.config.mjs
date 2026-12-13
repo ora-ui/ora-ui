@@ -9,6 +9,14 @@ const nextConfig = {
       root: import.meta.dirname,
     },
   },
+  async redirects() {
+    return [
+      { source: '/docs/components/:name', destination: '/components/:name', permanent: true },
+      { source: '/docs', destination: '/components', permanent: true },
+      { source: '/docs/:path*', destination: '/components', permanent: true },
+      { source: '/specimens', destination: '/components', permanent: true },
+    ];
+  },
 };
 
 const withMDX = createMDX();

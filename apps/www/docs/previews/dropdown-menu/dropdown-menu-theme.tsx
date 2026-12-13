@@ -10,10 +10,10 @@ import {
   DropdownMenuTrigger,
 } from '@/registry/ui/dropdown-menu';
 
-function EditMenu({ theme }: { theme?: string }) {
+function EditMenu({ theme, children }: { theme?: string; children: string }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline">Edit</Button>} />
+      <DropdownMenuTrigger render={<Button variant="outline">{children}</Button>} />
       <DropdownMenuContent align="start" data-theme={theme}>
         <DropdownMenuGroup>
           <DropdownMenuItem>Cut</DropdownMenuItem>
@@ -31,11 +31,11 @@ function EditMenu({ theme }: { theme?: string }) {
 }
 
 export function DropdownMenuGray() {
-  return <EditMenu />;
+  return <EditMenu>Gray</EditMenu>;
 }
 
 export function DropdownMenuAccent() {
-  return <EditMenu theme="accent" />;
+  return <EditMenu theme="accent">Accent</EditMenu>;
 }
 
 export default DropdownMenuGray;

@@ -1,7 +1,7 @@
 import { defineDocs, defineConfig } from 'fumadocs-mdx/config';
 
 export const docs = defineDocs({
-  dir: 'docs/content',
+  dir: 'docs/content/components',
 });
 
 export default defineConfig({
