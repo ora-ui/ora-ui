@@ -45,7 +45,7 @@ function FruitCombobox({ theme }: { theme?: string }) {
   );
 }
 
-export function ComboboxGray() {
+export function ComboboxNeutral() {
   return <FruitCombobox />;
 }
 
@@ -53,4 +53,4 @@ export function ComboboxAccent() {
   return <FruitCombobox theme="accent" />;
 }
 
-export default ComboboxGray;
+export default ComboboxNeutral;

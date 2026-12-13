@@ -22,8 +22,8 @@
 }
 
 :root {
-  --shiki-light-bg: var(--gray-2);
-  --shiki-dark-bg: var(--gray-2);
+  --shiki-light-bg: var(--neutral-2);
+  --shiki-dark-bg: var(--neutral-2);
 }
 
 pre.shiki code span {
@@ -51,7 +51,7 @@ pre.shiki code .line:last-child:empty {
 
 @layer base {
   body {
-    @apply bg-background text-gray-12;
+    @apply bg-background text-neutral-12;
   }
 }
 

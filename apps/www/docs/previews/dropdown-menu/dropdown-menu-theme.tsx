@@ -30,12 +30,12 @@ function EditMenu({ theme, children }: { theme?: string; children: string }) {
   );
 }
 
-export function DropdownMenuGray() {
-  return <EditMenu>Gray</EditMenu>;
+export function DropdownMenuNeutral() {
+  return <EditMenu>Neutral</EditMenu>;
 }
 
 export function DropdownMenuAccent() {
   return <EditMenu theme="accent">Accent</EditMenu>;
 }
 
-export default DropdownMenuGray;
+export default DropdownMenuNeutral;

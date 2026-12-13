@@ -7,7 +7,7 @@
     "button-theme/destructive": ["color-contrast"],
     "switch-hero/hero": ["aria-toggle-field-name"],
     "switch-theme/accent": ["aria-toggle-field-name"],
-    "switch-theme/gray": ["aria-toggle-field-name"]
+    "switch-theme/neutral": ["aria-toggle-field-name"]
   },
   "light": {
     "badge-hero/hero": ["color-contrast"],
@@ -21,6 +21,6 @@
     "button-theme/destructive": ["color-contrast"],
     "switch-hero/hero": ["aria-toggle-field-name"],
     "switch-theme/accent": ["aria-toggle-field-name"],
-    "switch-theme/gray": ["aria-toggle-field-name"]
+    "switch-theme/neutral": ["aria-toggle-field-name"]
   }
 }

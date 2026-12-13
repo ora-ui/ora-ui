@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { SCALES as RADIX_SCALES } from './radix-scales.mjs';
 import { buildRamp, hexToOklch, hexToRgb, oklchToHex, oklchToSrgb } from './ramp.mjs';
 
 const themeDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../registry/theme');
@@ -19,7 +20,8 @@ const HUES = {
   yellow: hex(0.867, 0.176, 90.669),
 };
 
-const FIXED_ROLES = ['gray', 'destructive'];
+const FIXED_ROLES = ['neutral', 'destructive'];
+const COLOUR_NAMES = new Set([...Object.keys(HUES), ...Object.keys(RADIX_SCALES.light)]);
 
 const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -84,6 +86,9 @@ function parseConfig({ roles, contrastByDefault }) {
     ...names
       .filter((r) => !/^[a-z][a-z0-9-]*$/.test(r) || r === 'theme')
       .map((r) => `"${r}" can't be a role name`),
+    ...names
+      .filter((r) => COLOUR_NAMES.has(r))
+      .map((r) => `"${r}" names a colour. Name a role for its job, such as neutral or accent`),
     ...Object.entries(roles)
       .filter(([, hue]) => !(hue in HUES))
       .map(([r, hue]) => `${r}: no hue named "${hue}"`),
@@ -113,11 +118,11 @@ export function buildCss(config) {
       ['--background', toOklch(backgrounds.light)],
       ['--panel', 'var(--background)'],
       ...appearance('light'),
-      ...pointThemeAt('gray'),
+      ...pointThemeAt('neutral'),
     ]),
     rule('.dark', [
       ['--background', toOklch(backgrounds.dark)],
-      ['--panel', 'var(--gray-2)'],
+      ['--panel', 'var(--neutral-2)'],
       ...appearance('dark'),
     ]),
     ...Object.keys(roles).map((role) => rule(`[data-theme='${role}']`, pointThemeAt(role))),

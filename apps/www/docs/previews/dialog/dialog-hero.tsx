@@ -25,13 +25,13 @@ export default function DialogHero() {
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-1.5 px-6">
-          <label htmlFor="playlist-name" className="text-sm font-medium text-gray-12">
+          <label htmlFor="playlist-name" className="text-sm font-medium text-neutral-12">
             Name
           </label>
           <input
             id="playlist-name"
             placeholder="My playlist"
-            className="h-9 w-full rounded-md border border-gray-a7 bg-gray-a3 px-3 text-sm text-gray-12 placeholder:text-gray-11 outline-none focus:ring-2 focus:ring-gray-8"
+            className="h-9 w-full rounded-md border border-neutral-a7 bg-neutral-a3 px-3 text-sm text-neutral-12 placeholder:text-neutral-11 outline-none focus:ring-2 focus:ring-neutral-8"
           />
         </div>
         <DialogFooter>

@@ -221,9 +221,9 @@ if yours differs.
 
 1. **Types**: variant and other unions.
 2. **cva definitions** using the twelve-step role scales (`bg-theme-9`,
-   `text-gray-12`, `border-gray-a7`) at the step for each use (see
+   `text-neutral-12`, `border-neutral-a7`) at the step for each use (see
    [ADR-0014](../../../docs/adr/0014-twelve-step-scales.md)). Use
-   `theme-*` where the archetype reads the theme, `gray-*` elsewhere.
+   `theme-*` where the archetype reads the theme, `neutral-*` elsewhere.
    The scaffold leaves variant classes empty.
 3. **Context** (if any), with defaults matching the root's defaults.
 4. **Parts**: wrap the Base UI part, set `data-slot="<name>-<part>"`,

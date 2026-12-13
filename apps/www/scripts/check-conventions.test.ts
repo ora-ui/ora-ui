@@ -78,13 +78,15 @@ describe('check-conventions', () => {
   it('flags old role names, old 50 to 950 steps and old step variables', () => {
     component(
       'chip',
-      chip('bg-solid hover:text-primary border-border-subtle bg-gray-a200 bg-(--destructive-500)')
+      chip(
+        'bg-solid hover:text-primary border-border-subtle bg-neutral-a200 bg-(--destructive-500)'
+      )
     );
     expect(keys()).toEqual([
       'chip:old-colour:bg-solid',
       'chip:old-colour:text-primary',
       'chip:old-colour:border-border-subtle',
-      'chip:old-colour:bg-gray-a200',
+      'chip:old-colour:bg-neutral-a200',
       'chip:old-colour:bg-(--destructive-500)',
     ]);
   });
@@ -108,12 +110,12 @@ describe('check-conventions', () => {
   });
 
   it('flags text in steps 2 to 5 and alpha step 1', () => {
-    component('chip', chip('text-gray-3 text-destructive-a5 text-theme-4 text-gray-a1'));
+    component('chip', chip('text-neutral-3 text-destructive-a5 text-theme-4 text-neutral-a1'));
     expect(keys()).toEqual([
-      'chip:faint-text:text-gray-3',
+      'chip:faint-text:text-neutral-3',
       'chip:faint-text:text-destructive-a5',
       'chip:faint-text:text-theme-4',
-      'chip:faint-text:text-gray-a1',
+      'chip:faint-text:text-neutral-a1',
     ]);
   });
 
@@ -121,7 +123,7 @@ describe('check-conventions', () => {
     component(
       'chip',
       chip(
-        'bg-gray-12 text-gray-1 bg-destructive-9 text-destructive-contrast bg-theme-9 text-theme-contrast border-gray-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
+        'bg-neutral-12 text-neutral-1 bg-destructive-9 text-destructive-contrast bg-theme-9 text-theme-contrast border-neutral-a7 bg-panel text-sm border-solid outline-hidden shadow-md'
       )
     );
     expect(keys()).toEqual([]);

@@ -20,7 +20,7 @@ export default async function Page(props: PageProps) {
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">{page.data.title}</h1>
           {page.data.description && (
-            <p className="text-base text-gray-11">{page.data.description}</p>
+            <p className="text-base text-neutral-11">{page.data.description}</p>
           )}
         </div>
         <div className="flow w-full flex-1">

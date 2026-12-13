@@ -9,7 +9,7 @@ interface ComponentPreviewProps {
 
 export async function ComponentPreview({ name, select }: ComponentPreviewProps) {
   const entry = registry[name];
-  if (!entry) return <p className="text-sm text-gray-11">Preview not found: {name}</p>;
+  if (!entry) return <p className="text-sm text-neutral-11">Preview not found: {name}</p>;
 
   return <ExampleCard section={toSection(entry, select)} />;
 }

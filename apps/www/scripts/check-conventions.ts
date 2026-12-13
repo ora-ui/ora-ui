@@ -102,7 +102,7 @@ function fileRule(
   };
 }
 
-const ROLE_SCALES = 'gray|accent|success|warning|destructive|theme';
+const ROLE_SCALES = 'neutral|accent|success|warning|destructive|theme';
 
 const OLD_ROLES = new Set([
   'active',
@@ -141,7 +141,7 @@ const OLD_ROLES = new Set([
 const OLD_STEP = new RegExp(`^(${ROLE_SCALES})-a?(50|[1-9]00|950)$`);
 const FAINT_STEP = new RegExp(`^(${ROLE_SCALES})-(a?[2-5]|a1)$`);
 const HUE =
-  /^(slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
+  /^(slate|gray|zinc|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(-|$)/;
 const RENAMABLE_ROLE = /^(accent|success|warning)-/;
 const COLOUR_UTILITY =
   /^(bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|outline|fill|stroke|divide|placeholder|caret|accent|decoration|shadow|inset-shadow|from|via|to)-(.+)$/;
@@ -244,19 +244,19 @@ const RULES: Record<RuleId, Rule> = {
       OLD_STEP.test(colour) ||
       (OLD_ROLES.has(colour) && !(colour === 'solid' && LINE_STYLE_UTILITIES.has(utility))),
     (part) => `${part} uses a colour name from before the twelve-step scales`,
-    'use a role scale step, such as bg-theme-9, text-gray-11 or border-gray-a7'
+    'use a role scale step, such as bg-theme-9, text-neutral-11 or border-neutral-a7'
   ),
   'hue-name': colourRule(
     'hue-name',
     ({ colour }) => HUE.test(colour),
     (part) => `${part} names a hue`,
-    'use theme, which data-theme points at a role, or gray or destructive'
+    'use theme, which data-theme points at a role, or neutral or destructive'
   ),
   'renamable-role': colourRule(
     'renamable-role',
     ({ colour }) => RENAMABLE_ROLE.test(colour),
     (part) => `${part} reads a role that a project can rename`,
-    'use theme and let data-theme choose the role. Components read only theme, gray and destructive by name'
+    'use theme and let data-theme choose the role. Components read only theme, neutral and destructive by name'
   ),
   'faint-text': colourRule(
     'faint-text',

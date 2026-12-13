@@ -1,7 +1,7 @@
 import { Button } from '@/registry/ui/button';
 
-export function ButtonGray() {
-  return <Button>Gray</Button>;
+export function ButtonNeutral() {
+  return <Button>Neutral</Button>;
 }
 
 export function ButtonAccent() {
@@ -12,4 +12,4 @@ export function ButtonDestructive() {
   return <Button data-theme="destructive">Destructive</Button>;
 }
 
-export default ButtonGray;
+export default ButtonNeutral;

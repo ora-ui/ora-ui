@@ -47,7 +47,7 @@ function Sidebar({ className, children, ...props }: SidebarProps) {
       data-slot="sidebar"
       data-collapsed={collapsed}
       className={cn(
-        'flex h-full w-64 shrink-0 flex-col border-r border-gray-a6 bg-background',
+        'flex h-full w-64 shrink-0 flex-col border-r border-neutral-a6 bg-background',
         collapsed && 'w-0 overflow-hidden',
         className
       )}
@@ -82,7 +82,7 @@ function SidebarFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElem
   return (
     <div
       data-slot="sidebar-footer"
-      className={cn('flex shrink-0 flex-col gap-2 border-t border-gray-a6 px-3 py-4', className)}
+      className={cn('flex shrink-0 flex-col gap-2 border-t border-neutral-a6 px-3 py-4', className)}
       {...props}
     />
   );
@@ -108,7 +108,7 @@ function SidebarGroupLabel({
   return (
     <div
       data-slot="sidebar-group-label"
-      className={cn('py-1.5 text-sm  text-gray-11', className)}
+      className={cn('py-1.5 text-sm  text-neutral-11', className)}
       {...props}
     >
       {children}
@@ -139,8 +139,8 @@ function SidebarItem({ className, asChild = false, active, ...props }: SidebarIt
       data-slot="sidebar-item"
       data-active={active}
       className={cn(
-        'flex items-center gap-2 rounded-md px-2 py-1.5 pl-4 text-sm text-gray-12 not-data-active:hover:bg-gray-a4/60',
-        active && 'bg-gray-a5/60',
+        'flex items-center gap-2 rounded-md px-2 py-1.5 pl-4 text-sm text-neutral-12 not-data-active:hover:bg-neutral-a4/60',
+        active && 'bg-neutral-a5/60',
         className
       )}
       {...props}

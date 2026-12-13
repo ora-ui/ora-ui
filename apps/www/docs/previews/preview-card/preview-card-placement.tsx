@@ -13,7 +13,7 @@ function PreviewCardOnSide({ side, children }: { side: Side; children: string })
       </PreviewCardTrigger>
       <PreviewCardContent side={side} className="flex flex-col gap-1">
         <p className="font-medium">Ora UI</p>
-        <p className="text-gray-11">
+        <p className="text-neutral-11">
           Styled primitives and composable patterns for building accessible interfaces.
         </p>
       </PreviewCardContent>

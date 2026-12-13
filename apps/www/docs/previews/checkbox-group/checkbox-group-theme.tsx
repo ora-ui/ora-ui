@@ -7,7 +7,7 @@ const GENRES = [
   { value: 'hip-hop', label: 'Hip-Hop' },
 ];
 
-export function CheckboxGroupGray() {
+export function CheckboxGroupNeutral() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-medium text-foreground">Pick a genre</p>
@@ -39,4 +39,4 @@ export function CheckboxGroupAccent() {
   );
 }
 
-export default CheckboxGroupGray;
+export default CheckboxGroupNeutral;

@@ -40,7 +40,7 @@ function EditMenubar({ theme }: { theme?: string }) {
   );
 }
 
-export function MenubarGray() {
+export function MenubarNeutral() {
   return <EditMenubar />;
 }
 
@@ -48,4 +48,4 @@ export function MenubarAccent() {
   return <EditMenubar theme="accent" />;
 }
 
-export default MenubarGray;
+export default MenubarNeutral;

@@ -23,7 +23,7 @@ pre-commit hook and in CI. It fails when a component breaks one of these:
   each component has all three.
 - [Theme](#theme): classes use the role scales. A colour name from
   before [ADR-0014](../adr/0014-twelve-step-scales.md) (`bg-solid`,
-  `bg-gray-a200`), a hue name (`bg-blue-9`), and text in steps 2 to 5
+  `bg-neutral-a200`), a hue name (`bg-blue-9`, `bg-gray-9`), and text in steps 2 to 5
   each fail. The old-name rule is temporary and goes once no open branch
   uses the old names.
 
@@ -94,24 +94,24 @@ on the component or any ancestor:
 <section data-theme="success">...</section>
 ```
 
-The root theme is `gray`, so an untouched page is neutral. The roles are
-`gray`, `accent`, `success`, `warning` and `destructive`. Each is also a
+The root theme is `neutral`, so an untouched page is neutral. The roles are
+`neutral`, `accent`, `success`, `warning` and `destructive`. Each is also a
 fixed scale that ignores `data-theme` (see
 [ADR-0014](../adr/0014-twelve-step-scales.md)).
 
 - Actions, selection controls, list popups and status displays read
   `theme-*`.
-- Text fields, overlays, disclosures and layout read `gray-*` only. Text
+- Text fields, overlays, disclosures and layout read `neutral-*` only. Text
   fields show errors through the invalid state, which reads
   `destructive-*`.
 - Colour that must not follow the theme (a delete confirmation) reads
-  `gray-*` or `destructive-*` directly. A project can rename the other
+  `neutral-*` or `destructive-*` directly. A project can rename the other
   roles in `registry/theme/scales.config.json`, so components never read
   them by name. The `renamable-role` conventions rule checks this.
 
 **Active state only.** Toggle uses the theme only while pressed, and
 Checkbox only while checked or indeterminate, so the idle state stays
-gray. A slider track will do the same.
+neutral. A slider track will do the same.
 
 **Portaled popups.** `data-theme` reaches a popup only through the DOM,
 and a popup renders in a portal outside its trigger's tree. Set

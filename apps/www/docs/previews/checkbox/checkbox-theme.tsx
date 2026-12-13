@@ -1,6 +1,6 @@
 import { Checkbox } from '@/registry/ui/checkbox';
 
-export function CheckboxGray() {
+export function CheckboxNeutral() {
   return (
     <label className="flex items-center gap-2">
       <Checkbox defaultChecked />
@@ -18,4 +18,4 @@ export function CheckboxAccent() {
   );
 }
 
-export default CheckboxGray;
+export default CheckboxNeutral;
