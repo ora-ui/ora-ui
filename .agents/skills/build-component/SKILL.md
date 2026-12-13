@@ -254,11 +254,14 @@ EntrySchema`, types in `apps/www/playground/lib/types.ts`). Put
    pnpm --filter www typecheck
    pnpm --filter www lint
    pnpm --filter www check:conventions
-   pnpm --filter www exec playwright test tests/previews.spec.ts
+   pnpm --filter www a11y <name>
    ```
 
-   The last one renders every docs preview and runs axe on it. It
-   picks a free port, so it runs beside other sessions.
+   The last one renders the component's docs previews and runs axe on
+   them. It builds the site first, so it takes about half a minute, and it
+   picks a free port, so it runs beside other sessions. `<name>` is the
+   component folder (`badge`) or one preview file (`badge-hero`). With
+   no name it checks whatever changed since `origin/develop`.
 
 4. **Report** what you built, what you inferred versus what the user
    confirmed, and anything that needs an eye test in the playground

@@ -1,8 +1,15 @@
 name: Playwright Tests
 on:
   push:
-    branches: [main, 'release/*']
+    branches: [main, develop, 'release/*']
   pull_request:
+    paths:
+      - 'apps/www/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.npmrc'
+      - '.github/workflows/playwright.yml'
   workflow_dispatch:
 
 jobs:
@@ -11,6 +18,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v3
         with:
@@ -18,6 +27,26 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Select previews
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          result=$(pnpm --filter www exec tsx scripts/affected-previews.cli.ts "$BASE_SHA")
+          echo "$result"
+          if [ "$(jq -r .kind <<<"$result")" = some ]; then
+            echo "ORA_PREVIEWS=$(jq -r '.previews | join(",")' <<<"$result")" >> "$GITHUB_ENV"
+          fi
+          {
+            echo '### Previews checked'
+            if [ "$(jq -r .kind <<<"$result")" = all ]; then
+              echo "All previews: $(jq -r .reason <<<"$result")"
+            elif [ "$(jq '.previews | length' <<<"$result")" = 0 ]; then
+              echo 'None. No changed file reaches a preview.'
+            else
+              jq -r '.because | to_entries[] | "- `\(.key)`: \(.value)"' <<<"$result"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Get Playwright version
         id: playwright-version
         run: echo "version=$(pnpm --filter www exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
