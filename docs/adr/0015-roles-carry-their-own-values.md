@@ -63,8 +63,8 @@ checks. That is a separate decision.
 - `scales.css` drops from 783 lines to 655 and holds no hex.
 - Every colour resolves to the same sRGB value as before, in all 36
   combinations of light or dark, theme and contrast mode. A Playwright
-  harness compared 5,472 computed colours, with a worst channel delta of
-  0.44/255, below one byte.
+  harness compared 5,472 computed colours. Every one has the same 8-bit
+  value as before.
 - Classes and variables named `gray-*` are now `neutral-*`, and
   `data-theme="gray"` is `data-theme="neutral"`. The codemod at
   `apps/www/scripts/codemods/neutral-role.mjs` did the rename and can be

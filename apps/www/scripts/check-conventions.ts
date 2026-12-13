@@ -242,6 +242,7 @@ const RULES: Record<RuleId, Rule> = {
     'old-colour',
     ({ utility, colour }) =>
       OLD_STEP.test(colour) ||
+      colour.startsWith('scale-') ||
       (OLD_ROLES.has(colour) && !(colour === 'solid' && LINE_STYLE_UTILITIES.has(utility))),
     (part) => `${part} uses a colour name from before the twelve-step scales`,
     'use a role scale step, such as bg-theme-9, text-neutral-11 or border-neutral-a7'

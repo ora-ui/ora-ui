@@ -44,7 +44,8 @@ export function toOklch(hexColour) {
   };
   const bytes = hexToRgb(rgb);
   const exact = (lch) => oklchToSrgb(lch).every((v, i) => Math.abs(v * 255 - bytes[i]) < 0.25);
-  const shortest = [3, 4, 5, 6].map(at).find(exact) ?? at(7);
+  const shortest = [3, 4, 5, 6, 7].map(at).find(exact);
+  if (!shortest) throw new Error(`${hexColour} has no exact oklch form at 7 digits`);
   return `oklch(${shortest.l} ${shortest.c} ${shortest.h}${alpha < 1 ? ` / ${round(alpha, 3)}` : ''})`;
 }
 

@@ -79,7 +79,7 @@ describe('check-conventions', () => {
     component(
       'chip',
       chip(
-        'bg-solid hover:text-primary border-border-subtle bg-neutral-a200 bg-(--destructive-500)'
+        'bg-solid hover:text-primary border-border-subtle bg-neutral-a200 bg-(--destructive-500) bg-(--scale-green-9)'
       )
     );
     expect(keys()).toEqual([
@@ -88,6 +88,7 @@ describe('check-conventions', () => {
       'chip:old-colour:border-border-subtle',
       'chip:old-colour:bg-neutral-a200',
       'chip:old-colour:bg-(--destructive-500)',
+      'chip:old-colour:bg-(--scale-green-9)',
     ]);
   });
 
