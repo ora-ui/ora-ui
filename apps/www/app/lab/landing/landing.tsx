@@ -309,12 +309,25 @@ export function Landing() {
   };
   const sw = footprint(switchMeta);
 
+  // Where the stage overflows the viewport (a portrait phone sees about a third of its width), it
+  // scrolls, so every piece can be reached. It opens centred, where the cover crop used to sit.
+  const viewport = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const v = viewport.current;
+    if (!v) return;
+    v.scrollLeft = (v.scrollWidth - v.clientWidth) / 2;
+    v.scrollTop = (v.scrollHeight - v.clientHeight) / 2;
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[rgb(226,229,235)] dark:bg-[rgb(17,18,21)]">
-      {/* The stage covers the viewport like object-fit: cover, so sprites keep their place on the plate.
-          It waits for the theme to be known, so a dark visitor never sees the light art first. */}
+    <div
+      ref={viewport}
+      className="fixed inset-0 z-50 overflow-auto overscroll-contain bg-[rgb(226,229,235)] [scrollbar-width:none] dark:bg-[rgb(17,18,21)] [&::-webkit-scrollbar]:hidden"
+    >
+      {/* The stage covers the viewport at least, like object-fit: cover, so sprites keep their place on
+          the plate. It waits for the theme to be known, so a dark visitor never sees the light art first. */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
+        className="relative transition-opacity duration-300"
         style={{
           width: `max(100vw, ${(100 * W) / H}dvh)`,
           aspectRatio: `${W} / ${H}`,
