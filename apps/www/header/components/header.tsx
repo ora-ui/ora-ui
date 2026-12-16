@@ -1,6 +1,7 @@
 'use client';
 
 import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { Logo } from '../assets/logo';
 import { cn } from '@/registry/lib/utils';
@@ -52,7 +53,12 @@ function HeaderMobileActions() {
   );
 }
 
+// Full-screen pages that bring their own navigation.
+const BARE_ROUTES = ['/lab/landing'];
+
 export function Header() {
+  const pathname = usePathname();
+  if (BARE_ROUTES.includes(pathname)) return null;
   return (
     <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-dashed border-neutral-a6/50">
       <NextLink href="/">
