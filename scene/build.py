@@ -234,6 +234,18 @@ def svg_mesh(name, d, view_box, width):
     return o
 
 
+def raise_flat(me, height):
+    """Turn a flat mesh into a prism, straight up. The solidify modifier follows vertex normals, and the slivers
+    a filled curve has along its straight edges point theirs anywhere, which notches the prism's side."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    top = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:], use_keep_orig=True)["geom"]
+    bmesh.ops.translate(bm, verts=[v for v in top if isinstance(v, bmesh.types.BMVert)], vec=(0, 0, height))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+
 
 def rounded_rect(w, h, r, cx=0.0, cy=0.0, seg=24):
     """Counter-clockwise outline of a rounded rectangle centred on (cx, cy)."""
@@ -714,10 +726,7 @@ def logo(cx, cy, z, width):
     word.data.size = mark_size
 
     mark = svg_mesh("mark", LOGO_MARK, "0 0 20.071 20", mark_size)
-    sol = mark.modifiers.new("solid", "SOLIDIFY")
-    sol.thickness = BODY * max(1, mark_size / 40)
-    sol.offset = 1
-    sol.use_even_offset = True
+    raise_flat(mark.data, BODY * max(1, mark_size / 40))
     mark.data.materials.clear()
     mark.data.materials.append(material(INK_RGB, rough=0.36, coat=0.3))
 
