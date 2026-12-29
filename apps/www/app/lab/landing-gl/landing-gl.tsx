@@ -100,6 +100,9 @@ const PLACE = Object.fromEntries(
 ) as Record<ButtonName | 'switch', { box: React.CSSProperties; ring: string }>;
 const ROWS = facts.rows.map(footprint);
 
+// A finger doesn't hover, but it enters what it taps all the same.
+const hovers = (e: React.PointerEvent) => e.pointerType !== 'touch';
+
 /** Pointer and keyboard state for one piece. */
 function usePiece() {
   const [hover, setHover] = React.useState(false);
@@ -109,8 +112,9 @@ function usePiece() {
   return {
     state,
     focus,
+    lit: hover || focus, // its cell: a tap presses the piece, but doesn't light the floor
     props: {
-      onPointerEnter: () => setHover(true),
+      onPointerEnter: (e: React.PointerEvent) => setHover(hovers(e)),
       onPointerLeave: () => {
         setHover(false);
         setPressed(false);
@@ -171,12 +175,11 @@ export function LandingGl() {
       github: pieces.github.state,
       browse: pieces.browse.state,
     },
-    lit:
-      sw.state !== 'rest'
-        ? 'switch'
-        : checksHover
-          ? 'checks'
-          : (BUTTONS.find((b) => pieces[b.name].state !== 'rest')?.name ?? null),
+    lit: sw.lit
+      ? 'switch'
+      : checksHover
+        ? 'checks'
+        : (BUTTONS.find((b) => pieces[b.name].lit)?.name ?? null),
   };
 
   const scroller = React.useRef<HTMLDivElement>(null);
@@ -198,7 +201,7 @@ export function LandingGl() {
   return (
     <div
       ref={scroller}
-      className="fixed inset-0 z-50 overflow-auto overscroll-contain bg-[rgb(226,229,235)] [scrollbar-width:none] dark:bg-[rgb(17,18,21)] [&::-webkit-scrollbar]:hidden"
+      className="fixed inset-0 z-50 overflow-auto overscroll-contain bg-[rgb(226,229,235)] [-webkit-tap-highlight-color:transparent] [scrollbar-width:none] dark:bg-[rgb(17,18,21)] [&::-webkit-scrollbar]:hidden"
     >
       <div
         className="relative"
@@ -253,7 +256,7 @@ export function LandingGl() {
         <div
           role="group"
           aria-label="Ora UI is"
-          onPointerEnter={() => setChecksHover(true)}
+          onPointerEnter={(e) => setChecksHover(hovers(e))}
           onPointerLeave={() => setChecksHover(false)}
         >
           {CHECKS.map((label, i) => (
