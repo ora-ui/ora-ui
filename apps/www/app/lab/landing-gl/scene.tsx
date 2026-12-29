@@ -295,7 +295,7 @@ function Pieces({ state, onReady }: { state: SceneState; onReady: () => void }) 
       if (next !== to) moving = true;
       return next;
     };
-    n.dark = step(n.dark, +state.dark, 400);
+    n.dark = +state.dark; // the theme changes at once, like the rest of the site
     n.on = step(n.on, +state.on, 150);
     if (state.lit && state.lit !== n.litPiece) {
       n.litPiece = state.lit;

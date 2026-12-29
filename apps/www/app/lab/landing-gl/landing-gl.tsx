@@ -137,7 +137,7 @@ export function LandingGl() {
   const known = mounted && resolvedTheme !== undefined;
   const dark = known && resolvedTheme === 'dark';
 
-  // The switch slides first, then the theme changes, and the scene's light follows it.
+  // The switch slides first, then the theme changes, the scene with it.
   const [sliding, setSliding] = React.useState<boolean | null>(null);
   const timer = React.useRef<number>(undefined);
   function toggle(on: boolean) {
