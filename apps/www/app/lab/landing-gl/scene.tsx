@@ -11,7 +11,8 @@ import { fragment, vertex } from './shaders';
 
 // The landing scene, live. scene/gl.py bakes the light and exports the pieces; this moves them. Nothing
 // draws unless something changed: every change calls invalidate, and useFrame asks for the next frame
-// only while a value is still on its way.
+// only while a value is still on its way. The leaves' shadow is the exception: it sways for as long as
+// the page is up, about 30 frames a second, and redraws only the patch it falls on.
 
 export type PieceState = 'rest' | 'lit' | 'hover' | 'pressed';
 export const BUTTON_NAMES = ['button', 'docs', 'github', 'browse'] as const;
@@ -166,8 +167,8 @@ function floorGeometry() {
 const DENSER = 2;
 const MAX_DPR = 3;
 const MAX_PIXELS = 12e6;
+const MAX_PIXELS_TOUCH = 5e6;
 function density() {
-  const MAX_PIXELS_TOUCH = 5e6;
   const screen = Math.min(window.devicePixelRatio, MAX_DPR);
   const width = Math.max(window.innerWidth, window.innerHeight * 1.6);
   const affordable = (pixels: number) => Math.sqrt(pixels / (width * (width / 1.6)));
@@ -178,6 +179,39 @@ function density() {
 function onResize(changed: () => void) {
   window.addEventListener('resize', changed);
   return () => window.removeEventListener('resize', changed);
+}
+
+// The leaves sway slowly, so they need fewer frames than the screen has.
+const WIND_WAIT = 25; // ms between a frame and asking for the next: about 30 a second
+const SWING = 0.05; // radians, at the most
+const FLUTTER = 3; // mm, the most a leaf moves by itself
+const SWAY_ROOM = 24; // mm around the shadow that it can reach as it moves
+
+/** How the branch hangs t seconds in: gusts that never quite repeat. */
+function wind(t: number) {
+  const gust = 0.6 + 0.4 * Math.sin(t * 0.23);
+  return [
+    SWING * gust * (0.7 * Math.sin(t * 0.9) + 0.3 * Math.sin(t * 1.57 + 1)),
+    FLUTTER,
+    t * 1.3,
+    t * 1.7,
+  ];
+}
+
+/** The part of the canvas the leaves' shadow can touch, in its own pixels from the bottom left. */
+function leavesPatch(camera: THREE.Camera, width: number, height: number) {
+  const [x0, y0, x1, y1] = facts.leaves;
+  const m = SWAY_ROOM;
+  const at = [
+    [x0 - m, y0 - m],
+    [x1 + m, y0 - m],
+    [x1 + m, y1 + m],
+    [x0 - m, y1 + m],
+  ].map(([x, y]) => new THREE.Vector3(x, y, 0).project(camera));
+  const px = at.map((p) => ((p.x + 1) / 2) * width);
+  const py = at.map((p) => ((p.y + 1) / 2) * height);
+  const [left, bottom] = [Math.floor(Math.min(...px)), Math.floor(Math.min(...py))];
+  return [left, bottom, Math.ceil(Math.max(...px)) - left, Math.ceil(Math.max(...py)) - bottom];
 }
 
 const lamp = (l: Lamp) => new THREE.Vector3(...l.color).multiplyScalar(l.power / Math.PI);
@@ -207,6 +241,8 @@ function Pieces({ state, onReady }: { state: SceneState; onReady: () => void }) 
       uContact: { value: contact },
       uLut: { value: lut },
       uRegion: { value: new THREE.Vector4(...facts.region) },
+      uLeaves: { value: new THREE.Vector4(...facts.leaves) },
+      uWind: { value: new THREE.Vector4() },
       uSunDir: { value: new THREE.Vector3(...themes.light.sunDir) },
       uSun: { value: new THREE.Vector3() },
       uSky: { value: new THREE.Vector3() },
@@ -288,9 +324,38 @@ function Pieces({ state, onReady }: { state: SceneState; onReady: () => void }) 
     buttons: Record<ButtonName, Record<PieceState, number>>;
   }>(null);
 
+  // What the next frame has to draw: everything, unless only the leaves have moved since the last.
+  const whole = React.useRef(true);
+  const breeze = React.useRef({ t: 0, timer: 0, w: 0, h: 0 });
+
   React.useEffect(() => {
+    whole.current = true;
     invalidate();
   }, [state, invalidate, built]);
+
+  React.useEffect(() => {
+    const wind = breeze.current;
+    const canvas = gl.domElement;
+    const again = () => {
+      whole.current = true;
+      invalidate();
+    };
+    // The leaves hold still while the page pans, so that nothing competes with the finger.
+    const hold = () => {
+      window.clearTimeout(wind.timer);
+      wind.timer = window.setTimeout(invalidate, 200);
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    canvas.addEventListener('webglcontextrestored', again);
+    window.addEventListener('scroll', hold, { capture: true, passive: true });
+    reduced.addEventListener('change', again);
+    return () => {
+      canvas.removeEventListener('webglcontextrestored', again);
+      window.removeEventListener('scroll', hold, { capture: true });
+      reduced.removeEventListener('change', again);
+      window.clearTimeout(wind.timer);
+    };
+  }, [gl, invalidate]);
 
   useFrame((_, delta) => {
     const first = !now.current;
@@ -390,9 +455,24 @@ function Pieces({ state, onReady }: { state: SceneState; onReady: () => void }) 
       meshes[`check${i}-off`].visible = !ticked;
     });
 
+    const b = breeze.current;
+    if (!still) b.t += Math.min(delta, 0.05);
+    u.uWind.value.fromArray(still ? [0, 0, 0, 0] : wind(b.t));
+    const { width, height } = gl.domElement;
+    const patch = !whole.current && b.w === width && b.h === height;
+    if (patch) {
+      const ratio = gl.getPixelRatio(); // three wants CSS pixels
+      const [x, y, w, h] = leavesPatch(camera, width, height).map((v) => v / ratio);
+      gl.setScissor(x, y, w, h);
+    }
+    gl.setScissorTest(patch);
     gl.render(scene, camera);
+    Object.assign(b, { w: width, h: height });
+    whole.current = moving;
     if (first) onReady();
+    window.clearTimeout(b.timer);
     if (moving) invalidate();
+    else if (!still) b.timer = window.setTimeout(invalidate, WIND_WAIT);
   }, 1);
 
   return <primitive object={built.root} />;
@@ -430,7 +510,8 @@ export default function Scene({ state, onReady }: { state: SceneState; onReady: 
       frameloop="demand"
       dpr={dpr}
       resize={RESIZE}
-      gl={{ antialias: true, alpha: false, stencil: false }}
+      // The buffer is kept because most frames redraw only the leaves' patch of it.
+      gl={{ antialias: true, alpha: false, stencil: false, preserveDrawingBuffer: true }}
       style={{ pointerEvents: 'none' }}
     >
       <View />

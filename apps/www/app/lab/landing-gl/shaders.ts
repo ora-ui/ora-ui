@@ -42,6 +42,8 @@ uniform vec3 uLook[PARTS];    // roughness, coat, specular
 uniform int uFloor;           // 1 for what lies in the floor: it takes the pieces' shadows
 uniform sampler2D uField, uContact, uLut;
 uniform vec4 uRegion;
+uniform vec4 uLeaves;         // where the leaves' shadow falls: x0, y0, x1, y1
+uniform vec4 uWind;           // the branch's swing in radians, its leaves' flutter in mm, and its two phases
 uniform vec3 uSunDir, uSun, uSky, uGround;
 uniform vec3 uKeyAt, uKey, uFillAt, uFill;
 uniform vec2 uLampR;
@@ -67,6 +69,18 @@ const float PI = 3.14159265;
 float roundBox(vec2 p, vec4 b, float r) {
   vec2 q = abs(p - b.xy) - b.zw + r;
   return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+}
+
+// Sun through the leaves. The branch swings about its root, the box's top right corner, and its leaves
+// flutter, more towards the tip.
+float leaves(vec2 at, vec2 size) {
+  vec2 root = uLeaves.zw;
+  vec2 q = at - root;
+  float out01 = clamp(length(q) / length(uLeaves.zw - uLeaves.xy), 0.0, 1.0);
+  q += uWind.x * out01 * vec2(-q.y, q.x);
+  q += uWind.y * out01 * vec2(sin(uWind.z + q.x * 0.045 + q.y * 0.02), sin(uWind.w - q.x * 0.03 + q.y * 0.05));
+  float s = texture2D(uField, (root + q - uRegion.xy) / size).b;
+  return s * s;
 }
 
 // The moving pieces' shadows: each is a slab, so its shadow is its outline swept along the sun.
@@ -156,8 +170,9 @@ void main() {
 
   vec2 size = uRegion.zw - uRegion.xy;
   // Light reaches a raised point where it would have met the floor: slide along the sun.
-  vec2 field = texture2D(uField, (vP.xy - uSunDir.xy / uSunDir.z * vP.z - uRegion.xy) / size).rg;
-  float sun = field.r * field.r, sky = field.g * field.g;
+  vec2 at0 = vP.xy - uSunDir.xy / uSunDir.z * vP.z;
+  vec2 field = texture2D(uField, (at0 - uRegion.xy) / size).rg;
+  float sun = field.r * field.r * leaves(at0, size), sky = field.g * field.g;
   if (uFloor == 1) {
     vec2 c = texture2D(uContact, (vP.xy - uRegion.xy) / size).rg;
     sun *= c.r * c.r;
