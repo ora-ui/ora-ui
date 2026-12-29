@@ -24,20 +24,20 @@ Mean difference per colour channel, out of 255, at 1440×900:
 
 |                             | Light | Dark |
 | --------------------------- | ----- | ---- |
-| WebGL against Cycles        | 0.81  | 1.17 |
+| WebGL against Cycles        | 0.69  | 1.12 |
 | Today's page against Cycles | 0.82  | 1.05 |
-| WebGL against today's page  | 1.04  | 1.35 |
+| WebGL against today's page  | 0.93  | 1.26 |
 
 Where WebGL is still visibly off:
 
 - **Toy bricks, light theme.** The studs cast no shadow on the brick, so the white brick looks almost smooth and the blue one too pale.
-- **Logo tile.** Its bottom edge has a few one-pixel notches at 2x.
 - **Input fields.** The sheen at their left end is up to about 13/255 too dark.
 
 ## The trouble spots from the issue
 
 - **Moving parts against baked shadows.** Solved. Only the fixed pieces' shadows are baked. The shader works out the shadow of each moving piece from its outline.
 - **Thin dashes and hatching.** Solved. MSAA alone isn't enough, so the shader calculates how much of each pixel a stroke covers. The lines are as clean as the plate's.
+- **Edges.** MSAA alone leaves the tilted edges and the thin lit rims stair-stepped. The canvas is drawn at up to twice the screen's density, capped at 3x and 12 million pixels, and scaled down. Touch devices skip this.
 - **Depth of field.** Drop it. Turning it off in Cycles changes the image by 0.004/255 on average and 6/255 at most.
 - **AgX.** three's `AgXToneMapping` doesn't match Blender's "Medium High Contrast": the dark floor comes out at 30/34/40 instead of 18/21/25. A 20 KB lookup table exported from Blender's own colour config fixes it.
 - **Overlay.** The invisible Ora controls sit within 0.1 px of where they are today. Hover, press, focus, checkboxes and the switch all work.
@@ -67,22 +67,23 @@ For today's page the last two rows are its LCP, which is a late sprite and not t
 
 Links work before WebGL is live, but hover, press and switch states don't show. Part of the wait can be avoided: the 3D code is only requested once the page has hydrated, the geometry after that, and the textures after the geometry. Preloading them would overlap those steps. I haven't tried it.
 
-Frames while the switch slides and the theme changes, six times over:
+The theme changes in a single frame, so nothing fades. Frames while the switch slides and the theme changes, six times over:
 
 |                                              | Today                   | WebGL                       |
 | -------------------------------------------- | ----------------------- | --------------------------- |
 | Desktop, 2x: frames over 20 ms               | 0 of 258                | 0 of 258                    |
-| Phone size, 4x slower CPU: frames over 20 ms | 9 of 239 (worst 133 ms) | 0 of 257                    |
-| GPU time per frame, desktop 2x               | not measured            | 3.3 ms median, 7.5 ms worst |
+| Phone size, 4x slower CPU: frames over 20 ms | 7 of 239 (worst 133 ms) | 1 of 257 (33 ms)            |
+| GPU time per frame, desktop 2x               | not measured            | 6.1 ms median, 8.9 ms worst |
 
 The scene is 11 draw calls and 38,000 triangles. It draws only when something changes: none in 2 s of idling, so it shouldn't drain a battery at rest.
 
 ## Before shipping
 
-1. Run `/lab/landing-gl` on a real mid-range phone. Check that the theme change stays smooth and the page doesn't heat up. This decides between shipping and keeping today's page.
+1. Run `/lab/landing-gl` on a real mid-range phone. Check that hovers and the switch stay smooth and the page doesn't heat up. This decides between shipping and keeping today's page.
 2. Preload the 3D code and its files, then measure again.
 3. Decide what visitors without WebGL get. Dropping the sprites leaves them a still plate with working links and no visible states. The page also needs to handle a lost WebGL context.
-4. Fix the brick studs and the logo tile's edge.
+4. Fix the brick studs.
+5. Render today's sprites again if they stay: the logo tile's ragged bottom edge came from the Blender mesh, which is now fixed, but the plate still shows it.
 
 ## Run it again
 
