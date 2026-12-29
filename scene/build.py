@@ -23,7 +23,7 @@ def arg(name, default=None):
 
 
 DARK = arg("--theme", "light") == "dark"  # the page's theme: its specimen, page colour and floor palette
-SPEC = {c["name"]: c for c in json.loads((HERE / f"specimen{'-dark' if DARK else ''}.json").read_text())["components"]}
+SPEC = {c["name"]: c for c in json.loads((HERE / f"specimen{'-dark' if DARK else ''}.json").read_text(encoding="utf-8"))["components"]}
 PAGE = [10, 10, 10] if DARK else [255, 255, 255]  # --background, what alpha colours composite over
 FONTS = {w: HERE / f"fonts/geist-{w}.ttf" for w in (400, 500, 600)}  # overlaps merged, so glyphs fill cleanly
 
@@ -944,7 +944,7 @@ def stage(target):
     sc.cycles.use_adaptive_sampling = True
 
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "METAL"
+    prefs.compute_device_type = "METAL" if sys.platform == "darwin" else "OPTIX"
     prefs.get_devices()
     for d in prefs.devices:
         d.use = True
