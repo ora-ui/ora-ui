@@ -217,14 +217,14 @@ export function LandingGl() {
             className="absolute inset-0 size-full select-none"
           />
         )}
-        {/* One viewport of canvas, held in place while the stage scrolls behind it. */}
-        <div className="absolute inset-0" aria-hidden data-live={live || undefined}>
-          <div
-            className="sticky top-0 left-0 h-dvh w-screen"
-            style={{ visibility: live ? undefined : 'hidden' }}
-          >
-            {known && <Scene state={state} scroller={scroller} onReady={onReady} />}
-          </div>
+        {/* Under the finger, the browser scrolls the canvas like any other picture. */}
+        <div
+          className="absolute inset-0"
+          style={{ visibility: live ? undefined : 'hidden' }}
+          aria-hidden
+          data-live={live || undefined}
+        >
+          {known && <Scene state={state} onReady={onReady} />}
         </div>
         <h1 className="sr-only">Ora UI</h1>
 

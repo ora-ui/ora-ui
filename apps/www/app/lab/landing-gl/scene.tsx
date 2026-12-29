@@ -161,15 +161,19 @@ function floorGeometry() {
 }
 
 // The canvas is drawn denser than the screen and scaled down, on top of its multisampling: the tilted
-// edges and the lit rims, thinner than a pixel, stair-step without it. Memory bounds it on big screens, and phones, dense already, go without.
+// edges and the lit rims, thinner than a pixel, stair-step without it. It covers the whole stage, which
+// is several screens wide on a phone, so memory bounds it; phones are dense already and go without.
 const DENSER = 2;
 const MAX_DPR = 3;
 const MAX_PIXELS = 12e6;
 function density() {
+  const MAX_PIXELS_TOUCH = 5e6;
   const screen = Math.min(window.devicePixelRatio, MAX_DPR);
-  if (window.matchMedia('(pointer: coarse)').matches) return screen;
-  const affordable = Math.sqrt(MAX_PIXELS / (window.innerWidth * window.innerHeight));
-  return Math.max(screen, Math.min(screen * DENSER, MAX_DPR, affordable));
+  const width = Math.max(window.innerWidth, window.innerHeight * 1.6);
+  const affordable = (pixels: number) => Math.sqrt(pixels / (width * (width / 1.6)));
+  if (window.matchMedia('(pointer: coarse)').matches)
+    return Math.min(screen, affordable(MAX_PIXELS_TOUCH));
+  return Math.max(screen, Math.min(screen * DENSER, MAX_DPR, affordable(MAX_PIXELS)));
 }
 function onResize(changed: () => void) {
   window.addEventListener('resize', changed);
@@ -394,9 +398,9 @@ function Pieces({ state, onReady }: { state: SceneState; onReady: () => void }) 
   return <primitive object={built.root} />;
 }
 
-/** The exported camera, looking at the part of the stage the viewport shows. */
-function View({ scroller }: { scroller: React.RefObject<HTMLDivElement | null> }) {
-  const { set, invalidate, size } = useThree();
+/** The exported camera. It sees the whole stage: panning moves the canvas, and draws nothing. */
+function View() {
+  const { set, invalidate } = useThree();
   const camera = React.useMemo(() => {
     const c = facts.camera;
     const dist = Math.hypot(c.at[0] - facts.target[0], c.at[1] - facts.target[1], c.at[2]);
@@ -410,45 +414,26 @@ function View({ scroller }: { scroller: React.RefObject<HTMLDivElement | null> }
   }, []);
   React.useLayoutEffect(() => {
     set({ camera });
-    const el = scroller.current;
-    if (!el) return;
-    const look = () => {
-      camera.setViewOffset(
-        el.scrollWidth,
-        el.scrollHeight,
-        el.scrollLeft,
-        el.scrollTop,
-        el.clientWidth,
-        el.clientHeight
-      );
-      invalidate();
-    };
-    look();
-    el.addEventListener('scroll', look, { passive: true });
-    return () => el.removeEventListener('scroll', look);
-  }, [camera, set, invalidate, scroller, size]);
+    invalidate();
+  }, [camera, set, invalidate]);
   return null;
 }
 
-export default function Scene({
-  state,
-  scroller,
-  onReady,
-}: {
-  state: SceneState;
-  scroller: React.RefObject<HTMLDivElement | null>;
-  onReady: () => void;
-}) {
+// Without this, scrolling measures the canvas again and resizes it.
+const RESIZE = { scroll: false };
+
+export default function Scene({ state, onReady }: { state: SceneState; onReady: () => void }) {
   const dpr = React.useSyncExternalStore(onResize, density);
   return (
     <Canvas
       flat
       frameloop="demand"
       dpr={dpr}
+      resize={RESIZE}
       gl={{ antialias: true, alpha: false, stencil: false }}
       style={{ pointerEvents: 'none' }}
     >
-      <View scroller={scroller} />
+      <View />
       <React.Suspense fallback={null}>
         <Pieces state={state} onReady={onReady} />
       </React.Suspense>
