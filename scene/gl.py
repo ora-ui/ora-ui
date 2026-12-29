@@ -6,7 +6,8 @@ Every surface is flat on the floor or under a millimetre above it, so light is b
 into two maps that hold how much light arrives (1 is all of it), not colour. Both themes share them:
   field    the window bar's and leaves' shadows: soft, so small
   contact  the shadows of the pieces that never move, on the floor: sharp, but white nearly everywhere
-Red is the sun, green is the sky and area lights. Both are stored as square roots.
+Red is the sun, green is the sky and area lights. In the field, red is only the bar's sun: blue is the
+leaves', apart so that the shader can sway them. All are stored as square roots.
 Buttons and the switch thumb move, so their shadows are left out and the shader draws them.
 """
 
@@ -23,6 +24,8 @@ import numpy as np
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
+ELEVATION, AZIMUTH = math.radians(36), math.radians(128)
+SUN_DIR = [math.cos(ELEVATION) * math.cos(AZIMUTH), math.cos(ELEVATION) * math.sin(AZIMUTH), math.sin(ELEVATION)]
 OUT = HERE.parent / "apps/www/public/landing-gl"
 OUT.mkdir(parents=True, exist_ok=True)
 USER = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
@@ -260,6 +263,19 @@ def floor_region(cam):
     return [math.floor(min(p.x for p in pts)) - m, math.floor(min(p.y for p in pts)) - m, math.ceil(max(p.x for p in pts)) + m, math.ceil(max(p.y for p in pts)) + m]
 
 
+def is_leaf(o):
+    return o.name.startswith(("gobo.leaf", "gobo.stem"))
+
+
+def leaves_box():
+    """Where the leaves' shadow falls on the floor, soft edge and all: x0, y0, x1, y1."""
+    d = Vector(SUN_DIR)
+    pts = [o.matrix_world @ v.co for o in bpy.context.scene.objects if is_leaf(o) for v in o.data.vertices]
+    at = [(p.x - d.x / d.z * p.z, p.y - d.y / d.z * p.z) for p in pts]
+    soft = 14
+    return [round(f(p[k] for p in at) + s) for f, s in ((min, -soft), (max, soft)) for k in (0, 1)]
+
+
 def maps(region):
     sc = bpy.context.scene
     x0, y0, x1, y1 = region
@@ -310,12 +326,18 @@ def maps(region):
 
     info = {}
     widths = {"field": 768, "contact": round((x1 - x0) * float(opt("--px-per-mm", 2.6)) / 8) * 8}
-    for name, on in (("field", gobos), ("contact", fixed)):
+    leaves = [o for o in gobos if is_leaf(o)]
+    bars = [o for o in gobos if not is_leaf(o)]
+    shots = {
+        "field": (("sun", "sun", bars), ("sky", "sky", gobos), ("leaves", "sun", leaves)),
+        "contact": (("sun", "sun", fixed), ("sky", "sky", fixed)),
+    }
+    for name in shots:
         w = widths[name]
         ch = {}
-        for light in ("sun", "sky"):
+        for key, light, on in shots[name]:
             free = shot(light, [], 256)
-            if name == "field":
+            if name == "field" and key == light:
                 h, w0 = free.shape
                 print(f"gl: open floor, {light}: centre {free[h // 2, w0 // 2]:.4f} corners", [round(float(free[a, b]), 4) for a in (4, h - 5) for b in (4, w0 - 5)])
             lit = shot(light, on, w)
@@ -325,11 +347,13 @@ def maps(region):
             y_lo = np.clip(yi.astype(int), 0, free.shape[0] - 2)
             f = (yi - y_lo)[:, None]
             base = rows[y_lo] * (1 - f) + rows[y_lo + 1] * f
-            ch[light] = np.clip(lit / base, 0, 1)
+            ch[key] = np.clip(lit / base, 0, 1)
+            # Out of GPU memory, the denoiser hands back black and Blender carries on.
+            assert np.median(ch[key]) > 0.9, f"{name}, {key}: mostly dark, so the render failed. See the log for ERROR lines."
         if name == "contact":  # noise near white would cost bytes and show as grain
             for k in ch:
                 ch[k] = np.clip(ch[k] / 0.985, 0, 1)
-        rgb = np.stack([ch["sun"], ch["sky"], ch["sky"]], -1)
+        rgb = np.stack([ch["sun"], ch["sky"], ch.get("leaves", ch["sky"])], -1)
         raw = (np.sqrt(rgb) * 255 + 0.5).astype(np.uint8)
         H, W = raw.shape[:2]
         ffmpeg(raw, W, H, HERE / f"renders/{name}.png")
@@ -378,11 +402,8 @@ def facts(light, dark, palette, region, drawing):
     placed, cells = placement(light)
     lamps = {}
     for theme, m in (("light", light), ("dark", dark)):
-        d = Vector((1, 0, 0))
-        el, az = math.radians(36), math.radians(128)
-        d = [math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)]
         lamps[theme] = {
-            "sunDir": d,
+            "sunDir": SUN_DIR,
             "sun": [v * (1.6 if theme == "dark" else 2.0) for v in ((0.84, 0.9, 1.0) if theme == "dark" else (1.0, 0.82, 0.63))],
             "sky": [v * (0.5 if theme == "dark" else 0.3) for v in ((0.52, 0.56, 0.64) if theme == "dark" else (0.78, 0.82, 0.9))],
             "ground": [*[m.lin(v) for v in m.GROUND], 0.7, 0, 0.2 if theme == "dark" else 0.5],
@@ -407,7 +428,7 @@ def facts(light, dark, palette, region, drawing):
     track, thumb = light.SPEC["switch-dark"]["layers"]
     c = [light.GRID_W / 2, -light.GRID_H / 2]
     return {
-        "camera": camera(), "drawing": drawing, "region": region, "exposure": 0.45, "lut": [LUT_N, LUT_LO, LUT_HI], "target": c,
+        "camera": camera(), "drawing": drawing, "region": region, "leaves": leaves_box(), "exposure": 0.45, "lut": [LUT_N, LUT_LO, LUT_HI], "target": c,
         "key": {"at": [c[0] - 700, c[1] + 850, 1500], "r": 450, "power": 6e6, "color": [0.86, 0.92, 1.0]},
         "fill": {"at": [c[0] + 1150, c[1] - 500, 830], "r": 1000, "power": 2e6, "color": [0.92, 0.95, 1.0]},
         "palette": palette, "themes": lamps, "pieces": pieces, "rows": rows, "checksCell": cells["checkbox-group"],
