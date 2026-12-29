@@ -160,6 +160,22 @@ function floorGeometry() {
   return g;
 }
 
+// The canvas is drawn denser than the screen and scaled down, on top of its multisampling: the tilted
+// edges and the lit rims, thinner than a pixel, stair-step without it. Memory bounds it on big screens, and phones, dense already, go without.
+const DENSER = 2;
+const MAX_DPR = 3;
+const MAX_PIXELS = 12e6;
+function density() {
+  const screen = Math.min(window.devicePixelRatio, MAX_DPR);
+  if (window.matchMedia('(pointer: coarse)').matches) return screen;
+  const affordable = Math.sqrt(MAX_PIXELS / (window.innerWidth * window.innerHeight));
+  return Math.max(screen, Math.min(screen * DENSER, MAX_DPR, affordable));
+}
+function onResize(changed: () => void) {
+  window.addEventListener('resize', changed);
+  return () => window.removeEventListener('resize', changed);
+}
+
 const lamp = (l: Lamp) => new THREE.Vector3(...l.color).multiplyScalar(l.power / Math.PI);
 const DATA = '/landing-gl';
 
@@ -423,11 +439,12 @@ export default function Scene({
   scroller: React.RefObject<HTMLDivElement | null>;
   onReady: () => void;
 }) {
+  const dpr = React.useSyncExternalStore(onResize, density);
   return (
     <Canvas
       flat
       frameloop="demand"
-      dpr={[1, 3]}
+      dpr={dpr}
       gl={{ antialias: true, alpha: false, stencil: false }}
       style={{ pointerEvents: 'none' }}
     >
