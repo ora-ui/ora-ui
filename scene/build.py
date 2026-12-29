@@ -23,7 +23,7 @@ def arg(name, default=None):
 
 
 DARK = arg("--theme", "light") == "dark"  # the page's theme: its specimen, page colour and floor palette
-SPEC = {c["name"]: c for c in json.loads((HERE / f"specimen{'-dark' if DARK else ''}.json").read_text())["components"]}
+SPEC = {c["name"]: c for c in json.loads((HERE / f"specimen{'-dark' if DARK else ''}.json").read_text(encoding="utf-8"))["components"]}
 PAGE = [10, 10, 10] if DARK else [255, 255, 255]  # --background, what alpha colours composite over
 FONTS = {w: HERE / f"fonts/geist-{w}.ttf" for w in (400, 500, 600)}  # overlaps merged, so glyphs fill cleanly
 
@@ -233,6 +233,18 @@ def svg_mesh(name, d, view_box, width):
     bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
     return o
 
+
+def raise_flat(me, height):
+    """Turn a flat mesh into a prism, straight up. The solidify modifier follows vertex normals, and the slivers
+    a filled curve has along its straight edges point theirs anywhere, which notches the prism's side."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    top = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:], use_keep_orig=True)["geom"]
+    bmesh.ops.translate(bm, verts=[v for v in top if isinstance(v, bmesh.types.BMVert)], vec=(0, 0, height))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
 
 
 def rounded_rect(w, h, r, cx=0.0, cy=0.0, seg=24):
@@ -714,10 +726,7 @@ def logo(cx, cy, z, width):
     word.data.size = mark_size
 
     mark = svg_mesh("mark", LOGO_MARK, "0 0 20.071 20", mark_size)
-    sol = mark.modifiers.new("solid", "SOLIDIFY")
-    sol.thickness = BODY * max(1, mark_size / 40)
-    sol.offset = 1
-    sol.use_even_offset = True
+    raise_flat(mark.data, BODY * max(1, mark_size / 40))
     mark.data.materials.clear()
     mark.data.materials.append(material(INK_RGB, rough=0.36, coat=0.3))
 
@@ -944,7 +953,7 @@ def stage(target):
     sc.cycles.use_adaptive_sampling = True
 
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "METAL"
+    prefs.compute_device_type = "METAL" if sys.platform == "darwin" else "OPTIX"
     prefs.get_devices()
     for d in prefs.devices:
         d.use = True
