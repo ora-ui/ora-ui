@@ -5,7 +5,7 @@
 - **The picture holds up.** WebGL is as close to the Cycles render as today's plate is, in both themes.
 - **It costs the same or less to download**, and nothing at all when the theme changes.
 - **It is slower to come alive.** On the throttled phone profile the full picture shows at the same moment, but controls react visibly after about 7.3 s, against 3.9 s today.
-- **Not known:** GPU time, heat and battery on a phone. Everything here ran on a desktop RTX 2060 SUPER.
+- **Not known:** GPU time, heat and battery on a phone. The page has been tried on a real phone, but every number here comes from a desktop RTX 2060 SUPER.
 
 Try it at `/lab/landing-gl`, beside `/lab/landing`.
 
@@ -20,13 +20,13 @@ Today's page is on the left, WebGL on the right. The crops are 1:1 at 2x: contro
 | Phone, 412×823 | [view](phone-light.webp) | [view](phone-dark.webp) |
 | Crops          | [view](crops-light.webp) | [view](crops-dark.webp) |
 
-Mean difference per colour channel, out of 255, at 1440×900:
+Mean difference per colour channel, out of 255, at 1440×900, with the leaves at rest:
 
 |                             | Light | Dark |
 | --------------------------- | ----- | ---- |
-| WebGL against Cycles        | 0.69  | 1.12 |
-| Today's page against Cycles | 0.82  | 1.05 |
-| WebGL against today's page  | 0.93  | 1.26 |
+| WebGL against Cycles        | 0.73  | 1.12 |
+| Today's page against Cycles | 0.83  | 1.02 |
+| WebGL against today's page  | 0.98  | 1.24 |
 
 Where WebGL is still visibly off:
 
@@ -37,10 +37,11 @@ Where WebGL is still visibly off:
 
 - **Moving parts against baked shadows.** Solved. Only the fixed pieces' shadows are baked. The shader works out the shadow of each moving piece from its outline.
 - **Thin dashes and hatching.** Solved. MSAA alone isn't enough, so the shader calculates how much of each pixel a stroke covers. The lines are as clean as the plate's.
-- **Edges.** MSAA alone leaves the tilted edges and the thin lit rims stair-stepped. The canvas is drawn at up to twice the screen's density, capped at 3x and 12 million pixels, and scaled down. Touch devices skip this.
+- **Edges.** MSAA alone leaves the tilted edges and the thin lit rims stair-stepped. The canvas is drawn at up to twice the screen's density, capped at 3x and 12 million pixels, and scaled down. Touch devices skip this, and are capped at 5 million pixels.
 - **Depth of field.** Drop it. Turning it off in Cycles changes the image by 0.004/255 on average and 6/255 at most.
 - **AgX.** three's `AgXToneMapping` doesn't match Blender's "Medium High Contrast": the dark floor comes out at 30/34/40 instead of 18/21/25. A 20 KB lookup table exported from Blender's own colour config fixes it.
-- **Overlay.** The invisible Ora controls sit within 0.1 px of where they are today. Hover, press, focus, checkboxes and the switch all work.
+- **Panning on a phone.** Redrawing the view for each scroll event lagged behind the finger and looked jittery. The canvas now covers the whole stage, so the browser scrolls it like a picture.
+- **Overlay.** The invisible Ora controls sit within 0.1 px of where they are today. Hover, press, focus, checkboxes and the switch all work. A cell lights up on hover and keyboard focus, not on a tap.
 
 ## What it costs
 
@@ -71,17 +72,25 @@ The theme changes in a single frame, so nothing fades. Frames while the switch s
 
 |                                              | Today                   | WebGL                       |
 | -------------------------------------------- | ----------------------- | --------------------------- |
-| Desktop, 2x: frames over 20 ms               | 0 of 258                | 0 of 258                    |
-| Phone size, 4x slower CPU: frames over 20 ms | 7 of 239 (worst 133 ms) | 1 of 257 (33 ms)            |
+| Desktop, 2x: frames over 20 ms               | 1 of 253 (100 ms)       | 0 of 252                    |
+| Phone size, 4x slower CPU: frames over 20 ms | 8 of 236 (worst 133 ms) | 0 of 254                    |
 | GPU time per frame, desktop 2x               | not measured            | 6.1 ms median, 8.9 ms worst |
 
-The scene is 11 draw calls and 38,000 triangles. It draws only when something changes: none in 2 s of idling, so it shouldn't drain a battery at rest.
+The scene is 11 draw calls and 38,000 triangles.
+
+## The swaying leaves
+
+The leaves' shadow drifts slowly over the floor while the window bars' shadow stays still. The two are baked into separate channels of the same map, so this adds no request. The shader bends the leaves about the root of their branch.
+
+It means the page no longer goes idle: it draws about 30 frames a second for as long as it is on screen. To keep that cheap, those frames redraw only the 14% of the canvas the shadow can reach. On the desktop at 2x a frame takes 4.3 ms of GPU time (median), against 10.5 ms for redrawing everything at the same rate. Both would be lower under load, because the GPU slows its clock down when it has little to do. At phone size the same GPU showed no saving (5 to 9 ms for the patch, 7.6 ms for everything), so what it costs a real phone is unknown.
+
+The leaves hold still while the page is panned and while its tab is hidden. With reduced motion they never move, and nothing is drawn at rest.
 
 ## Before shipping
 
-1. Run `/lab/landing-gl` on a real mid-range phone. Check that hovers and the switch stay smooth and the page doesn't heat up. This decides between shipping and keeping today's page.
+1. Run `/lab/landing-gl` on a real mid-range phone. Check that panning and the switch stay smooth, and that the swaying leaves don't heat it up. If they do, turn them off on touch devices. This decides between shipping and keeping today's page.
 2. Preload the 3D code and its files, then measure again.
-3. Decide what visitors without WebGL get. Dropping the sprites leaves them a still plate with working links and no visible states. The page also needs to handle a lost WebGL context.
+3. Decide what visitors without WebGL get. Dropping the sprites leaves them a still plate with working links and no visible states.
 4. Fix the brick studs.
 5. Render today's sprites again if they stay: the logo tile's ragged bottom edge came from the Blender mesh, which is now fixed, but the plate still shows it.
 
