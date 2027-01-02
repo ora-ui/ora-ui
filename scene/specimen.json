@@ -1,0 +1,817 @@
+{
+  "unit": "px",
+  "components": [
+    {
+      "name": "switch-off",
+      "w": 32,
+      "h": 18.390625,
+      "layers": [
+        {
+          "slot": "switch",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 18.390625,
+          "radius": 9.1953125,
+          "bg": [0, 0, 0, 0.165],
+          "border": {
+            "width": 1,
+            "color": null
+          },
+          "shadow": null
+        },
+        {
+          "slot": "switch-thumb",
+          "depth": 1,
+          "x": 1,
+          "y": 1.1875,
+          "w": 16,
+          "h": 16,
+          "radius": 8,
+          "bg": [250, 250, 250, 1],
+          "border": null,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(12.304 -0.00000745058 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "switch-on",
+      "w": 32,
+      "h": 18.390625,
+      "layers": [
+        {
+          "slot": "switch",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 18.390625,
+          "radius": 9.1953125,
+          "bg": [32, 32, 32, 1],
+          "border": {
+            "width": 1,
+            "color": null
+          },
+          "shadow": null
+        },
+        {
+          "slot": "switch-thumb",
+          "depth": 1,
+          "x": 15,
+          "y": 1.1875,
+          "w": 16,
+          "h": 16,
+          "radius": 8,
+          "bg": [247, 247, 247, 1],
+          "border": null,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(12.304 -0.00000745058 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "button-solid",
+      "w": 98.375,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "button",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 98.375,
+          "h": 30,
+          "radius": 6,
+          "bg": [32, 32, 32, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Get started",
+          "x": 12,
+          "cy": 15,
+          "w": 74.375,
+          "size": 14,
+          "weight": 500,
+          "color": [247, 247, 247, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "button-outline",
+      "w": 159.609375,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "button",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 159.609375,
+          "h": 30,
+          "radius": 6,
+          "bg": null,
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Browse components",
+          "x": 13,
+          "cy": 15,
+          "w": 133.609375,
+          "size": 14,
+          "weight": 500,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "button-soft",
+      "w": 57.34375,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "button",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 57.34375,
+          "h": 30,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.067],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Docs",
+          "x": 12,
+          "cy": 15,
+          "w": 33.34375,
+          "size": 14,
+          "weight": 500,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "button-surface",
+      "w": 140.09375,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "button",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 140.09375,
+          "h": 30,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.027],
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "View on GitHub",
+          "x": 29,
+          "cy": 15,
+          "w": 100.09375,
+          "size": 14,
+          "weight": 500,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": [
+        {
+          "x": 11,
+          "y": 9,
+          "w": 12,
+          "h": 12,
+          "d": "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z",
+          "viewBox": "0 0 16 16",
+          "color": [32, 32, 32, 1]
+        }
+      ]
+    },
+    {
+      "name": "input-search",
+      "w": 240,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "input",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 30,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.027],
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Search components",
+          "x": 13,
+          "cy": 15,
+          "size": 14,
+          "weight": 400,
+          "color": [93, 93, 93, 1],
+          "placeholder": true
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "input-empty",
+      "w": 240,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "input",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 30,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.027],
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "you@example.com",
+          "x": 13,
+          "cy": 15,
+          "size": 14,
+          "weight": 400,
+          "color": [93, 93, 93, 1],
+          "placeholder": true
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "input-filled",
+      "w": 240,
+      "h": 30,
+      "layers": [
+        {
+          "slot": "input",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 30,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.027],
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Ora UI",
+          "x": 13,
+          "cy": 15,
+          "size": 14,
+          "weight": 400,
+          "color": [32, 32, 32, 1],
+          "placeholder": false
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "switch-dark",
+      "w": 115.59375,
+      "h": 20,
+      "layers": [
+        {
+          "slot": "switch",
+          "depth": 2,
+          "x": 0,
+          "y": 0.796875,
+          "w": 32,
+          "h": 18.390625,
+          "radius": 9.1953125,
+          "bg": [32, 32, 32, 1],
+          "border": {
+            "width": 1,
+            "color": null
+          },
+          "shadow": null
+        },
+        {
+          "slot": "switch-thumb",
+          "depth": 3,
+          "x": 15,
+          "y": 1.984375,
+          "w": 16,
+          "h": 16,
+          "radius": 8,
+          "bg": [247, 247, 247, 1],
+          "border": null,
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(12.304 -0.00000745058 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      ],
+      "texts": [
+        {
+          "text": "Dark mode",
+          "x": 44,
+          "cy": 10,
+          "w": 71.59375,
+          "size": 14,
+          "weight": 500,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "kbd",
+      "w": 44,
+      "h": 20,
+      "layers": [
+        {
+          "slot": "kbd",
+          "depth": 2,
+          "x": 0,
+          "y": 0,
+          "w": 20,
+          "h": 20,
+          "radius": 3.6,
+          "bg": [0, 0, 0, 0.067],
+          "border": null,
+          "shadow": null
+        },
+        {
+          "slot": "kbd",
+          "depth": 2,
+          "x": 24,
+          "y": 0,
+          "w": 20,
+          "h": 20,
+          "radius": 3.6,
+          "bg": [0, 0, 0, 0.067],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "K",
+          "x": 30.0625,
+          "cy": 10,
+          "w": 7.875,
+          "size": 12,
+          "weight": 500,
+          "color": [93, 93, 93, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "d": "M180,144H160V112h20a36,36,0,1,0-36-36V96H112V76a36,36,0,1,0-36,36H96v32H76a36,36,0,1,0,36,36V160h32v20a36,36,0,1,0,36-36ZM160,76a20,20,0,1,1,20,20H160ZM56,76a20,20,0,0,1,40,0V96H76A20,20,0,0,1,56,76ZM96,180a20,20,0,1,1-20-20H96Zm16-68h32v32H112Zm68,88a20,20,0,0,1-20-20V160h20a20,20,0,0,1,0,40Z",
+          "viewBox": "0 0 256 256",
+          "color": [93, 93, 93, 1]
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "w": 104.390625,
+      "h": 76,
+      "layers": [
+        {
+          "slot": "checkbox",
+          "depth": 3,
+          "x": 0,
+          "y": 2,
+          "w": 16,
+          "h": 16,
+          "radius": 3.6,
+          "bg": [32, 32, 32, 1],
+          "border": null,
+          "shadow": null
+        },
+        {
+          "slot": "checkbox",
+          "depth": 3,
+          "x": 0,
+          "y": 30,
+          "w": 16,
+          "h": 16,
+          "radius": 3.6,
+          "bg": [32, 32, 32, 1],
+          "border": null,
+          "shadow": null
+        },
+        {
+          "slot": "checkbox",
+          "depth": 3,
+          "x": 0,
+          "y": 58,
+          "w": 16,
+          "h": 16,
+          "radius": 3.6,
+          "bg": [0, 0, 0, 0.067],
+          "border": {
+            "width": 1,
+            "color": [0, 0, 0, 0.208]
+          },
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Accessible",
+          "x": 24,
+          "cy": 10,
+          "w": 69.015625,
+          "size": 14,
+          "weight": 400,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        },
+        {
+          "text": "Composable",
+          "x": 24,
+          "cy": 38,
+          "w": 80.390625,
+          "size": 14,
+          "weight": 400,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        },
+        {
+          "text": "Themeable",
+          "x": 24,
+          "cy": 66,
+          "w": 70.390625,
+          "size": 14,
+          "weight": 400,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "h": 12,
+          "d": "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z",
+          "viewBox": "0 0 256 256",
+          "color": [247, 247, 247, 1]
+        },
+        {
+          "x": 2,
+          "y": 32,
+          "w": 12,
+          "h": 12,
+          "d": "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z",
+          "viewBox": "0 0 256 256",
+          "color": [247, 247, 247, 1]
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "w": 168.484375,
+      "h": 38,
+      "layers": [
+        {
+          "slot": "toggle-group",
+          "depth": 1,
+          "x": 0,
+          "y": 0,
+          "w": 168.484375,
+          "h": 38,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.067],
+          "border": null,
+          "shadow": null
+        },
+        {
+          "slot": "toggle-group-item",
+          "depth": 2,
+          "x": 49.21875,
+          "y": 4,
+          "w": 53.3125,
+          "h": 30,
+          "radius": 3,
+          "bg": [0, 0, 0, 0.102],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [
+        {
+          "text": "Day",
+          "x": 12,
+          "cy": 19,
+          "w": 25.21875,
+          "size": 14,
+          "weight": 500,
+          "color": [93, 93, 93, 1],
+          "letterSpacing": "normal"
+        },
+        {
+          "text": "Week",
+          "x": 57.21875,
+          "cy": 19,
+          "w": 37.3125,
+          "size": 14,
+          "weight": 500,
+          "color": [32, 32, 32, 1],
+          "letterSpacing": "normal"
+        },
+        {
+          "text": "Month",
+          "x": 114.53125,
+          "cy": 19,
+          "w": 41.953125,
+          "size": 14,
+          "weight": 500,
+          "color": [93, 93, 93, 1],
+          "letterSpacing": "normal"
+        }
+      ],
+      "icons": []
+    },
+    {
+      "name": "swatch-accent",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 144, 255, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-accent-soft",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [226, 237, 249, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-10",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [61, 61, 61, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-accent-5",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [192, 220, 252, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-accent-4",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [211, 230, 252, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-accent-7",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [144, 189, 241, 1],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-a2",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.027],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-a3",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.067],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-a4",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.102],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-a5",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.129],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    },
+    {
+      "name": "swatch-theme-a8",
+      "w": 40,
+      "h": 40,
+      "layers": [
+        {
+          "slot": "div",
+          "depth": 0,
+          "x": 0,
+          "y": 0,
+          "w": 40,
+          "h": 40,
+          "radius": 6,
+          "bg": [0, 0, 0, 0.282],
+          "border": null,
+          "shadow": null
+        }
+      ],
+      "texts": [],
+      "icons": []
+    }
+  ]
+}
