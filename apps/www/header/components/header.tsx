@@ -60,7 +60,7 @@ export function Header() {
   const pathname = usePathname();
   if (BARE_ROUTES.includes(pathname)) return null;
   return (
-    <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-dashed border-neutral-a6/50">
+    <header className="sticky top-0 flex justify-between h-(--header-height) items-center w-full pl-4 lg:pl-7 z-50 bg-background border-b border-(--rail-color)">
       <NextLink href="/">
         <Logo />
       </NextLink>
